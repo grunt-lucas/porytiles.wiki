@@ -6,8 +6,8 @@ using Porymap's tileset editor. This can be super frustrating for newer or less 
 for veterans, importing complicated structures (like buildings) that have tons of similar looking tiles with lots of flips
 is extremely tedious and error-prone.
 
-In comes Porytiles. Instead of all that above nonsense, use your preferred image editor to simply paint your metatiles
-on two (or three) PNGs, one for each layer (most image editors like GIMP support layer-based PNG editing). You can just
+In comes Porytiles. Instead of all that above nonsense, use your preferred image editor to paint your metatiles
+on three PNGs, one for each metatile layer (most image editors like GIMP support layer-based PNG editing). You can just
 use RGBA, no need to worry about manually assigning colors to different palettes or keeping indexes properly aligned.
 Feed these RGB layer PNGs into Porytiles, and it will generate all the low level files Porymap needs to get you editing
 your map.

@@ -1,20 +1,19 @@
-Creating new overworld tilesets from scratch (or even editing existing tilesets) is often confusing and tedious. You have
-to draw (or copy-paste) the art you want into a tilesheet, figure out how many 16 color palettes you'll need and which tiles
-will assign to which palettes, convert your art from RGB to indexed, copy-paste your tiles onto a `tiles.png` while
-maintaining correct 0-15 indexing for each tile, and so on. When all that is done, you still have to paint your metatiles
-using Porymap's tileset editor. This can be super frustrating for newer or less technically inclined decomp hackers. Even
-for veterans, importing complicated structures (like buildings) that have tons of similar looking tiles with lots of flips
-is extremely tedious and error-prone.
+Creating new overworld tilesets from scratch (or even editing existing tilesets) is often confusing and tedious. Every user has a slightly different process depending on their experience level and which (probably outdated or partially complete) tutorial they read. Your process might look something like:
 
-In comes Porytiles. Instead of all that above nonsense, use your preferred image editor to paint your metatiles
-on three PNGs, one for each metatile layer (most image editors like GIMP support layer-based PNG editing). You can just
-use RGBA, no need to worry about manually assigning colors to different palettes or keeping indexes properly aligned.
-Feed these RGB layer PNGs into Porytiles, and it will generate all the low level files Porymap needs to get you editing
-your map.
+1. Draw (or copy-paste) the art you want into a tilesheet
+2. Figure out how many 16-color palettes you'll need and which tiles
+will assign to which palettes
+3. Convert your art from RGB to indexed, minding the palette limitations
+4. Manually de-dupe your tiles, or use a tool like TileMapStudio to de-dupe and deflip
+5. Copy-paste your de-duped and de-flipped tiles onto a `tiles.png` while
+maintaining correct 0-15 indexing for each tile
+6. Import the `tiles.png` and pal files into Porymap
+7. Use Porymap's tileset editor to manually paint metatiles from your tiny and hard-to-see `tiles.png`
 
-Don't like the way your Pokémart roof looks after seeing it in-game? No need to manually create new tiles in `tiles.png`,
-add new colors to your pals, and then repaint the metatile. Just edit it on your master PNG, re-run it through
-Porytiles, and it'll re-generate everything for you in place without breaking your existing map data.
+This can be super frustrating for newer or less technically inclined decomp hackers. Even for veterans, importing complicated structures (like buildings) that have tons of similar looking tiles with lots of flips is extremely tedious and error-prone.
 
-Porytiles effectively turns `metatiles.bin`, `tiles.png`, and `palettes/*.pal` into build artifacts. It can be seamlessly
-integrated into any of the decomp repo Make systems, so all you have to check in are your master PNG sheets!
+In comes Porytiles! Instead of all that above nonsense, use your preferred image editor to paint your metatiles on three PNGs, one for each metatile layer (most image editors like GIMP support layer-based PNG editing). You can just use RGBA, no need to worry about manually assigning colors to different palettes or keeping indexes properly aligned. Feed these RGB layer PNGs into Porytiles, and it will generate all the low level files Porymap needs to get you editing your map. If you are using too many unique colors or tiles, Porytiles will give you a useful error message. Then you can diagnose the problem and tweak the tileset so it works within the GBA's constraints.
+
+Don't like the way your Pokémart roof looks after seeing it in-game? No need to manually create new tiles in `tiles.png`, add new colors to your pals, and then repaint the metatile. Just edit it on your master PNG, re-run it through Porytiles, and it'll re-generate everything for you in place without breaking your existing map data.
+
+Porytiles effectively turns `metatiles.bin`, `tiles.png`, and `palettes/*.pal` into build artifacts. It can be seamlessly integrated into any of the decomp repo Make systems, so all you have to check in are your layer PNG sheets!

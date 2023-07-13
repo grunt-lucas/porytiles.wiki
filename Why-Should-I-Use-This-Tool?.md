@@ -2,8 +2,9 @@ Creating new overworld tilesets from scratch (or even editing existing tilesets)
 to draw (or copy-paste) the art you want into a tilesheet, figure out how many 16 color palettes you'll need and which tiles
 will assign to which palettes, convert your art from RGB to indexed, copy-paste your tiles onto a `tiles.png` while
 maintaining correct 0-15 indexing for each tile, and so on. When all that is done, you still have to paint your metatiles
-using Porymap's tileset editor. This can be super frustrating for complicated structures (like buildings) that have tons
-of similar looking tiles with lots of flips.
+using Porymap's tileset editor. This can be super frustrating for newer or less technically inclined decomp hackers. Even
+for veterans, importing complicated structures (like buildings) that have tons of similar looking tiles with lots of flips
+is extremely tedious and error-prone.
 
 In comes Porytiles. Instead of all that above nonsense, use your preferred image editor to simply paint your metatiles
 on two (or three) PNGs, one for each layer (most image editors like GIMP support layer-based PNG editing). You can just

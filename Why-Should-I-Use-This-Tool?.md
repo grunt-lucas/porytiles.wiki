@@ -10,6 +10,7 @@ maintaining correct 0-15 indexing for each tile.
 6. Manually create (or export) JASC pal files. Make sure they are correctly named and in the correct order.
 7. Import the `tiles.png` and pal files into Porymap.
 8. Use Porymap's tileset editor to manually paint metatiles from your tiny and hard-to-see `tiles.png`.
+9. And I haven't even mentioned setting up animated tiles yet...
 
 This can be super frustrating for newer or less technically inclined decomp hackers. Even for veterans, importing complicated structures (like buildings) that have tons of similar looking tiles with lots of flips is extremely tedious and error-prone.
 

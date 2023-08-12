@@ -1,4 +1,4 @@
-Creating new overworld tilesets from scratch (or even editing existing tilesets) is often confusing and tedious. Every user has a slightly different process depending on their experience level and which (probably outdated or partially complete) tutorial they read. Your process might look something like:
+Creating new overworld tilesets from scratch (or even editing existing tilesets) is often confusing and tedious. Every user has a slightly different process depending on their experience level and which (often outdated or incomplete) tutorial they followed. Your process might look something like:
 
 1. Draw (or copy-paste) the art you want into a tilesheet.
 2. Figure out how many 16-color palettes you'll need and which tiles

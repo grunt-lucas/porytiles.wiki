@@ -1,6 +1,6 @@
 Welcome to Porytiles!
 
-### Table of Contents
+## Table of Contents
 - [Table of Contents](#table-of-contents)
 - [Starting Out](#starting-out)
 - [Compilation](#compilation)
@@ -8,7 +8,7 @@ Welcome to Porytiles!
 - [Advanced Usage](#advanced-usage)
 
 
-### Starting Out
+## Starting Out
 
 [Why Should I Use This Tool?](https://github.com/grunt-lucas/porytiles/wiki/Why-Should-I-Use-This-Tool%3F)
 
@@ -25,7 +25,7 @@ My First Demo
 Makefile Integration
 
 
-### Compilation
+## Compilation
 
 Compiling A Primary Tileset
 
@@ -36,7 +36,7 @@ Using Animations
 Metatile Attributes
 
 
-### Decompilation
+## Decompilation
 
 Decompiling A Primary Tileset
 
@@ -45,7 +45,7 @@ Decompiling A Secondary Tileset
 Decompiling Vanilla Tilesets
 
 
-### Advanced Usage
+## Advanced Usage
 
 Generate Tile Reports
 

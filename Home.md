@@ -47,7 +47,7 @@ Decompiling Vanilla Tilesets
 
 ## Advanced Usage
 
-Generate Tile Reports
+Generating Tile Reports
 
 Warnings and Errors
 

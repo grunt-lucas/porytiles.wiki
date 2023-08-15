@@ -10,7 +10,7 @@ Welcome to Porytiles!
 
 ## Starting Out
 
-[Why Should I Use This Tool?](https://github.com/grunt-lucas/porytiles/wiki/Why-Should-I-Use-This-Tool%3F)
+[Why Should I Use This Tool?](https://github.com/grunt-lucas/porytiles/wiki/Why-Should-I-Use-This-Tool)
 
 FAQs
 
@@ -43,7 +43,7 @@ Decompiling Vanilla Tilesets
 
 ## Advanced Usage
 
-How Porytiles Works
+[How Porytiles Works](https://github.com/grunt-lucas/porytiles/wiki/How-Porytiles-Works)
 
 Makefile Integration
 

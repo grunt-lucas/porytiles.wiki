@@ -47,11 +47,11 @@ How Porytiles Works
 
 Makefile Integration
 
-Generating Tile Reports
-
 Warnings and Errors
 
 Target Base Game and Fieldmap Overrides
+
+Generating Tile Reports
 
 Primer Tiles
 

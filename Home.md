@@ -18,11 +18,7 @@ Installation
 
 Building From Source
 
-How Porytiles Works
-
 My First Demo
-
-Makefile Integration
 
 
 ## Compilation
@@ -46,6 +42,10 @@ Decompiling Vanilla Tilesets
 
 
 ## Advanced Usage
+
+How Porytiles Works
+
+Makefile Integration
 
 Generating Tile Reports
 

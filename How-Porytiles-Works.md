@@ -77,7 +77,7 @@ The `NormalizedPixels` for a tile are indexes into a tile's `NormalizedPalette`.
 Finally, we have a `NormalizedTile`, which is a tile representation that is "normalized" via the `NormalizedPalette` and `NormalizedPixels` types. Additionally, a `NormalizedTile` contains some flags which specify if this tile is flipped in any way. We will see more on this below.
 
 ### Normal Form
-
+Under construction.
 
 ## Compiler Data
 We'll need a way to represent the data in `metatiles.bin`. Luckily that is pretty straightforward. `metatiles.bin` is simply a list of assignments, where a metatile is made of 12 total assignments, one for each subtile (assuming triple-layer). We define the assignment below like so:
@@ -124,9 +124,13 @@ struct CompiledTileset {
 We haven't covered `GBAPalette`, but note that it is just an array of BGR colors, like a `NormalizedPalette`. Unlike `NormalizedPalette`, however, a `GBAPalette` represents a final hardware palette. Later we will see how an arbitrary number of tile `NormalizedPalette`s are assigned to a fixed number of `GBAPalette`s.
 
 ## Metatile Order
+Metatile order, i.e. the order of a valid `metatiles.bin`, is metatile-wise left-to-right, top-to-bottom; layer-wise bottom, middle, top; subtile-wise left-to-right, top-to-bottom. So what the heck does that mean?
+
+TODO : add a visual diagram here
 
 # Algorithm
 Below we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Check out `src/compiler.cpp` to see the full compilation algorithm in more detail.
 
-## Normalization
+## Normalizing the input tiles
+Under construction.
 

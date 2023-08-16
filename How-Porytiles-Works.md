@@ -1,4 +1,4 @@
-Below is a whirlwind tour of the inner workings of Porytiles. In many places, I have simplified the data structures for the purposes of explanation. It goes without saying that the actual source code is always the final word on how Porytiles works.
+Below is a whirlwind tour of the inner workings of Porytiles. In many places, I have slightly simplified the data structures and compilation algorithm for purposes of explanation. It goes without saying that the actual source code is always the final word on how Porytiles works.
 
 # Types
 Porytiles makes use of quite a few custom types. We will discuss those first before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out `include/types.h` to see the type definitions in full detail.

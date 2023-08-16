@@ -66,5 +66,11 @@ struct NormalizedTile {
 };
 ```
 
+A `NormalizedPalette` is the collection of BGR-converted colors present in an input tile, with one additional constraint. The `NormalizedPalette` is constructed by iterating over the tile pixels in left-to-right, top-to-bottom order. Each unique encountered color is added to the `NormalizedPalette`, in order. This means that a `NormalizedPalette` has a _well-defined_ order for any given input tile. Two identical input tiles will always map to identical `NormalizedPalette`s.
+
+The `NormalizedPixels` for a tile are indexes into a tile's `NormalizedPalette`. It is important to understand that these values are relative to the `NormalizedPalette`. They will not necessarily match the pixel indexes for the final `GBATile`.
+
+Finally, we have a `NormalizedTile`, which is a tile representation that is "normalized" via the `NormalizedPalette` and `NormalizedPixels` types. Additionally, a `NormalizedTile` contains some flags which specify if this tile is flipped in any way. We will see more on this below.
+
 # Algorithm
 TODO

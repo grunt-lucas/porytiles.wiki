@@ -83,7 +83,7 @@ Suppose we have some input `RGBATile` `T`. This tile can be flipped horizontally
 
 2. Compute `NormalizedPalette` (and thus `NormalizedPixels`) for `T_h`, `T_v`, and `T_hv`.
 
-3. Find the minimum value of `NormalizedPixels` for `T` and all the flips, where the minimum is the smallest value according to its "lexicographic" order. This is the order given by C++20's spaceship operator (`operator<=>`).
+3. Find the minimum value of `NormalizedPixels` for `T` and all the flips, where the minimum is the smallest value according to the "lexicographic" ordering. This is the order given by C++20's spaceship operator (`operator<=>`).
 
 4. The tile with the minimum value of `NormalizedPixels` becomes `T_norm`, the normal form.
 

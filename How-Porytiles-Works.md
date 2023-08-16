@@ -3,7 +3,7 @@ Below is a whirlwind tour of the inner workings of Porytiles. In many places, I 
 # Types
 Porytiles makes use of quite a few custom types. We will discuss those first before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out `include/types.h` to see the type definitions in full detail.
 
-## Color Types
+## Colors
 Porytiles makes use of two different color formats, the 32 bit RGBA format and the 16 bit BGR15 format:
 
 ```C++
@@ -21,7 +21,7 @@ struct BGR15 {
 
 The BGR15 format recognized by the Game Boy Advance hardware uses 5 bits for each of the blue, green, and red channels, respectively. The top bit is unused. Your tile assets, on the other hand, use RGBA32 format. This means that there will be precision loss when converting an RGBA color to a BGR color. Two unique colors in your RGBA tile assets may collapse into the same BGR color when compiled by Porytiles. This won't break your tileset, but it usually indicates an unintentional user oversight. Porytiles provides a warning to detect color precision collapse: `-Wcolor-precision-loss`. I suggest you enable it.
 
-## Raw Tile Types
+## Raw Tiles
 Porytiles uses two different raw tile types (raw as opposed to normalized tiles, which we will see shortly).
 
 Raw RGBA32 tiles are represented as:
@@ -45,7 +45,7 @@ struct GBATile {
 
 (For the special case of `-tiles-output-pal=true-color`, Porytiles technically writes out a combination of the 4-bit shifted GBATile pixel value with an 4-bit palette index in the top 4 bits of the PNG pixel. But that is beyond the scope of this document.)
 
-## Normalized Types
+## Normalization
 ### Types
 The normalization process is Porytiles's secret sauce (all thanks to the genius ideas of [mrgriffin](https://github.com/mrgriffin)). Let's take a look at what these normalized types are, and then we will discuss what they mean.
 
@@ -79,7 +79,7 @@ Finally, we have a `NormalizedTile`, which is a tile representation that is "nor
 ### Normal Form
 
 
-## Compiler Data Types
+## Compiler Data
 We'll need a way to represent the data in `metatiles.bin`. Luckily that is pretty straightforward. `metatiles.bin` is simply a list of assignments, where a metatile is made of 12 total assignments, one for each subtile (assuming triple-layer). We define the assignment below like so:
 
 ```C++

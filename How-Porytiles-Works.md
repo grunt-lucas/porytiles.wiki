@@ -85,7 +85,7 @@ Suppose we have some input `RGBATile` `T`. This tile can be flipped horizontally
 
 3. Find the minimum value of `NormalizedPixels` for `T` and all the flips, where the minimum is the smallest value according to the "lexicographic" ordering. This is the order given by C++20's spaceship operator (`operator<=>`).
 
-4. The tile with the minimum value of `NormalizedPixels` becomes `T_norm`, the normal form.
+4. The tile with the minimum value of `NormalizedPixels` becomes `T_norm`, the normal form of `T`.
 
 If you'd like to understand more about "lexicographic" ordering for arrays, please see the C++ documentation here: https://en.cppreference.com/w/cpp/container/array/operator_cmp
 

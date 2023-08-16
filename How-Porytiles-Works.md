@@ -70,7 +70,7 @@ struct NormalizedTile {
 };
 ```
 
-A `NormalizedPalette` is the collection of BGR-converted colors present in an input tile, with one additional constraint. The `NormalizedPalette` is constructed by iterating over the tile pixels in left-to-right, top-to-bottom order. Each unique encountered color is added to the `NormalizedPalette`, in order. This means that a `NormalizedPalette` has a _well-defined_ order for any given input tile. Two identical input tiles will always map to identical `NormalizedPalette`s.
+A `NormalizedPalette` is the collection of BGR-converted colors present in an input tile, with one additional constraint. The `NormalizedPalette` is constructed by iterating over the tile pixels in left-to-right, top-to-bottom order. Each unique encountered color is added to the `NormalizedPalette`, in order. This means that a `NormalizedPalette` has a _well-defined order_ for any given input tile. Two identical input tiles will always map to identical `NormalizedPalette`s.
 
 The `NormalizedPixels` for a tile are indexes into a tile's `NormalizedPalette`. It is important to understand that these values are relative to the `NormalizedPalette`. They will not necessarily match the pixel indexes for the final `GBATile`.
 
@@ -80,7 +80,7 @@ Finally, we have a `NormalizedTile`, which is a tile representation that is "nor
 
 
 ## Compiler Data Types
-We'll need a way to represent the data in `metatiles.bin`. Luckily that is pretty straightforward. `metatiles.bin` is simply a list of assignments, where a metatile is made of 12 total assignmetns, one for each subtile (assuming triple-layer). We define the assignment below like so:
+We'll need a way to represent the data in `metatiles.bin`. Luckily that is pretty straightforward. `metatiles.bin` is simply a list of assignments, where a metatile is made of 12 total assignments, one for each subtile (assuming triple-layer). We define the assignment below like so:
 
 ```C++
 struct Assignment {
@@ -95,7 +95,7 @@ struct Assignment {
 ```
 Here, `tileIndex` is the index into `tiles.png`, `paletteIndex` tells us which of the hardware palettes this assignment should use. Finally, we define some flip variables, since `tiles.png` will only contain the normal form of each unique tile.
 
-A decompiled tileset is just a list of `RGBATile`s in a well-defined order. The Porytiles importer populates this structure by reading the input layer PNGs metatile-wise, in left-to-right, top-to-bottom order. The tiles are also layer-wise: bottom, middle, then top (this is slightly different for the dual layer case, we won't cover that here). The compiler doesn't actually care about these semantics -- it just takes the list of input tiles and processes them into a list of `Assignment`s.
+A decompiled tileset is just a list of `RGBATile`s in a well-defined order. The Porytiles importer populates this structure by reading the input layer PNGs in _Metatile Order_ (more on that below). The tiles are also layer-wise: bottom, middle, then top (this is slightly different for the dual layer case, we won't cover that here). The compiler doesn't actually care about these semantics -- it just takes the list of input tiles and processes them into a list of `Assignment`s.
 
 ```C++
 struct DecompiledTileset {
@@ -106,6 +106,8 @@ struct DecompiledTileset {
   std::vector<DecompiledAnimation> anims;
 };
 ```
+
+## Metatile Order
 
 # Algorithm
 Below we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Check out `src/compiler.cpp` to see the full compilation algorithm in more detail.

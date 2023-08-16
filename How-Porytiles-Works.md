@@ -59,6 +59,9 @@ struct NormalizedPixels {
 };
 
 struct NormalizedTile {
+  // This is a vector to handle animations -- we won't cover that
+  // here since it unnecessarily complicates the general picture. For
+  // now just assume that all tiles have a single frame.
   std::vector<NormalizedPixels> frames;
   NormalizedPalette palette;
   bool hFlip;
@@ -71,6 +74,19 @@ A `NormalizedPalette` is the collection of BGR-converted colors present in an in
 The `NormalizedPixels` for a tile are indexes into a tile's `NormalizedPalette`. It is important to understand that these values are relative to the `NormalizedPalette`. They will not necessarily match the pixel indexes for the final `GBATile`.
 
 Finally, we have a `NormalizedTile`, which is a tile representation that is "normalized" via the `NormalizedPalette` and `NormalizedPixels` types. Additionally, a `NormalizedTile` contains some flags which specify if this tile is flipped in any way. We will see more on this below.
+
+## Decompiled Tileset
+A decompiled tileset is just a list of `RGBATile`s in a well-defined order. The Porytiles importer populates this structure by reading the input layer PNGs metatile-wise, in left-to-right, top-to-bottom order. The tiles are also layer-wise: bottom, middle, then top (this is slightly different for the dual layer case, we won't cover that here). The compiler doesn't actually care about these semantics -- it just takes the list of input tiles and processes them into a list of `Assignment`s.
+
+```C++
+struct DecompiledTileset {
+  std::vector<RGBATile> tiles;
+
+  // This field is related to animations -- we won't cover that
+  // here since it unnecessarily complicates the general picture
+  std::vector<DecompiledAnimation> anims;
+};
+```
 
 # Algorithm
 Below we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Check out `src/compiler.cpp` to see the full compilation algorithm in more detail.

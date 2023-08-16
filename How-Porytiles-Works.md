@@ -76,8 +76,8 @@ The `NormalizedPixels` for a tile are the indexes into a tile's `NormalizedPalet
 
 Finally, we have a `NormalizedTile`, which is a tile representation that is "normalized" via the `NormalizedPalette` and `NormalizedPixels` types. Additionally, a `NormalizedTile` contains some flags which specify if this tile is flipped in any way. We will see more on this below.
 
-### Normal Form
-Suppose we have some input `RGBATile` `T`. This tile can be flipped horizontally, vertically, or both, giving us `T_h`, `T_v`, and `T_hv` respectively. We define the normal form of `T`, call it `T_norm`, using the following method:
+### Normal Form Definition
+Suppose we have some input `RGBATile` `T`. This tile can be flipped horizontally, vertically, or both, giving us `T_h`, `T_v`, and `T_hv` respectively. We define the normal form of `T`, a `NormalizedTile` called `T_norm`, using the following method:
 
 1. Compute the `NormalizedPalette` for `T`, which fixes a value for its `NormalizedPixels`.
 
@@ -85,7 +85,9 @@ Suppose we have some input `RGBATile` `T`. This tile can be flipped horizontally
 
 3. Find the minimum value of `NormalizedPixels` for `T` and all the flips, where the minimum is the smallest value according to the "lexicographic" ordering. This is the order given by C++20's spaceship operator (`operator<=>`).
 
-4. The tile with the minimum value of `NormalizedPixels` becomes `T_norm`, the normal form of `T`.
+4. The tile with the minimum value of `NormalizedPixels` becomes `T_norm`, the normal form of `T`. We set the flip bits for `T_norm` according to which version of `T` ended up having the minimized `NormalizedPixels` (it could be `T` itself, but it also could have been one of the flip tiles).
+
+Thus the `NormalizedPalette` and `NormalizedPixels` for `T_norm` are the "canonical" `NormalizedPalette` and `NormalizedPixels` for `T`. Note that it is possible (and quite common) that the normal form of some tile `T` is one of the flips of `T`. 
 
 If you'd like to understand more about "lexicographic" ordering for arrays, please see the C++ documentation here: https://en.cppreference.com/w/cpp/container/array/operator_cmp
 
@@ -100,7 +102,7 @@ struct Assignment {
   bool vFlip;
 };
 ```
-Here, `tileIndex` is the index into `tiles.png` and `paletteIndex` tells us which of the hardware palettes this assignment should use. Finally, we define some flip variables, since `tiles.png` will only contain the [Normal Form](#normal-form) of each unique tile.
+Here, `tileIndex` is the index into `tiles.png` and `paletteIndex` tells us which of the hardware palettes this assignment should use. Finally, we define some flip variables, since `tiles.png` will only contain the [Normal Form](#normal-form-definition) of each unique tile.
 
 Next, we have a data type to represent a raw, decompiled tileset:
 

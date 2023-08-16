@@ -16,6 +16,6 @@ struct BGR15 {
 };
 ```
 
-The BGR15 format utilized by the Game Boy Advance hardware has 5 bits for the blue, green, and red channels respectively. The top bit is unused. Your tile assets, on the other hand, use RGBA32 format. This means that there will be precision loss when converting an RGBA color to a BGR color. Two unique colors in your tile assets may collapse into the same BGR color when compiled by Porytiles. This is not typically an issue, but Porytiles does provide a warning to detect this: `-Wcolor-precision-loss`. I suggest you enable it.
+The BGR15 format recognized by the Game Boy Advance hardware uses 5 bits for each of the blue, green, and red channels, respectively. The top bit is unused. Your tile assets, on the other hand, use RGBA32 format. This means that there will be precision loss when converting an RGBA color to a BGR color. Two unique colors in your RGBA tile assets may collapse into the same BGR color when compiled by Porytiles. This is not typically an issue, but Porytiles does provide a warning to detect this: `-Wcolor-precision-loss`. I suggest you enable it.
 
 ## Tiles

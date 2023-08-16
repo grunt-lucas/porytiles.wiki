@@ -46,7 +46,7 @@ struct GBATile {
 (For the special case of `-tiles-output-pal=true-color`, Porytiles technically writes out a combination of the 4-bit shifted GBATile pixel value with an 4-bit palette index in the top 4 bits of the PNG pixel. But that is beyond the scope of this document.)
 
 ## Normalized Types
-The normalization process is Porytiles's secret sauce (all thanks to the genius of [mrgriffin](https://github.com/mrgriffin)). Let's take a look at what these normalized types are, and then we will discuss what they mean.
+The normalization process is Porytiles's secret sauce (all thanks to the genius ideas of [mrgriffin](https://github.com/mrgriffin)). Let's take a look at what these normalized types are, and then we will discuss what they mean.
 
 ```C++
 struct NormalizedPalette {

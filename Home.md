@@ -18,7 +18,7 @@ Welcome to Porytiles!
 
 [Building From Source](https://github.com/grunt-lucas/porytiles/wiki/Building-From-Source)
 
-My First Demo
+[My First Demo](https://github.com/grunt-lucas/porytiles/wiki/My-First-Demo)
 
 
 ## Compilation

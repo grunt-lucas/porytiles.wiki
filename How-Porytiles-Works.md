@@ -75,7 +75,18 @@ The `NormalizedPixels` for a tile are indexes into a tile's `NormalizedPalette`.
 
 Finally, we have a `NormalizedTile`, which is a tile representation that is "normalized" via the `NormalizedPalette` and `NormalizedPixels` types. Additionally, a `NormalizedTile` contains some flags which specify if this tile is flipped in any way. We will see more on this below.
 
-## Decompiled Tileset
+## Compiler Data Types
+```C++
+struct Assignment {
+  std::size_t tileIndex;
+  std::size_t paletteIndex;
+  bool hFlip;
+  bool vFlip;
+
+  // Store this here for the attributes emitter
+  Attributes attributes;
+};
+```
 A decompiled tileset is just a list of `RGBATile`s in a well-defined order. The Porytiles importer populates this structure by reading the input layer PNGs metatile-wise, in left-to-right, top-to-bottom order. The tiles are also layer-wise: bottom, middle, then top (this is slightly different for the dual layer case, we won't cover that here). The compiler doesn't actually care about these semantics -- it just takes the list of input tiles and processes them into a list of `Assignment`s.
 
 ```C++

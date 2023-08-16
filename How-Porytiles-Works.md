@@ -1,7 +1,7 @@
 Below is a whirlwind tour of the inner workings of Porytiles. In many places, I have simplified the data structures for the purposes of explanation. It goes without saying that the actual source code is always the final word on how Porytiles works.
 
 # Types
-Porytiles makes use of quite a few custom types. We will discuss those first before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm.
+Porytiles makes use of quite a few custom types. We will discuss those first before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out `include/types.h` to see the type definitions in full detail.
 
 ## Color Types
 Porytiles makes use of two different color formats, the 32 bit RGBA format and the 16 bit BGR15 format:
@@ -73,4 +73,7 @@ The `NormalizedPixels` for a tile are indexes into a tile's `NormalizedPalette`.
 Finally, we have a `NormalizedTile`, which is a tile representation that is "normalized" via the `NormalizedPalette` and `NormalizedPixels` types. Additionally, a `NormalizedTile` contains some flags which specify if this tile is flipped in any way. We will see more on this below.
 
 # Algorithm
-TODO
+Below we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Check out `src/compiler.cpp` to see the full compilation algorithm in more detail.
+
+## Normalization
+

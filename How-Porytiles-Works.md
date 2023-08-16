@@ -43,7 +43,7 @@ struct GBATile {
 ```
 `GBATile`s are the format ultimately written to the output `tiles.png` file.
 
-(For the special case of `-tiles-output-pal=true-color`, Porytiles technically writes out a combination of the 4-bit shifted GBATile pixel value with an 4-bit palette index in the top 4 bits of the PNG pixel. But that is beyond the scope of this document.)
+(For the special case of `-tiles-output-pal=true-color`, Porytiles technically writes out a combination of the 4-bit shifted `GBATile` pixel value with a 4-bit palette index in the top 4 bits of the PNG pixel. But that is beyond the scope of this document.)
 
 ## Normalization
 ### Types

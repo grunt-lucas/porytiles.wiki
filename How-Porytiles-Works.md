@@ -47,7 +47,7 @@ struct GBATile {
 
 ## Normalization
 ### Types
-The normalization process is Porytiles's secret sauce (all thanks to the genius ideas of [mrgriffin](https://github.com/mrgriffin)). Let's take a look at what these normalized types are, and then we will discuss what they mean.
+The normalization process is Porytiles's secret sauce (thanks to the genius ideas of [mrgriffin](https://github.com/mrgriffin)). Let's take a look at what these normalized types are, and then we will discuss what they mean.
 
 ```C++
 struct NormalizedPalette {

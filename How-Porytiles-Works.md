@@ -77,7 +77,7 @@ The `NormalizedPixels` for a tile are the indexes into a tile's `NormalizedPalet
 Finally, we have a `NormalizedTile`, which is a tile representation that is "normalized" via the `NormalizedPalette` and `NormalizedPixels` types. Additionally, a `NormalizedTile` contains some flags which specify if this tile is flipped in any way. We will see more on this below.
 
 ### Normal Form
-Suppose we have some input tile `T`. This tile can be flipped horizontally, vertically, or both, giving us `T_h`, `T_v`, and `T_hv` respectively. We define the normal form of `T`, call it `T_norm`, using the following method:
+Suppose we have some input `RGBATile` `T`. This tile can be flipped horizontally, vertically, or both, giving us `T_h`, `T_v`, and `T_hv` respectively. We define the normal form of `T`, call it `T_norm`, using the following method:
 
 1. Compute the `NormalizedPalette` for `T`, which fixes a value for its `NormalizedPixels`.
 

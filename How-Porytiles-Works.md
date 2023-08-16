@@ -72,12 +72,22 @@ struct NormalizedTile {
 
 A `NormalizedPalette` is the collection of BGR-converted colors present in an input tile, with one additional constraint. The `NormalizedPalette` is constructed by iterating over the tile pixels in left-to-right, top-to-bottom order. Each unique encountered color is added to the `NormalizedPalette`, in order. This means that a `NormalizedPalette` has a _well-defined order_ for any given input tile. Two identical input tiles will always map to identical `NormalizedPalette`s.
 
-The `NormalizedPixels` for a tile are indexes into a tile's `NormalizedPalette`. It is important to understand that these values are relative to the `NormalizedPalette`. They will not necessarily match the pixel indexes for the final `GBATile`.
+The `NormalizedPixels` for a tile are the indexes into a tile's `NormalizedPalette`, defined in left-to-right, top-to-bottom pixel order. Note that the `NormalizedPalette` of a given tile fixes its `NormalizedPixels`, such that two identical tiles with the same `NormalizedPalette` will always have the same `NormalizedPixels`. It is also important to understand that these values are relative to the `NormalizedPalette`. They will not necessarily match the pixel indexes for the final `GBATile`.
 
 Finally, we have a `NormalizedTile`, which is a tile representation that is "normalized" via the `NormalizedPalette` and `NormalizedPixels` types. Additionally, a `NormalizedTile` contains some flags which specify if this tile is flipped in any way. We will see more on this below.
 
 ### Normal Form
-Under construction.
+Suppose we have some input tile `T`. This tile can be flipped horizontally, vertically, or both, giving us `T_h`, `T_v`, and `T_hv` respectively. We define the normal form of `T`, call it `T_norm`, using the following method:
+
+1. Compute the `NormalizedPalette` for `T`, which fixes a value for its `NormalizedPixels`.
+
+2. Compute `NormalizedPalette` (and thus `NormalizedPixels`) for `T_h`, `T_v`, and `T_hv`.
+
+3. Find the minimum value of `NormalizedPixels` for `T` and all the flips, where the minimum is the smallest value according to its "lexicographic" order. This is the order given by C++20's spaceship operator.
+
+4. The tile with the minimum value of `NormalizedPixels` becomes `T_norm`, the normal form.
+
+If you'd like to understand more about "lexicographic" ordering for arrays, please see the C++ documentation here: https://en.cppreference.com/w/cpp/container/array/operator_cmp
 
 ## Compiler Data
 We'll need a way to represent the data in `metatiles.bin`. Luckily that is pretty straightforward. `metatiles.bin` is simply a list of assignments, where a metatile is made of 12 total assignments, one for each subtile (assuming triple-layer). We define the assignment below like so:

@@ -46,6 +46,7 @@ struct GBATile {
 (For the special case of `-tiles-output-pal=true-color`, Porytiles technically writes out a combination of the 4-bit shifted GBATile pixel value with an 4-bit palette index in the top 4 bits of the PNG pixel. But that is beyond the scope of this document.)
 
 ## Normalized Types
+### Types
 The normalization process is Porytiles's secret sauce (all thanks to the genius ideas of [mrgriffin](https://github.com/mrgriffin)). Let's take a look at what these normalized types are, and then we will discuss what they mean.
 
 ```C++
@@ -75,7 +76,12 @@ The `NormalizedPixels` for a tile are indexes into a tile's `NormalizedPalette`.
 
 Finally, we have a `NormalizedTile`, which is a tile representation that is "normalized" via the `NormalizedPalette` and `NormalizedPixels` types. Additionally, a `NormalizedTile` contains some flags which specify if this tile is flipped in any way. We will see more on this below.
 
+### Normal Form
+
+
 ## Compiler Data Types
+We'll need a way to represent the data in `metatiles.bin`. Luckily that is pretty straightforward. `metatiles.bin` is simply a list of assignments, where a metatile is made of 12 total assignmetns, one for each subtile (assuming triple-layer). We define the assignment below like so:
+
 ```C++
 struct Assignment {
   std::size_t tileIndex;
@@ -87,6 +93,8 @@ struct Assignment {
   Attributes attributes;
 };
 ```
+Here, `tileIndex` is the index into `tiles.png`, `paletteIndex` tells us which of the hardware palettes this assignment should use. Finally, we define some flip variables, since `tiles.png` will only contain the normal form of each unique tile.
+
 A decompiled tileset is just a list of `RGBATile`s in a well-defined order. The Porytiles importer populates this structure by reading the input layer PNGs metatile-wise, in left-to-right, top-to-bottom order. The tiles are also layer-wise: bottom, middle, then top (this is slightly different for the dual layer case, we won't cover that here). The compiler doesn't actually care about these semantics -- it just takes the list of input tiles and processes them into a list of `Assignment`s.
 
 ```C++

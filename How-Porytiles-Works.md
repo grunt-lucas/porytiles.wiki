@@ -88,14 +88,11 @@ struct Assignment {
   std::size_t paletteIndex;
   bool hFlip;
   bool vFlip;
-
-  // Store this here for the attributes emitter
-  Attributes attributes;
 };
 ```
-Here, `tileIndex` is the index into `tiles.png`, `paletteIndex` tells us which of the hardware palettes this assignment should use. Finally, we define some flip variables, since `tiles.png` will only contain the normal form of each unique tile.
+Here, `tileIndex` is the index into `tiles.png` and `paletteIndex` tells us which of the hardware palettes this assignment should use. Finally, we define some flip variables, since `tiles.png` will only contain the [Normal Form](#normal-form) of each unique tile.
 
-A decompiled tileset is just a list of `RGBATile`s in a well-defined order. The Porytiles importer populates this structure by reading the input layer PNGs in _Metatile Order_ (more on that below). The tiles are also layer-wise: bottom, middle, then top (this is slightly different for the dual layer case, we won't cover that here). The compiler doesn't actually care about these semantics -- it just takes the list of input tiles and processes them into a list of `Assignment`s.
+Next, we have a data type to represent a raw, decompiled tileset:
 
 ```C++
 struct DecompiledTileset {
@@ -106,6 +103,25 @@ struct DecompiledTileset {
   std::vector<DecompiledAnimation> anims;
 };
 ```
+
+A `DecompiledTileset` is just a list of `RGBATile`s in a [well-defined order](#metatile-order). The Porytiles importer populates this structure by reading the input layer PNGs in [Metatile Order](#metatile-order). The compiler doesn't actually care about these semantics -- it just takes the list of input tiles and processes them into a compiled tileset, which includes a list of `Assignment`s, in the order that they are given. It's the job of the importer and the emitter to worry about the ordering of inputs and outputs.
+
+A compiled tileset looks like:
+
+```C++
+struct CompiledTileset {
+  // this field will become tiles.png
+  std::vector<GBATile> tiles;
+
+  // this field will become palettes/*.pal
+  std::vector<GBAPalette> palettes;
+
+  // this field will become metatiles.bin
+  std::vector<Assignment> assignments;
+};
+```
+
+We haven't covered `GBAPalette`, but note that it is just an array of BGR colors, like a `NormalizedPalette`. Unlike `NormalizedPalette`, however, a `GBAPalette` represents a final hardware palette. Later we will see how an arbitrary number of tile `NormalizedPalette`s are assigned to a fixed number of `GBAPalette`s.
 
 ## Metatile Order
 

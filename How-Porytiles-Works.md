@@ -4,7 +4,7 @@ Below is a whirlwind tour of the inner workings of Porytiles. In many places, I 
 Porytiles makes use of quite a few custom types. We will discuss those first before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out [`include/types.h`](https://github.com/grunt-lucas/porytiles/blob/trunk/include/types.h) to see the type definitions in full detail.
 
 ## Colors
-Porytiles makes use of two different color formats, the 32 bit RGBA format and the 16 bit BGR15 format:
+Porytiles makes use of two different color formats, the 32-bit RGBA format and the 16-bit BGR15 format:
 
 ```C++
 struct RGBA32 {

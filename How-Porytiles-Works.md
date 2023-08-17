@@ -1,7 +1,7 @@
-Below is a whirlwind tour of the inner workings of Porytiles. In many places, I have slightly simplified the data structures and compilation algorithm for purposes of explanation. It goes without saying that the actual source code is always the final word on how Porytiles works.
+Below is a whirlwind tour of the inner workings of the Porytiles compiler. In many places, I have slightly simplified the data structures and compilation algorithm for purposes of explanation. It goes without saying that the actual source code is always the final word on how Porytiles works.
 
-# Types
-Porytiles makes use of quite a few custom types. We will discuss those first before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out [`include/types.h`](https://github.com/grunt-lucas/porytiles/blob/trunk/include/types.h) to see the type definitions in full detail.
+# Compiler Inputs and Outputs
+Porytiles makes use of quite a few custom types. We will first discuss the compiler's input and output types before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out [`include/types.h`](https://github.com/grunt-lucas/porytiles/blob/trunk/include/types.h) to see the type definitions in full detail.
 
 ## Colors
 Porytiles makes use of two different color formats, the 32-bit RGBA format and the 16-bit BGR15 format:
@@ -21,7 +21,7 @@ struct BGR15 {
 
 The BGR15 format recognized by the Game Boy Advance hardware uses 5 bits for each of the blue, green, and red channels, respectively. The top bit is unused. Your tile assets, on the other hand, use RGBA32 format. This means that there will be precision loss when converting an RGBA color to a BGR color. Two unique colors in your RGBA tile assets may collapse into the same BGR color when compiled by Porytiles. This won't break your tileset, but it usually indicates an unintentional user oversight. Porytiles provides a warning to detect color precision collapse: `-Wcolor-precision-loss`. I suggest you enable it.
 
-## Raw Tiles
+## Input-related Types
 Porytiles uses two different raw tile types (raw as opposed to normalized tiles, which we will see shortly).
 
 Raw RGBA32 tiles are represented as:
@@ -36,6 +36,21 @@ struct RGBATile {
 
 GBA tiles are indexed, that is, each pixel is an 8-bit index into a particular palette. For Porytiles these indexes will always be valued between 0 and 15, since Porytiles is designed to work with overworld graphics which always use 4bpp tiles.
 
+### Input: Decompiled Tileset
+
+```C++
+struct DecompiledTileset {
+  std::vector<RGBATile> tiles;
+
+  // This field is related to animations -- we won't cover that
+  // here since it unnecessarily complicates the general picture
+  std::vector<DecompiledAnimation> anims;
+};
+```
+
+A `DecompiledTileset` is just a list of `RGBATile`s in a [well-defined order](#metatile-order). The Porytiles importer populates this structure by reading the input layer PNGs in [Metatile Order](#metatile-order). The compiler doesn't actually care about these semantics -- it just takes the list of input tiles and processes them into a compiled tileset, which includes a list of `Assignment`s, in the order that they are given. It's the job of the importer and the emitter to worry about the ordering of inputs and outputs.
+
+## Output-related Types
 ```C++
 struct GBATile {
   std::array<std::uint8_t, 64> colorIndexes;
@@ -45,8 +60,47 @@ struct GBATile {
 
 (For the special case of `-tiles-output-pal=true-color`, Porytiles technically writes out a combination of the 4-bit `GBATile` pixel value with a 4-bit palette index to the 8-bit PNG pixel. But that is beyond the scope of this document.)
 
+We'll need a way to represent the data in `metatiles.bin`. Luckily that is pretty straightforward. `metatiles.bin` is simply a list of assignments, where a metatile is made of 12 total assignments, one for each subtile (assuming triple-layer). We define the assignment below like so:
+
+```C++
+struct Assignment {
+  std::size_t tileIndex;
+  std::size_t paletteIndex;
+  bool hFlip;
+  bool vFlip;
+};
+```
+Here, `tileIndex` is the index into `tiles.png` and `paletteIndex` tells us which of the hardware palettes this assignment should use. Finally, we define some flip variables, since `tiles.png` will only contain the [Normal Form](#normal-form-definition) of each unique tile.
+
+### Output: Compiled Tileset
+
+```C++
+struct CompiledTileset {
+  // this field will become tiles.png
+  std::vector<GBATile> tiles;
+
+  // this field will become palettes/*.pal
+  std::vector<GBAPalette> palettes;
+
+  // this field will become metatiles.bin
+  std::vector<Assignment> assignments;
+};
+```
+
+We haven't covered `GBAPalette`, but note that it is just an array of BGR colors, that represents a final hardware palette.
+
+## Metatile Order
+Metatile order, i.e. the order of a valid `metatiles.bin`, is metatile-wise left-to-right, top-to-bottom; layer-wise bottom, middle, top; subtile-wise left-to-right, top-to-bottom. So what the heck does that mean?
+
+TODO : add a visual diagram here
+
+# Algorithm
+Below we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Check out [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp) to see the full compilation algorithm in more detail.
+
 ## Normalization
-### Types
+Before we discuss the compilation algorithm, let's take a brief detour to cover normalization. The normalization process and its associated types are an important intermediate representation that helps the compile algorithm handle flips and color allocation.
+
+### Normalized Types
 The normalization process is Porytiles's secret sauce (thanks to the genius ideas of [mrgriffin](https://github.com/mrgriffin)). Let's take a look at what these normalized types are, and then we will discuss what they mean.
 
 ```C++
@@ -91,58 +145,6 @@ Thus the `NormalizedPalette` and `NormalizedPixels` for `T_norm` are the "canoni
 
 If you'd like to understand more about "lexicographic" ordering for arrays, please see the C++ documentation here: https://en.cppreference.com/w/cpp/container/array/operator_cmp
 
-## Compiler Data
-We'll need a way to represent the data in `metatiles.bin`. Luckily that is pretty straightforward. `metatiles.bin` is simply a list of assignments, where a metatile is made of 12 total assignments, one for each subtile (assuming triple-layer). We define the assignment below like so:
-
-```C++
-struct Assignment {
-  std::size_t tileIndex;
-  std::size_t paletteIndex;
-  bool hFlip;
-  bool vFlip;
-};
-```
-Here, `tileIndex` is the index into `tiles.png` and `paletteIndex` tells us which of the hardware palettes this assignment should use. Finally, we define some flip variables, since `tiles.png` will only contain the [Normal Form](#normal-form-definition) of each unique tile.
-
-Next, we have a data type to represent a raw, decompiled tileset:
-
-```C++
-struct DecompiledTileset {
-  std::vector<RGBATile> tiles;
-
-  // This field is related to animations -- we won't cover that
-  // here since it unnecessarily complicates the general picture
-  std::vector<DecompiledAnimation> anims;
-};
-```
-
-A `DecompiledTileset` is just a list of `RGBATile`s in a [well-defined order](#metatile-order). The Porytiles importer populates this structure by reading the input layer PNGs in [Metatile Order](#metatile-order). The compiler doesn't actually care about these semantics -- it just takes the list of input tiles and processes them into a compiled tileset, which includes a list of `Assignment`s, in the order that they are given. It's the job of the importer and the emitter to worry about the ordering of inputs and outputs.
-
-A compiled tileset looks like:
-
-```C++
-struct CompiledTileset {
-  // this field will become tiles.png
-  std::vector<GBATile> tiles;
-
-  // this field will become palettes/*.pal
-  std::vector<GBAPalette> palettes;
-
-  // this field will become metatiles.bin
-  std::vector<Assignment> assignments;
-};
-```
-
-We haven't covered `GBAPalette`, but note that it is just an array of BGR colors, like a `NormalizedPalette`. Unlike `NormalizedPalette`, however, a `GBAPalette` represents a final hardware palette. Later we will see how an arbitrary number of tile `NormalizedPalette`s are assigned to a fixed number of `GBAPalette`s.
-
-## Metatile Order
-Metatile order, i.e. the order of a valid `metatiles.bin`, is metatile-wise left-to-right, top-to-bottom; layer-wise bottom, middle, top; subtile-wise left-to-right, top-to-bottom. So what the heck does that mean?
-
-TODO : add a visual diagram here
-
-# Algorithm
-Below we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Check out `src/compiler.cpp` to see the full compilation algorithm in more detail.
-
-## Normalizing the input tiles
+## Step 1: normalizing the input tiles
 Under construction.
 

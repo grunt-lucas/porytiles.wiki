@@ -4,9 +4,9 @@ Below is a whirlwind tour of the inner workings of the Porytiles compiler. In ma
 - [Compiler Inputs and Outputs](#compiler-inputs-and-outputs)
   * [Colors](#colors)
   * [Input-related Types](#input-related-types)
-    + [Input: Decompiled Tileset](#input--decompiled-tileset)
+    + [Decompiled Tileset](#decompiled-tileset)
   * [Output-related Types](#output-related-types)
-    + [Output: Compiled Tileset](#output--compiled-tileset)
+    + [Compiled Tileset](#compiled-tileset)
   * [Metatile Order](#metatile-order)
 - [Algorithm](#algorithm)
   * [Normalization](#normalization)
@@ -50,7 +50,7 @@ struct RGBATile {
 
 GBA tiles are indexed, that is, each pixel is an 8-bit index into a particular palette. For Porytiles these indexes will always be valued between 0 and 15, since Porytiles is designed to work with overworld graphics which always use 4bpp tiles.
 
-### Input: Decompiled Tileset
+### Decompiled Tileset
 
 ```C++
 struct DecompiledTileset {
@@ -86,7 +86,7 @@ struct Assignment {
 ```
 Here, `tileIndex` is the index into `tiles.png` and `paletteIndex` tells us which of the hardware palettes this assignment should use. Finally, we define some flip variables, since `tiles.png` will only contain the [Normal Form](#normal-form-definition) of each unique tile.
 
-### Output: Compiled Tileset
+### Compiled Tileset
 
 ```C++
 struct CompiledTileset {

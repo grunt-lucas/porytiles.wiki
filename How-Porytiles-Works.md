@@ -87,7 +87,7 @@ struct CompiledTileset {
 };
 ```
 
-We haven't covered `GBAPalette`, but note that it is just an array of BGR colors, that represents a final hardware palette.
+We haven't covered `GBAPalette`, but note that it is just an array of BGR colors that represents a final hardware palette.
 
 ## Metatile Order
 Metatile order, i.e. the order of a valid `metatiles.bin`, is metatile-wise left-to-right, top-to-bottom; layer-wise bottom, middle, top; subtile-wise left-to-right, top-to-bottom. So what the heck does that mean?

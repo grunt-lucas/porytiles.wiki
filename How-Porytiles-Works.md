@@ -1,19 +1,5 @@
 Below is a whirlwind tour of the inner workings of the Porytiles compiler. In many places, I have slightly simplified the data structures and compilation algorithm for purposes of explanation. It goes without saying that the actual source code is always the final word on how Porytiles works.
 
-# Table of Contents
-- [Compiler Inputs and Outputs](#compiler-inputs-and-outputs)
-  * [Colors](#colors)
-  * [Input-related Types](#input-related-types)
-    + [Decompiled Tileset](#decompiled-tileset)
-  * [Output-related Types](#output-related-types)
-    + [Compiled Tileset](#compiled-tileset)
-  * [Metatile Order](#metatile-order)
-- [Algorithm](#algorithm)
-  * [Normalization](#normalization)
-    + [Normalized Types](#normalized-types)
-    + [Normal Form Definition](#normal-form-definition)
-  * [Step 1 - Normalizing the input tiles](#step-1---normalizing-the-input-tiles)
-
 # Compiler Inputs and Outputs
 Porytiles makes use of quite a few custom types. We will first discuss the compiler's input and output types before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out [`include/types.h`](https://github.com/grunt-lucas/porytiles/blob/trunk/include/types.h) to see the type definitions in full detail.
 

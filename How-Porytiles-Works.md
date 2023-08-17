@@ -12,7 +12,7 @@ Below is a whirlwind tour of the inner workings of the Porytiles compiler. In ma
   * [Normalization](#normalization)
     + [Normalized Types](#normalized-types)
     + [Normal Form Definition](#normal-form-definition)
-  * [Step 1: normalizing the input tiles](#step-1--normalizing-the-input-tiles)
+  * [Step 1 - Normalizing the input tiles](#step-1---normalizing-the-input-tiles)
 
 # Compiler Inputs and Outputs
 Porytiles makes use of quite a few custom types. We will first discuss the compiler's input and output types before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out [`include/types.h`](https://github.com/grunt-lucas/porytiles/blob/trunk/include/types.h) to see the type definitions in full detail.
@@ -159,6 +159,6 @@ Thus the `NormalizedPalette` and `NormalizedPixels` for `T_norm` are the "canoni
 
 If you'd like to understand more about "lexicographic" ordering for arrays, please see the C++ documentation here: https://en.cppreference.com/w/cpp/container/array/operator_cmp
 
-## Step 1: normalizing the input tiles
+## Step 1 - Normalizing the input tiles
 Under construction.
 

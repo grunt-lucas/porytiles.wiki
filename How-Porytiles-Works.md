@@ -101,9 +101,59 @@ struct CompiledTileset {
 We haven't covered `GBAPalette`, but note that it is just an array of BGR colors that represents a final hardware palette.
 
 ## Metatile Order
-Metatile order, i.e. the order of a valid `metatiles.bin`, is metatile-wise left-to-right, top-to-bottom; layer-wise bottom, middle, top; subtile-wise left-to-right, top-to-bottom. So what the heck does that mean?
+_Metatile order_, i.e. the order of a valid `metatiles.bin`, is metatile-wise left-to-right, top-to-bottom; layer-wise bottom, middle, top; subtile-wise left-to-right, top-to-bottom. So what the heck does that mean?
 
-TODO : add a visual diagram here
+In the following diagram, each "metatile" is one 16x16 pixel square of your corresponding layer PNG. The squares labeled S0, S1, S2, and S3 are the 4 8x8 subtiles that make up your metatile. They are elsewhere referred to as the northwest, northeast, southwest, and southeast subtile, respectively. For the sake of example, assume your input metatile sheet are 2 metatiles tall.
+
+```
+BOTTOM.PNG
+
+     Metatile 0                                          Metatile 7
+-------------------                                 -------------------
+|        |        |                                 |        |        |
+|   S0   |   S1   |                                 |   S0   |   S1   |
+|        |        |                                 |        |        |
+|--------|--------|  .. (6 metatiles not shown) ..  |--------|--------|
+|        |        |                                 |        |        |
+|   S2   |   S3   |                                 |   S2   |   S3   |
+|        |        |                                 |        |        |
+-------------------                                 -------------------
+
+     Metatile 8                                          Metatile 15
+-------------------                                 -------------------
+|        |        |                                 |        |        |
+|   S0   |   S1   |                                 |   S0   |   S1   |
+|        |        |                                 |        |        |
+|--------|--------|  .. (6 metatiles not shown) ..  |--------|--------|
+|        |        |                                 |        |        |
+|   S2   |   S3   |                                 |   S2   |   S3   |
+|        |        |                                 |        |        |
+-------------------                                 -------------------
+
+MIDDLE.PNG
+Same as above...
+
+TOP.PNG
+Same as above...
+```
+
+Given the above diagram, we can restate _metatile order_ in the following way:
+
+```
+bottom metatile 0 S0, bottom metatile 0 S1, bottom metatile 0 S2, bottom metatile 0 S3,
+middle metatile 0 S0, middle metatile 0 S1, middle metatile 0 S2, middle metatile 0 S3,
+top metatile 0 S0, top metatile 0 S1, top metatile 0 S2, top metatile 0 S3,
+
+bottom metatile 1 S0, bottom metatile 1 S1, bottom metatile 1 S2, bottom metatile 1 S3,
+middle metatile 1 S0, middle metatile 1 S1, middle metatile 1 S2, middle metatile 1 S3,
+top metatile 1 S0, top metatile 1 S1, top metatile 1 S2, top metatile 1 S3,
+
+....
+
+bottom metatile 15 S0, bottom metatile 15 S1, bottom metatile 15 S2, bottom metatile 15 S3,
+middle metatile 15 S0, middle metatile 15 S1, middle metatile 15 S2, middle metatile 15 S3,
+top metatile 15 S0, top metatile 15 S1, top metatile 15 S2, top metatile 15 S3,
+```
 
 # Algorithm
 Below we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Check out [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp) to see the full compilation algorithm in more detail.
@@ -161,13 +211,17 @@ with those later.
 ```C++
 // A convenience definition, we want to tag each tile with a unique integral index
 using IndexedNormTile = std::pair<std::size_t, porytiles::NormalizedTile>;
+
 /*
  * Build indexed normalized tiles, order of this vector matches the decompiled iteration order.
  */
-std::vector<IndexedNormTile> indexedNormTiles = normalizeDecompTiles(ctx, decompiledTileset);
+std::vector<IndexedNormTile> indexedNormTiles = normalizeDecompTiles(decompiledTileset);
 ```
 
 `normalizeDecompTiles` here is doing a lot of work, but effectively it just follows the basic algorithm laid out in the
 [Normal Form Definition](#normal-form-definition) section above. Please see the source code for more details on how this
 algorithm is actually implemented.
+
+## Step 2 - Build the color index map
+Under construction.
 

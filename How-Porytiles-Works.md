@@ -159,7 +159,8 @@ this normalization process, we may end up with some repeat `NormalizedTile`s in 
 with those later.
 
 ```C++
-using IndexedNormTile = std::pair<porytiles::DecompiledIndex, porytiles::NormalizedTile>;
+// A convenience definition, we want to tag each tile with a unique integral index
+using IndexedNormTile = std::pair<std::size_t, porytiles::NormalizedTile>;
 /*
  * Build indexed normalized tiles, order of this vector matches the decompiled iteration order.
  */

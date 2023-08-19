@@ -326,7 +326,10 @@ auto matchNormalizedWithColorSets(const std::unordered_map<BGR15, std::size_t> &
   std::vector<ColorSet> colorSets;
   for (const auto &[index, normalizedTile] : indexedNormalizedTiles) {
     // Compute the ColorSet for this normalized tile, then add it to our indexes
-    auto colorSet = toColorSet(colorIndexMap, normalizedTile.palette);
+    ColorSet colorSet{};
+    for (int i = 1; i < normalizedTile.palette.size; i++) {
+      colorSet.set(colorIndexMap.at(normalizedTile.palette.colors.at(i)));
+    }
     indexedNormTilesWithColorSets.emplace_back(index, normalizedTile, colorSet);
     if (!uniqueColorSets.contains(colorSet)) {
       colorSets.push_back(colorSet);

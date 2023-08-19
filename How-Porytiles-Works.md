@@ -304,14 +304,13 @@ Remember, these global indexes came from our color index map in Step 2
 Let's look at a bit more pseudocode:
 
 ```C++
-/*
- * colorSets is a vector: this enforces a well-defined ordering so tileset compilation results are identical across
- * all compilers and platforms. A ColorSet is just a bitset<240> that marks which colors are present (indexes are
- * based on the colorIndexMaps from above)
- */
 using IndexedNormTileWithColorSet = std::tuple<std::size_t, NormalizedTile, ColorSet>;
-// std::vector<IndexedNormTilesWithColorSet> indexedNormTilesWithColorSets
-// std::vector<ColorSets> colorSets
+
+/*
+ * Here, colorSets is a vector: this enforces a well-defined ordering so tileset compilation results are identical
+ * across all compilers and platforms. A ColorSet is just a bitset<240> that marks which colors are present (indexes
+ * are based on the colorIndexMaps from above)
+ */
 auto [indexedNormTilesWithColorSets, colorSets] = matchNormalizedWithColorSets(colorIndexMap, indexedNormTiles);
 ```
 

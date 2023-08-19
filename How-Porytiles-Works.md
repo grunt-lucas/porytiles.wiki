@@ -1,4 +1,4 @@
-Below is a whirlwind tour of the inner workings of the Porytiles compiler. In many places, I have slightly simplified the data structures and compilation algorithm for purposes of explanation. E.g. I have removed all the animation specific code for this explanation, since it unnecessarily complicates conveyance of the general thrust of the algorithm. It goes without saying that the actual source code is always the final word on how Porytiles works.
+Below is a whirlwind tour of the inner workings of the Porytiles compiler. In many places, I have simplified the data structures and compilation algorithm for purposes of explanation. E.g. I have removed all the animation specific code from this explanation, since it unnecessarily complicates the general thrust of the algorithm. It goes without saying that the actual source code is always the final word on how Porytiles works.
 
 # Table of Contents
 - [Table of Contents](#table-of-contents)
@@ -16,6 +16,7 @@ Below is a whirlwind tour of the inner workings of the Porytiles compiler. In ma
   - [Step 1 - Normalize the input tiles](#step-1---normalize-the-input-tiles)
   - [Step 2 - Build the color index map](#step-2---build-the-color-index-map)
   - [Step 3 - Match NormalizedTiles with their ColorSets](#step-3---match-normalizedtiles-with-their-colorsets)
+  - [Step 4 - Assign all the color sets to logical palettes](#step-4---assign-all-the-color-sets-to-logical-palettes)
 
 # Compiler Inputs and Outputs
 Porytiles makes use of quite a few custom types. We will first discuss the compiler's input and output types before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out [`include/types.h`](https://github.com/grunt-lucas/porytiles/blob/trunk/include/types.h) to see the type definitions in full detail.
@@ -158,7 +159,7 @@ top metatile 15 S0, top metatile 15 S1, top metatile 15 S2, top metatile 15 S3,
 ```
 
 # Algorithm
-Below we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Many of the code snippets here are C++ pseudocode, intended to give you the feel of the algorithm without bogging you down in minutiae. Check out [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp) to see the full compilation algorithm in more detail.
+Now we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Many of the code snippets here are C++ pseudocode, intended to give you the feel of the algorithm without bogging you down in minutiae. Check out [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp) to see the full compilation algorithm in more detail.
 
 ## An Aside On Normalization
 Before we discuss the compilation algorithm, let's take a brief detour to cover normalization. The normalization process and its associated types are an important intermediate representation that helps the compile algorithm handle flips and color allocation.
@@ -212,7 +213,7 @@ with those later.
 
 ```C++
 // A convenience definition, we want to tag each tile with a unique integral index
-using IndexedNormTile = std::pair<std::size_t, porytiles::NormalizedTile>;
+using IndexedNormTile = std::pair<std::size_t, NormalizedTile>;
 
 /*
  * Build indexed normalized tiles, order of this vector matches the decompiled iteration order.
@@ -264,4 +265,82 @@ auto buildColorIndexMaps(const std::vector<IndexedNormTile> &normalizedTiles) {
 ```
 
 ## Step 3 - Match NormalizedTiles with their ColorSets
+First, let's take a look at the `ColorSet`:
+
+```C++
+using ColorSet = std::bitset<240>;
+```
+
+If you aren't familiar with `std::bitset<N>`, that's OK. Basically, it's just a giant array of N bits that we can easily access and toggle via its provided access functions. For example, we can do something like the following:
+
+```C++
+std::bitset<5> bitset1{}; // 0 0 0 0 0
+std::bitset<5> bitset2{}; // 0 0 0 0 0
+
+// set bit 0 to true
+bitset1.set(0); // 0 0 0 0 1
+// now set bit 3 to true
+bitset1.set(3); // 0 1 0 0 1
+
+// set bit 1 to true
+bitset2.set(1); // 0 0 0 1 0
+
+// We can OR two bitsets together to get a third, this will come in handy
+std::bitset<5> bitset3 = bitset1 | bitset2;
+// bitset 3 now looks like:
+// 0 1 0 1 1
+```
+
+Now you might see where we are going with this. The colors present in a `NormalizeTile`'s palette can be easily represented by a `ColorSet`, i.e. a `std::bitset<240>`. Since we have a map of unique colors to unique indexes between 0 and 240, each bit position can represent the presence of a particular color in our tile. Example diagram:
+
+```
+NormalizedTile 0 Color Set
+
+Indexes: 239 238 237     7 6 5 4 3 2 1 0
+Values:    0   0   0 ... 0 1 1 0 0 1 0 1
+
+NormalizedTile 0 contained the BGR colors at global index 0, 2, 5, and 6
+Remember, these global indexes came from our color index map in Step 2
+```
+
+Let's look at a bit more pseudocode:
+
+```C++
+/*
+ * colorSets is a vector: this enforces a well-defined ordering so tileset compilation results are identical across
+ * all compilers and platforms. A ColorSet is just a bitset<240> that marks which colors are present (indexes are
+ * based on the colorIndexMaps from above)
+ */
+using IndexedNormTileWithColorSet = std::tuple<std::size_t, NormalizedTile, ColorSet>;
+// std::vector<IndexedNormTilesWithColorSet> indexedNormTilesWithColorSets
+// std::vector<ColorSets> colorSets
+auto [indexedNormTilesWithColorSets, colorSets] = matchNormalizedWithColorSets(colorIndexMap, indexedNormTiles);
+```
+
+The matching process is fairly straight forward:
+
+```C++
+auto matchNormalizedWithColorSets(const std::unordered_map<BGR15, std::size_t> &colorIndexMap,
+                                  const std::vector<IndexedNormTile> &indexedNormalizedTiles)
+{
+  std::vector<IndexedNormTileWithColorSet> indexedNormTilesWithColorSets;
+  std::unordered_set<ColorSet> uniqueColorSets;
+  std::vector<ColorSet> colorSets;
+  for (const auto &[index, normalizedTile] : indexedNormalizedTiles) {
+    // Compute the ColorSet for this normalized tile, then add it to our indexes
+    auto colorSet = toColorSet(colorIndexMap, normalizedTile.palette);
+    indexedNormTilesWithColorSets.emplace_back(index, normalizedTile, colorSet);
+    if (!uniqueColorSets.contains(colorSet)) {
+      colorSets.push_back(colorSet);
+      uniqueColorSets.insert(colorSet);
+    }
+  }
+  return std::pair{indexedNormTilesWithColorSets, colorSets};
+}
+```
+
+Now, every `NormalizedTile` is tagged with a `ColorSet` that represents its constituent colors. Additionally, we have a bare list of all the `ColorSet`s, which we will use in the next step.
+
+
+## Step 4 - Assign all the color sets to logical palettes
 Under construction.

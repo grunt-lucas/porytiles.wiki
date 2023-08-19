@@ -13,7 +13,9 @@ Below is a whirlwind tour of the inner workings of the Porytiles compiler. In ma
   - [An Aside On Normalization](#an-aside-on-normalization)
     - [Normalized Types](#normalized-types)
     - [Normal Form Definition](#normal-form-definition)
-  - [Step 1 - Normalizing the input tiles](#step-1---normalizing-the-input-tiles)
+  - [Step 1 - Normalize the input tiles](#step-1---normalize-the-input-tiles)
+  - [Step 2 - Build the color index map](#step-2---build-the-color-index-map)
+  - [Step 3 - Match NormalizedTiles with their ColorSets](#step-3---match-normalizedtiles-with-their-colorsets)
 
 # Compiler Inputs and Outputs
 Porytiles makes use of quite a few custom types. We will first discuss the compiler's input and output types before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out [`include/types.h`](https://github.com/grunt-lucas/porytiles/blob/trunk/include/types.h) to see the type definitions in full detail.
@@ -203,7 +205,7 @@ Thus the `NormalizedPalette` and `NormalizedPixels` for `T_norm` are the "canoni
 
 If you'd like to understand more about "lexicographic" ordering for arrays, please see the C++ documentation here: https://en.cppreference.com/w/cpp/container/array/operator_cmp
 
-## Step 1 - Normalizing the input tiles
+## Step 1 - Normalize the input tiles
 The first compilation step is to take the decompiled `RGBATile`s and transform them into `NormalizedTile`s. As part of
 this normalization process, we may end up with some repeat `NormalizedTile`s in our final vector. That's OK! We'll deal
 with those later.
@@ -223,7 +225,7 @@ std::vector<IndexedNormTile> indexedNormTiles = normalizeDecompTiles(decompiledT
 algorithm is actually implemented.
 
 ## Step 2 - Build the color index map
-The next step is to build a map from each unique BGR color present in the input to a unique integer index. The process is fairly straightforward. If this is a secondary tileset, we start by carrying over the colors present in the paired primary set. Then we simply iterate over all the normalized colors and save each unique color we see into the map, incrementing an index as we go.
+The next step is to build a map from each unique BGR color present in the input to a unique integer index. The process is fairly straightforward. If this is a secondary tileset, we start by carrying over the colors present in the paired primary set. Then we simply iterate over all the normalized colors and save each unique color we see into the map, incrementing an index as we go. The index range is between 0 and 240. 240 because we have 15 colors per palette (recall the first palette slot must be reserved for the transparency color), and 16 total BG palettes (in practice, none of the Generation 3 Pokémon games actually let you use all 16 BG palettes for overworld graphics).
 
 ```C++
 /*
@@ -231,5 +233,35 @@ The next step is to build a map from each unique BGR color present in the input 
  */
 std::unordered_map<BGR15, std::size_t> colorIndexMap = getPrimarySetColorIndexesIfPresent();
 colorIndexMap.insertAll(buildColorIndexMap(indexedNormTiles));
+
+// A rough idea of what this function looks like
+auto buildColorIndexMaps(const std::vector<IndexedNormTile> &normalizedTiles) {
+  std::unordered_map<BGR15, std::size_t> colorIndexes;
+  std::size_t colorIndex = 0;
+  for (const auto &[_, normalizedTile] : normalizedTiles) {
+    // i starts at 1, since first color in each palette is the transparency color
+    for (int i = 1; i < normalizedTile.palette.size; i++) {
+      const BGR15 &color = normalizedTile.palette.colors[i];
+      bool inserted = colorIndexes.insert(std::pair{color, colorIndex}).second;
+      if (inserted) {
+        indexesToColors.insert(std::pair{colorIndex, color});
+        colorIndex++;
+      }
+    }
+  }
+
+  /*
+   * This error is merely a fail-early heuristic. E.g. just because a primary tileset passes this check does not mean
+   * it is actually allocatable.
+   */
+  std::size_t allowed = (PAL_SIZE - 1) * config.maxAllowedPalettes;
+  if (colorIndex > allowed) {
+    throw;
+  }
+
+  return colorIndexes;
+}
 ```
 
+## Step 3 - Match NormalizedTiles with their ColorSets
+Under construction.

@@ -72,7 +72,7 @@ GBA tiles are indexed, that is, each pixel is an 8-bit index into a particular p
 
 (For the special case of `-tiles-output-pal=true-color`, Porytiles technically writes out a combination of the 4-bit `GBATile` pixel value with a 4-bit palette index to the 8-bit PNG pixel. But that is beyond the scope of this document.)
 
-We'll need a way to represent the data in `metatiles.bin`. Luckily that is pretty straightforward. `metatiles.bin` is simply a list of assignments, where a metatile is made of 12 total assignments, one for each subtile (assuming triple-layer). We define the assignment below like so:
+We'll also need a way to represent the data in `metatiles.bin`. Luckily that is pretty straightforward. `metatiles.bin` is simply a list of assignments, where a metatile is made of 12 total assignments, one for each subtile (assuming triple-layer). We define the assignment below like so:
 
 ```C++
 struct Assignment {

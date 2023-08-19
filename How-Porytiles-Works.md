@@ -156,7 +156,7 @@ top metatile 15 S0, top metatile 15 S1, top metatile 15 S2, top metatile 15 S3,
 ```
 
 # Algorithm
-Below we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Check out [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp) to see the full compilation algorithm in more detail.
+Below we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Many of the code snippets here are C++ pseudocode, intended to give you the feel of the algorithm without bogging you down in minutiae. Check out [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp) to see the full compilation algorithm in more detail.
 
 ## An Aside On Normalization
 Before we discuss the compilation algorithm, let's take a brief detour to cover normalization. The normalization process and its associated types are an important intermediate representation that helps the compile algorithm handle flips and color allocation.
@@ -223,5 +223,13 @@ std::vector<IndexedNormTile> indexedNormTiles = normalizeDecompTiles(decompiledT
 algorithm is actually implemented.
 
 ## Step 2 - Build the color index map
-Under construction.
+The next step is to build a map from each unique BGR color present in the input to a unique integer index. The process is fairly straightforward. If this is a secondary tileset, we start by carrying over the colors present in the paired primary set. Then we simply iterate over all the normalized colors and save each unique color we see into the map, incrementing an index as we go.
+
+```C++
+/*
+ * Map each unique color to a unique index between 0 and 240 (15 colors per palette * 16 palettes MAX)
+ */
+std::unordered_map<BGR15, std::size_t> colorIndexMap = getPrimarySetColorIndexesIfPresent();
+colorIndexMap.insertAll(buildColorIndexMap(indexedNormTiles));
+```
 

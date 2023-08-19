@@ -10,7 +10,7 @@ Below is a whirlwind tour of the inner workings of the Porytiles compiler. In ma
     - [Compiled Tileset](#compiled-tileset)
   - [Metatile Order](#metatile-order)
 - [Algorithm](#algorithm)
-  - [Normalization](#normalization)
+  - [An Aside On Normalization](#an-aside-on-normalization)
     - [Normalized Types](#normalized-types)
     - [Normal Form Definition](#normal-form-definition)
   - [Step 1 - Normalizing the input tiles](#step-1---normalizing-the-input-tiles)
@@ -108,7 +108,7 @@ TODO : add a visual diagram here
 # Algorithm
 Below we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Check out [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp) to see the full compilation algorithm in more detail.
 
-## Normalization
+## An Aside On Normalization
 Before we discuss the compilation algorithm, let's take a brief detour to cover normalization. The normalization process and its associated types are an important intermediate representation that helps the compile algorithm handle flips and color allocation.
 
 ### Normalized Types
@@ -167,5 +167,6 @@ std::vector<IndexedNormTile> indexedNormTiles = normalizeDecompTiles(ctx, decomp
 ```
 
 `normalizeDecompTiles` here is doing a lot of work, but effectively it just follows the basic algorithm laid out in the
-[Normal Form Definition](#normal-form-definition) section above.
+[Normal Form Definition](#normal-form-definition) section above. Please see the source code for more details on how this
+algorithm is actually implemented.
 

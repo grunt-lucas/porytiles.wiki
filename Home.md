@@ -1,6 +1,7 @@
 Welcome to Porytiles!
 
 ## Table of Contents
+- [Table of Contents](#table-of-contents)
 - [Starting Out](#starting-out)
 - [Compilation](#compilation)
 - [Decompilation](#decompilation)
@@ -18,6 +19,8 @@ Welcome to Porytiles!
 [Building From Source](https://github.com/grunt-lucas/porytiles/wiki/Building-From-Source)
 
 [My First Demo](https://github.com/grunt-lucas/porytiles/wiki/My-First-Demo)
+
+Makefile Integration
 
 
 ## Compilation
@@ -43,8 +46,6 @@ Decompiling Vanilla Tilesets
 ## Advanced Usage
 
 [How Porytiles Works](https://github.com/grunt-lucas/porytiles/wiki/How-Porytiles-Works)
-
-Makefile Integration
 
 Warnings and Errors
 

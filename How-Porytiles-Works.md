@@ -1,4 +1,19 @@
-Below is a whirlwind tour of the inner workings of the Porytiles compiler. In many places, I have slightly simplified the data structures and compilation algorithm for purposes of explanation. It goes without saying that the actual source code is always the final word on how Porytiles works.
+Below is a whirlwind tour of the inner workings of the Porytiles compiler. In many places, I have slightly simplified the data structures and compilation algorithm for purposes of explanation. E.g. I have removed all the animation specific code for this explanation, since it unnecessarily complicates conveyance of the general thrust of the algorithm. It goes without saying that the actual source code is always the final word on how Porytiles works.
+
+# Table of Contents
+- [Table of Contents](#table-of-contents)
+- [Compiler Inputs and Outputs](#compiler-inputs-and-outputs)
+  - [Colors](#colors)
+  - [Input-related Types](#input-related-types)
+    - [Decompiled Tileset](#decompiled-tileset)
+  - [Output-related Types](#output-related-types)
+    - [Compiled Tileset](#compiled-tileset)
+  - [Metatile Order](#metatile-order)
+- [Algorithm](#algorithm)
+  - [Normalization](#normalization)
+    - [Normalized Types](#normalized-types)
+    - [Normal Form Definition](#normal-form-definition)
+  - [Step 1 - Normalizing the input tiles](#step-1---normalizing-the-input-tiles)
 
 # Compiler Inputs and Outputs
 Porytiles makes use of quite a few custom types. We will first discuss the compiler's input and output types before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out [`include/types.h`](https://github.com/grunt-lucas/porytiles/blob/trunk/include/types.h) to see the type definitions in full detail.
@@ -41,10 +56,6 @@ GBA tiles are indexed, that is, each pixel is an 8-bit index into a particular p
 ```C++
 struct DecompiledTileset {
   std::vector<RGBATile> tiles;
-
-  // This field is related to animations -- we won't cover that
-  // here since it unnecessarily complicates the general picture
-  std::vector<DecompiledAnimation> anims;
 };
 ```
 
@@ -114,10 +125,7 @@ struct NormalizedPixels {
 };
 
 struct NormalizedTile {
-  // This is a vector to handle animations -- we won't cover that
-  // here since it unnecessarily complicates the general picture. For
-  // now just assume that all tiles have a single frame.
-  std::vector<NormalizedPixels> frames;
+  NormalizedPixels pixels;
   NormalizedPalette palette;
   bool hFlip;
   bool vFlip;
@@ -146,5 +154,18 @@ Thus the `NormalizedPalette` and `NormalizedPixels` for `T_norm` are the "canoni
 If you'd like to understand more about "lexicographic" ordering for arrays, please see the C++ documentation here: https://en.cppreference.com/w/cpp/container/array/operator_cmp
 
 ## Step 1 - Normalizing the input tiles
-Under construction.
+The first compilation step is to take the decompiled `RGBATile`s and transform them into `NormalizedTile`s. As part of
+this normalization process, we may end up with some repeat `NormalizedTile`s in our final vector. That's OK! We'll deal
+with those later.
+
+```C++
+using IndexedNormTile = std::pair<porytiles::DecompiledIndex, porytiles::NormalizedTile>;
+/*
+ * Build indexed normalized tiles, order of this vector matches the decompiled iteration order.
+ */
+std::vector<IndexedNormTile> indexedNormTiles = normalizeDecompTiles(ctx, decompiledTileset);
+```
+
+`normalizeDecompTiles` here is doing a lot of work, but effectively it just follows the basic algorithm laid out in the
+[Normal Form Definition](#normal-form-definition) section above.
 

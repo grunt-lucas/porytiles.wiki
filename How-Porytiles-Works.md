@@ -52,8 +52,6 @@ struct RGBATile {
 ```
 `RGBATile`s are used to represent unprocessed image data, that is, the image data from your input tile assets.
 
-GBA tiles are indexed, that is, each pixel is an 8-bit index into a particular palette. For Porytiles these indexes will always be valued between 0 and 15, since Porytiles is designed to work with overworld graphics which always use 4bpp tiles.
-
 ### Decompiled Tileset
 
 ```C++
@@ -70,7 +68,7 @@ struct GBATile {
   std::array<std::uint8_t, 64> colorIndexes;
 };
 ```
-`GBATile`s are the format ultimately written to the output `tiles.png` file.
+GBA tiles are indexed, that is, each pixel is an 8-bit index into a particular palette. For Porytiles these indexes will always be valued between 0 and 15, since Porytiles is designed to work with overworld graphics which always use 4bpp tiles. `GBATile`s are the format ultimately written to the output `tiles.png` file.
 
 (For the special case of `-tiles-output-pal=true-color`, Porytiles technically writes out a combination of the 4-bit `GBATile` pixel value with a 4-bit palette index to the 8-bit PNG pixel. But that is beyond the scope of this document.)
 

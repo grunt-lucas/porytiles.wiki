@@ -51,6 +51,8 @@ Warnings and Errors
 
 Target Base Game and Fieldmap Overrides
 
+Other Useful Options
+
 Generating Tile Reports
 
 Primer Tiles

@@ -47,7 +47,7 @@ Decompiling Vanilla Tilesets
 
 [How Porytiles Works](https://github.com/grunt-lucas/porytiles/wiki/How-Porytiles-Works)
 
-Warnings and Errors
+[Warnings and Errors](https://github.com/grunt-lucas/porytiles/wiki/Warnings-and-Errors)
 
 Target Base Game and Fieldmap Overrides
 

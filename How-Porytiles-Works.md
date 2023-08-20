@@ -16,7 +16,7 @@ Below is a whirlwind tour of the inner workings of the Porytiles compiler. In ma
   - [Step 1 - Normalize the input tiles](#step-1---normalize-the-input-tiles)
   - [Step 2 - Build the color index map](#step-2---build-the-color-index-map)
   - [Step 3 - Match NormalizedTiles with their ColorSets](#step-3---match-normalizedtiles-with-their-colorsets)
-  - [Step 4 - Assign all the color sets to logical palettes](#step-4---assign-all-the-color-sets-to-logical-palettes)
+  - [Step 4 - Assign all the ColorSets to logical palettes](#step-4---assign-all-the-colorsets-to-logical-palettes)
 
 # Compiler Inputs and Outputs
 Porytiles makes use of quite a few custom types. We will first discuss the compiler's input and output types before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out [`include/types.h`](https://github.com/grunt-lucas/porytiles/blob/trunk/include/types.h) to see the type definitions in full detail.
@@ -342,5 +342,5 @@ auto matchNormalizedWithColorSets(const std::unordered_map<BGR15, std::size_t> &
 Now, every `NormalizedTile` is tagged with a `ColorSet` that represents its constituent colors. Additionally, we have a bare list of all the `ColorSet`s, which we will use in the next step.
 
 
-## Step 4 - Assign all the color sets to logical palettes
+## Step 4 - Assign all the ColorSets to logical palettes
 Under construction.

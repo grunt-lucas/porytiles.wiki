@@ -13,7 +13,7 @@ Below is a whirlwind tour of the inner workings of the Porytiles compiler. In ma
   - [An Aside On Normalization](#an-aside-on-normalization)
     - [Normalized Types](#normalized-types)
     - [Normal Form Definition](#normal-form-definition)
-  - [Step 1 - Normalize the input tiles](#step-1---normalize-the-input-tiles)
+  - [Step 1 - Normalize the source tiles](#step-1---normalize-the-source-tiles)
   - [Step 2 - Build the color index map](#step-2---build-the-color-index-map)
   - [Step 3 - Match NormalizedTiles with their ColorSets](#step-3---match-normalizedtiles-with-their-colorsets)
   - [Step 4 - Assign all the ColorSets to logical palettes](#step-4---assign-all-the-colorsets-to-logical-palettes)
@@ -50,7 +50,7 @@ struct RGBATile {
   std::array<RGBA32, 64> pixels;
 };
 ```
-`RGBATile`s are used to represent unprocessed image data, that is, the image data from your input tile assets.
+`RGBATile`s are used to represent unprocessed image data, that is, the image data from your source tile assets.
 
 ### Decompiled Tileset
 
@@ -60,7 +60,7 @@ struct DecompiledTileset {
 };
 ```
 
-A `DecompiledTileset` is just a list of `RGBATile`s in a [well-defined order](#metatile-order). The Porytiles importer populates this structure by reading the input layer PNGs in [Metatile Order](#metatile-order). The compiler doesn't actually care about these semantics -- it just takes the list of input tiles and processes them into a compiled tileset, which includes a list of `Assignment`s, in the order that they are given. It's the job of the importer and the emitter to worry about the ordering of inputs and outputs.
+A `DecompiledTileset` is just a list of `RGBATile`s in a [well-defined order](#metatile-order). The Porytiles importer populates this structure by reading the source layer PNGs in [Metatile Order](#metatile-order). The compiler doesn't actually care about these semantics -- it just takes the list of source tiles and processes them into a compiled tileset, which includes a list of `Assignment`s, in the order that they are given. It's the job of the importer and the emitter to worry about the ordering of inputs and outputs.
 
 ## Output-related Types
 ```C++
@@ -104,7 +104,7 @@ We haven't covered `GBAPalette`, but note that it is just an array of BGR colors
 ## Metatile Order
 _Metatile order_, i.e. the order of a valid `metatiles.bin`, is metatile-wise left-to-right, top-to-bottom; layer-wise bottom, middle, top; subtile-wise left-to-right, top-to-bottom. So what the heck does that mean?
 
-In the following diagram, each "metatile" is one 16x16 pixel square of your corresponding layer PNG. The squares labeled S0, S1, S2, and S3 are the 4 8x8 subtiles that make up your metatile. They are elsewhere referred to as the northwest, northeast, southwest, and southeast subtile, respectively. For the sake of example, assume your input metatile sheets are 2 metatiles tall.
+In the following diagram, each "metatile" is one 16x16 pixel square of your corresponding layer PNG. The squares labeled S0, S1, S2, and S3 are the 4 8x8 subtiles that make up your metatile. They are elsewhere referred to as the northwest, northeast, southwest, and southeast subtile, respectively. For the sake of example, assume your source metatile sheets are 2 metatiles tall.
 
 ```
 BOTTOM.PNG
@@ -183,14 +183,14 @@ struct NormalizedTile {
 };
 ```
 
-A `NormalizedPalette` is the collection of BGR-converted colors present in an input tile, with one additional constraint. The `NormalizedPalette` is constructed by iterating over the tile pixels in left-to-right, top-to-bottom order. Each unique encountered color is added to the `NormalizedPalette`, in order. This means that a `NormalizedPalette` has a _well-defined order_ for any given input tile. Two identical input tiles will always map to identical `NormalizedPalette`s.
+A `NormalizedPalette` is the collection of BGR-converted colors present in an source tile, with one additional constraint. The `NormalizedPalette` is constructed by iterating over the tile pixels in left-to-right, top-to-bottom order. Each unique encountered color is added to the `NormalizedPalette`, in order. This means that a `NormalizedPalette` has a _well-defined order_ for any given source tile. Two identical source tiles will always map to identical `NormalizedPalette`s.
 
 The `NormalizedPixels` for a tile are the indexes into a tile's `NormalizedPalette`, defined in left-to-right, top-to-bottom pixel order. Note that the `NormalizedPalette` of a given tile fixes its `NormalizedPixels`, such that two identical tiles with the same `NormalizedPalette` will always have the same `NormalizedPixels`. It is also important to understand that these values are relative to the `NormalizedPalette`. They will not necessarily match the pixel indexes for the final `GBATile`.
 
 Finally, we have a `NormalizedTile`, which is a tile representation that is "normalized" via the `NormalizedPalette` and `NormalizedPixels` types. Additionally, a `NormalizedTile` contains some flags which specify if this tile is flipped in any way. We will see more on this below.
 
 ### Normal Form Definition
-Suppose we have some input `RGBATile` `T`. This tile can be flipped horizontally, vertically, or both, giving us `T_h`, `T_v`, and `T_hv` respectively. We define the normal form of `T`, a `NormalizedTile` called `T_norm`, using the following method:
+Suppose we have some source `RGBATile` `T`. This tile can be flipped horizontally, vertically, or both, giving us `T_h`, `T_v`, and `T_hv` respectively. We define the normal form of `T`, a `NormalizedTile` called `T_norm`, using the following method:
 
 1. Compute the `NormalizedPalette` for `T`, which fixes a value for its `NormalizedPixels`.
 
@@ -204,7 +204,7 @@ Thus the `NormalizedPalette` and `NormalizedPixels` for `T_norm` are the "canoni
 
 If you'd like to understand more about "lexicographic" ordering for arrays, please see the C++ documentation here: https://en.cppreference.com/w/cpp/container/array/operator_cmp
 
-## Step 1 - Normalize the input tiles
+## Step 1 - Normalize the source tiles
 The first compilation step is to take the decompiled `RGBATile`s and transform them into `NormalizedTile`s. As part of
 this normalization process, we may end up with some repeat `NormalizedTile`s in our final vector. That's OK! We'll deal
 with those later.
@@ -224,7 +224,7 @@ std::vector<IndexedNormTile> indexedNormTiles = normalizeDecompTiles(decompiledT
 algorithm is actually implemented.
 
 ## Step 2 - Build the color index map
-The next step is to build a map from each unique BGR color present in the input to a unique integer index. The process is fairly straightforward. If this is a secondary tileset, we start by carrying over the colors present in the paired primary set. Then we simply iterate over all the normalized colors and save each unique color we see into the map, incrementing an index as we go. The index range is between 0 and 240. 240 because we have 15 colors per palette (recall the first palette slot must be reserved for the transparency color), and 16 total BG palettes (in practice, none of the Generation 3 Pokémon games actually let you use all 16 BG palettes for overworld graphics).
+The next step is to build a map from each unique BGR color present in the source to a unique integer index. The process is fairly straightforward. If this is a secondary tileset, we start by carrying over the colors present in the paired primary set. Then we simply iterate over all the normalized colors and save each unique color we see into the map, incrementing an index as we go. The index range is between 0 and 240. 240 because we have 15 colors per palette (recall the first palette slot must be reserved for the transparency color), and 16 total BG palettes (in practice, none of the Generation 3 Pokémon games actually let you use all 16 BG palettes for overworld graphics).
 
 ```C++
 /*

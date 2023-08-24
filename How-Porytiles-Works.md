@@ -16,7 +16,7 @@ Below is a whirlwind tour of the inner workings of the Porytiles compiler. In ma
   - [Step 1 - Normalize the source tiles](#step-1---normalize-the-source-tiles)
   - [Step 2 - Build the color index map](#step-2---build-the-color-index-map)
   - [Step 3 - Match NormalizedTiles with their ColorSets](#step-3---match-normalizedtiles-with-their-colorsets)
-  - [Step 4 - Assign all the ColorSets to logical palettes](#step-4---assign-all-the-colorsets-to-logical-palettes)
+  - [Step 4 - Assign all the ColorSets to logical output palettes](#step-4---assign-all-the-colorsets-to-logical-output-palettes)
   - [Step 5 - Transform the logical output palettes into hardware palettes](#step-5---transform-the-logical-output-palettes-into-hardware-palettes)
 
 # Compiler Inputs and Outputs
@@ -342,7 +342,7 @@ auto matchNormalizedWithColorSets(const std::unordered_map<BGR15, std::size_t> &
 
 Now, every `NormalizedTile` is tagged with a `ColorSet` that represents its constituent colors. Additionally, we have a bare list of all the `ColorSet`s, which we will use in the next step.
 
-## Step 4 - Assign all the ColorSets to logical palettes
+## Step 4 - Assign all the ColorSets to logical output palettes
 For the purposes of this explanation, we'll focus on primary tilesets, but the process for secondary tilesets is very similar. See the code for details.
 
 Now that we have a `ColorSet` for each `NormalizedTile`, we can try to find a palette configuration that allows for every tile to be represented by at least one *logical* output palette. We call it a logical palette because at this stage, the colors don't have their final palette indexes.

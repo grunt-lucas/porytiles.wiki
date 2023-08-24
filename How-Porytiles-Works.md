@@ -295,8 +295,8 @@ Now you might see where we are going with this. The colors present in a `Normali
 ```
 NormalizedTile 0 Color Set
 
-Color Indexe: 239 238 237     7 6 5 4 3 2 1 0
-Bit:            0   0   0 ... 0 1 1 0 0 1 0 1
+Color Index: 239 238 237     7 6 5 4 3 2 1 0
+Bit:           0   0   0 ... 0 1 1 0 0 1 0 1
 
 NormalizedTile 0 contained the BGR colors at global index 0, 2, 5, and 6
 Remember, these global indexes came from our color index map in Step 2

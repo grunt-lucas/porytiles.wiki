@@ -18,6 +18,7 @@ Below is a whirlwind tour of the inner workings of the Porytiles compiler. In ma
   - [Step 3 - Match NormalizedTiles with their ColorSets](#step-3---match-normalizedtiles-with-their-colorsets)
   - [Step 4 - Assign all the ColorSets to logical output palettes](#step-4---assign-all-the-colorsets-to-logical-output-palettes)
   - [Step 5 - Transform the logical output palettes into hardware palettes](#step-5---transform-the-logical-output-palettes-into-hardware-palettes)
+  - [Step 6 - Build the tile assignments](#step-6---build-the-tile-assignments)
 
 # Compiler Inputs and Outputs
 Porytiles makes use of quite a few custom types. We will first discuss the compiler's input and output types before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out [`include/types.h`](https://github.com/grunt-lucas/porytiles/blob/trunk/include/types.h) to see the type definitions in full detail.
@@ -392,4 +393,28 @@ In the future, we may add optimization flags that change the assignment heuristi
 For the nitty-gritty details of this process, check out the `assign` function in [`src/compiler.cpp`.](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp)
 
 ## Step 5 - Transform the logical output palettes into hardware palettes
-Under construction.
+Now that we have successfully assigned each `ColorSet` to a logical output palette, we need to convert those palettes to *hardware* output palettes. We call these hardware palettes because these represent the final palettes that get loaded into the GBA's palette memory. In a hardware palette, each color has a well defined index, with index 0 reserved for the transparency color. Below is a basic pseudocode of the algorithm.
+
+```C++
+// Here, `compiled' is a CompiledTileset
+for (std::size_t i = 0; i < numPalettesInPrimary; i++) {
+  // Iterate for hardware palette i
+  // Grab logical output palette i
+  ColorSet palAssignments = assignedPalsSolution.at(i);
+  // Set the first hardware palette slot as transparency
+  compiled->palettes.at(i).colors.at(0) = rgbaToBgr(transparencyColor);
+  // variable to track current index in hardware palette
+  std::size_t colorIndex = 1;
+  for (std::size_t j = 0; j < palAssignments.size(); j++) {
+    // If bit j is set, push the color at global index j into the hardware palette
+    if (palAssignments.test(j)) {
+      compiled->palettes.at(i).colors.at(colorIndex) = indexToColor.at(j);
+      colorIndex++;
+    }
+  }
+  // set logical size of hardware palette
+  compiled->palettes.at(i).size = colorIndex;
+}
+```
+
+## Step 6 - Build the tile assignments

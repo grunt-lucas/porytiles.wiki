@@ -430,4 +430,4 @@ The last step is to construct the actual assignments, that is, the `tiles` and `
 Again, check [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp) for more details, specifically the `assignTilesPrimary` function.
 
 # Thanks for reading!
-I hope you now have a better idea of how Porytiles works. As I said up top, the final word on the inner workings of Porytiles is the actual source code. Feel free to dive in and tweak stuff for your needs, armed with the knowledge you gained in this tutorial!
+I hope you now have a better idea of how Porytiles works. As I said at the top of the page, the final word on the inner workings of Porytiles is the actual source code. Feel free to dive in, armed with the knowledge you gained in this tutorial!

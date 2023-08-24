@@ -421,7 +421,11 @@ for (std::size_t i = 0; i < numPalettesInPrimary; i++) {
 ## Step 6 - Build the tile assignments
 The last step is to construct the actual assignments, that is, the `tiles` and `assignments` fields of our `CompiledTileset`. We'll iterate over our original indexed `NormalizedTile` vector, but this time with each tile tagged with its `ColorSet`. The basic assignment algorithm looks like:
 
-1. TODO : fill in
+1. For each `[index, normalizedTile, colorSet]`:
+2. Find which palette index matches this tile, by checking `colorSet` against each logical output palette (recall that both operands here are bitsets, so we can easily check which logical output palette is a super-set of `colorSet`)
+3. Take the `normalizedTile` and the palette index computed in step 2, and compute a `GBATile` by comparing the colors in the `normalizedTile`'s palette to the colors in the hardware palette at the given palette index. See `makeTile` in [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp) for the full implementation.
+4. If this `normalizedTile` was not seen before, insert it to the `tiles` field. If we have seen it before, the insert will fail. Either way, we save off the index of this tile into the `tiles` field.
+5. Create an `Assignment` using the palette index from step 2, tile index from step 4, and the `normalizedTile`'s `hFlip` and `vFlip` fields. Add this assignment to our assignments vector.
 
 Again, check [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp) for more details, specifically the `assignTilesPrimary` function.
 

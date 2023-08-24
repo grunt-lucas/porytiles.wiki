@@ -375,7 +375,7 @@ Now, we can begin the assignment. The algorithm uses recursive backtracking to f
 
 1) Pull an unassigned `ColorSet` `s` from our stack.
 2) Sort the output palettes according to a couple heuristics, more details below.
-3) Assign `s` to the first of the sorted palettes
+3) Assign `s` to the first of the sorted palettes, if that palette has enough room.
 4) Recurse down a level. Pass into the recursive call:
     1) an updated slate of output palettes which contain the new assignment and a list of `ColorSet`s
     2) an updated list of unassigned `ColorSet`s with `s` removed

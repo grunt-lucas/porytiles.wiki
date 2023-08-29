@@ -64,7 +64,7 @@ Warning options at the same level of precedence are evaluated such that the righ
 # Specific Warnings
 
 ### `-Wcolor-precision-loss`
-The GBA uses BGR15 colors while Porytiles input tile assets use 32 bit RGBA, so there will be some precision loss when converting the input colors into GBA colors. I.e. 8 bit RGBA channels get turned into 5 bit BGR15 channels. This means that you might provide two distinct RGBA colors in the input that ultimately collapse into the same BGR color in the output. This warning will tell you when that happens, so you can know when some color detailing that may be apparent on the RGBA sheets won't show up on the GBA display. This precision loss is left as a warning because it is quite common, and doesn't technically break your tileset in any real way.
+The GBA uses BGR15 colors while Porytiles input tile assets use 32 bit RGBA, so there will be some precision loss when converting the input colors into GBA colors (i.e. 8 bit RGBA channels get turned into 5 bit BGR15 channels). This means that you might provide two distinct RGBA colors in the input that ultimately collapse into the same BGR color in the output. This warning will tell you when that happens, so you can know when some color detailing that may be apparent on the RGBA sheets won't show up on the GBA display. This precision loss is left as a warning because it is quite common, and doesn't technically break your tileset in any real way.
 
 ### `-Wkey-frame-missing-assignment`
 

@@ -3,38 +3,38 @@ This page covers the command line semantics of the various warning options, as w
 # Table of Contents
 - [Table of Contents](#table-of-contents)
 - [Warning Options](#warning-options)
-      - [`-Wsome-warning`](#-wsome-warning)
-      - [`-Wno-some-warning`](#-wno-some-warning)
-      - [`-Wall`](#-wall)
-      - [`-Wnone`](#-wnone)
-      - [`-Werror`](#-werror)
-      - [`-Werror=some-warning`](#-werrorsome-warning)
-      - [`-Wno-error=some-warning`](#-wno-errorsome-warning)
+    - [`-Wsome-warning`](#-wsome-warning)
+    - [`-Wno-some-warning`](#-wno-some-warning)
+    - [`-Wall`](#-wall)
+    - [`-Wnone`](#-wnone)
+    - [`-Werror`](#-werror)
+    - [`-Werror=some-warning`](#-werrorsome-warning)
+    - [`-Wno-error=some-warning`](#-wno-errorsome-warning)
 - [Warning Option Semantics](#warning-option-semantics)
   - [Warning Command Line Precedence](#warning-command-line-precedence)
 - [Specific Warnings](#specific-warnings)
 
 # Warning Options
 
-#### `-Wsome-warning`
+### `-Wsome-warning`
 Enable the warning `some-warning` (see below for a full list of warnings).
 
-#### `-Wno-some-warning`
+### `-Wno-some-warning`
 Disable the warning `some-warning` (see below for a full list of warnings).
 
-#### `-Wall`
+### `-Wall`
 Enable all warnings.
 
-#### `-Wnone`
+### `-Wnone`
 Disable all warnings.
 
-#### `-Werror`
+### `-Werror`
 Set all enabled warnings to generate errors instead.
 
-#### `-Werror=some-warning`
+### `-Werror=some-warning`
 Enable warning `some-warning`, and set it to generate an error.
 
-#### `-Wno-error=some-warning`
+### `-Wno-error=some-warning`
 Downgrade warning `some-warning` from an error to a regular warning. If `some-warning` is already at the warning level, or `some-warning` is not enabled, this will no op.
 
 # Warning Option Semantics

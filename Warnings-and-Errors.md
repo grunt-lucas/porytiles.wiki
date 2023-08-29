@@ -13,6 +13,13 @@ This page covers the command line semantics of the various warning options, as w
 - [Warning Option Semantics](#warning-option-semantics)
   - [Warning Command Line Precedence](#warning-command-line-precedence)
 - [Specific Warnings](#specific-warnings)
+    - [`-Wcolor-precision-loss`](#-wcolor-precision-loss)
+    - [`-Wkey-frame-missing-assignment`](#-wkey-frame-missing-assignment)
+    - [`-Wused-true-color-mode`](#-wused-true-color-mode)
+    - [`-Wattribute-format-mismatch`](#-wattribute-format-mismatch)
+    - [`-Wmissing-attributes-csv`](#-wmissing-attributes-csv)
+    - [`-Wmissing-behaviors-header`](#-wmissing-behaviors-header)
+    - [`-Wunused-attribute`](#-wunused-attribute)
 
 # Warning Options
 
@@ -46,14 +53,27 @@ Warning options on the command line follow some simple precedence rules. Higher 
 1. `-Wnone`
    1. This option will supersede any other supplied warning option. If `-Wnone` is suppled anywhere on the command-line, all warnings will be disabled regardless of any other supplied warning options.
 2. `-Werror` / `-Werror=some-warning`
-   1. The next highest priority is `-Werror` and family. This means that specifying both `-Wsome-warning` and `-Werror=some-warning` on the same command line will always result in `some-warning` generating an error, no matter which order these two options were supplied.
+   1. The next highest priority is `-Werror` and family. This means that specifying both `-Wsome-warning` and `-Werror=some-warning` on the same command line will always result in `some-warning` generating an error, no matter in which order these two options were supplied.
 3. `-Wsome-warning`
    1. `-Wsome-warning` takes priority only over `-Wall`. This is useful because you may want to enable all warnings, and then specifically disable a particular warning like: `-Wall -Wno-some-warning` or `-Wno-some-warning -Wall`
 4. `-Wall`
-   1. `-Wall` takes the lowest priority of all options. Specific warning or warning-as-error requests will always override the general `-Wall` settings.
+   1. `-Wall` takes the lowest priority of all options. Specific warning or warning-as-error requests will always override the general `-Wall` setting.
 
-Warning options at the same level of precedence are evaluated in left-to-right order. For example, the following commandline would result in `some-warning` being enabled: `-Wsome-warning -Wno-some-warning -Wsome-warning`, since `-Wsome-warning` is the right-most option related to `some-warning`.
+Warning options at the same level of precedence are evaluated such that the right-most supplied option always takes precedence. For example, the following commandline would result in `some-warning` being enabled: `-Wsome-warning -Wno-some-warning -Wsome-warning`, since `-Wsome-warning` is the right-most option related to `some-warning`.
 
 # Specific Warnings
 
+### `-Wcolor-precision-loss`
+The GBA uses BGR15 colors while Porytiles input tile assets use 32 bit RGBA, so there will be some precision loss when converting the input colors into GBA colors. I.e. 8 bit RGBA channels get turned into 5 bit BGR15 channels. This means that you might provide two distinct RGBA colors in the input that ultimately collapse into the same BGR color in the output. This warning will tell you when that happens, so you can know when some color detailing that may be apparent on the RGBA sheets won't show up on the GBA display. This precision loss is left as a warning because it is quite common, and doesn't technically break your tileset in any real way.
 
+### `-Wkey-frame-missing-assignment`
+
+### `-Wused-true-color-mode`
+
+### `-Wattribute-format-mismatch`
+
+### `-Wmissing-attributes-csv`
+
+### `-Wmissing-behaviors-header`
+
+### `-Wunused-attribute`

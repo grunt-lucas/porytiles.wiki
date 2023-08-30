@@ -24,10 +24,10 @@ This page covers the command line semantics of the various warning options, as w
 # Warning Options
 
 ### `-Wsome-warning`
-Enable the warning `some-warning` (see below for a full list of warnings).
+Enable the warning `some-warning` ([see below for a full list of warnings](#specific-warnings)).
 
 ### `-Wno-some-warning`
-Disable the warning `some-warning` (see below for a full list of warnings).
+Disable the warning `some-warning` ([see below for a full list of warnings](#specific-warnings)).
 
 ### `-Wall`
 Enable all warnings.

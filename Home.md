@@ -33,6 +33,8 @@ Using Animations
 
 Metatile Attributes
 
+[Solving The "Palette Assignment Explored Too Many Nodes" Error](https://github.com/grunt-lucas/porytiles/wiki/How-Porytiles-Works)
+
 
 ## Decompilation
 

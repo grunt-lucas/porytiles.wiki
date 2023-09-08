@@ -20,7 +20,7 @@ This page covers the command line semantics of the various warning options, as w
     - [`-Wmissing-attributes-csv`](#-wmissing-attributes-csv)
     - [`-Wmissing-behaviors-header`](#-wmissing-behaviors-header)
     - [`-Wunused-attribute`](#-wunused-attribute)
-    - [`-Wnontransparent-collapse`](#-wnontransparent-collapse)
+    - [`-Wtransparency-collapse`](#-wtransparency-collapse)
 
 # Warning Options
 
@@ -79,4 +79,4 @@ The GBA uses BGR15 colors while Porytiles input tile assets use 32 bit RGBA, so 
 
 ### `-Wunused-attribute`
 
-### `-Wnontransparent-collapse`
+### `-Wtransparency-collapse`

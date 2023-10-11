@@ -378,7 +378,7 @@ Now, we can begin the assignment. The algorithm uses recursive backtracking to f
 0) Check if our unassigned `ColorSet` stack is empty. If so, we have found a solution!
 1) Pull an unassigned `ColorSet` `s` from our stack.
 2) Sort the output palettes according to a couple heuristics, more details below.
-3) Assign `s` to the first of the sorted palettes, if that palette has enough room.
+3) Assign `s` to the first of the sorted palettes, if that palette has enough room. Otherwise, go to step 5.
 4) Recurse down a level and go back to step 0. Pass into the recursive call:
     1) an updated slate of output palettes, one of which contains the new assignment
     2) an updated list of unassigned `ColorSet`s with `s` removed
@@ -390,9 +390,9 @@ Step 2 above referenced a couple of sort heuristics. Those heuristics are:
 1) The algorithm will always first try to place a `ColorSet` into a palette that shares the most colors with that `ColorSet`
 2) If two different palettes have the same intersect size, we break the tie by choosing the palette with the fewest assigned colors so far
 
-In the future, we may add optimization flags that change the assignment heuristics. Also, if the algorithm takes too long without finding a solution, it will bail the entire assignment and generate a compilation error. This threshold can be adjusted with the `-palette-assign-cutoff` option, but the default factor value of `2` should be sensible for most cases.
+In the future, we may add optimization flags that change the assignment heuristics. Also, if the algorithm takes too long without finding a solution, it will bail the entire assignment and generate a compilation error. This threshold can be adjusted with the `-assign-explore-cutoff` option, but the default setting be sensible for most cases.
 
-For the nitty-gritty details of this process, check out the `assign` function in [`src/compiler.cpp`.](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp)
+For the nitty-gritty details of this process, check out the `assign` function in [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp) and the code in [`src/palette_assignment.cpp.cpp`.](https://github.com/grunt-lucas/porytiles/blob/trunk/src/palette_assignment.cpp)
 
 ## Step 5 - Transform the logical output palettes into hardware palettes
 Now that we have successfully assigned each `ColorSet` to a logical output palette, we need to convert those palettes to *hardware* output palettes. We call these hardware palettes because these represent the final palettes that get loaded into the GBA's palette memory. In a hardware palette, each color has a well defined index, with index 0 reserved for the transparency color. Below is the basic pseudocode of the algorithm.

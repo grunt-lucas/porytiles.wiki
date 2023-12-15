@@ -390,7 +390,7 @@ Step 2 above referenced a couple of sort heuristics. Those heuristics are:
 1) The algorithm will always first try to place a `ColorSet` into a palette that shares the most colors with that `ColorSet`
 2) If two different palettes have the same intersect size, we break the tie by choosing the palette with the fewest assigned colors so far
 
-In the future, we may add optimization flags that change the assignment heuristics. Also, if the algorithm takes too long without finding a solution, it will bail the entire assignment and generate a compilation error. This threshold can be adjusted with the `-assign-explore-cutoff` option, but the default setting be sensible for most cases.
+In the future, we may add optimization flags that change the assignment heuristics. Also, if the algorithm takes too long without finding a solution, it will bail the entire assignment and generate a compilation error. This threshold can be adjusted with the `-assign-explore-cutoff` option, but the default setting should be sensible for most cases.
 
 For the nitty-gritty details of this process, check out the `assign` function in [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/compiler.cpp) and the code in [`src/palette_assignment.cpp.cpp`.](https://github.com/grunt-lucas/porytiles/blob/trunk/src/palette_assignment.cpp)
 

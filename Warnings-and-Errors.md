@@ -22,6 +22,7 @@ This page covers the command line semantics of the various warning options, as w
     - [`-Wtransparency-collapse`](#-wtransparency-collapse)
     - [`-Wassign-config-override`](#-wassign-config-override)
     - [`-Winvalid-assign-config-cache`](#-winvalid-assign-config-cache)
+    - [`-Wmissing-assign-config`](#-wmissing-assign-config)
 
 # Warning Options
 
@@ -90,4 +91,7 @@ TODO
 TODO
 
 ### `-Winvalid-assign-config-cache`
+TODO
+
+### `-Wmissing-assign-config`
 TODO

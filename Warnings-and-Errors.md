@@ -18,9 +18,10 @@ This page covers the command line semantics of the various warning options, as w
     - [`-Wused-true-color-mode`](#-wused-true-color-mode)
     - [`-Wattribute-format-mismatch`](#-wattribute-format-mismatch)
     - [`-Wmissing-attributes-csv`](#-wmissing-attributes-csv)
-    - [`-Wmissing-behaviors-header`](#-wmissing-behaviors-header)
     - [`-Wunused-attribute`](#-wunused-attribute)
     - [`-Wtransparency-collapse`](#-wtransparency-collapse)
+    - [`-Wassign-config-override`](#-wassign-config-override)
+    - [`-Winvalid-assign-config-cache`](#-winvalid-assign-config-cache)
 
 # Warning Options
 
@@ -68,15 +69,25 @@ Warning options at the same level of precedence are evaluated such that the righ
 The GBA uses BGR15 colors while Porytiles input tile assets use 32 bit RGBA, so there will be some precision loss when converting the input colors into GBA colors (i.e. 8 bit RGBA channels get turned into 5 bit BGR15 channels). This means that you might provide two distinct RGBA colors in the input that ultimately collapse into the same BGR color in the output. This warning will tell you when that happens, so you can know when some color detailing that may be apparent on the RGBA sheets won't show up on the GBA display. This precision loss is left as a warning because it is quite common, and doesn't technically break your tileset in any real way.
 
 ### `-Wkey-frame-missing-assignment`
+TODO
 
 ### `-Wused-true-color-mode`
+TODO
 
 ### `-Wattribute-format-mismatch`
+TODO
 
 ### `-Wmissing-attributes-csv`
-
-### `-Wmissing-behaviors-header`
+TODO
 
 ### `-Wunused-attribute`
+TODO
 
 ### `-Wtransparency-collapse`
+TODO
+
+### `-Wassign-config-override`
+TODO
+
+### `-Winvalid-assign-config-cache`
+TODO

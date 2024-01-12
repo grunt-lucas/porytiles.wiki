@@ -20,8 +20,6 @@ Welcome to Porytiles!
 
 [My First Demo](https://github.com/grunt-lucas/porytiles/wiki/My-First-Demo)
 
-Makefile Integration
-
 
 ## Compilation
 
@@ -49,11 +47,11 @@ Decompiling Vanilla Tilesets
 
 [Warnings and Errors](https://github.com/grunt-lucas/porytiles/wiki/Warnings-and-Errors)
 
+Makefile Integration
+
 Target Base Game and Fieldmap Overrides
 
 Other Useful Options
-
-Generating Tile Reports
 
 Primer Tiles
 

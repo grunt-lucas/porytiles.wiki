@@ -85,7 +85,7 @@ This warning alerts you when `attributes.csv` is missing. When there is no `attr
 This warning alerts you when `attributes.csv` specifies an attribute for a metatile ID that does not exist in the layer sheet. Defaults to off.
 
 ### `-Wtransparency-collapse`
-As noted in the description for [`-Wcolor-precision-loss`](#-wcolor-precision-loss), the GBA uses BGR15 colors while Porytiles input tile assets use 32 bit RGBA. Defaults to off.
+As noted in the description for [`-Wcolor-precision-loss`](#-wcolor-precision-loss), the GBA uses BGR15 colors while Porytiles input tile assets use 32 bit RGBA. This warning is like [`-Wcolor-precision-loss`](#-wcolor-precision-loss), except that it notifies you when a non-transparent RGBA color in the input tile assets will collapse to the transparent BGR15 color. For example, the default Porytiles transparent color is set to `RGBA=255,0,255`, which translates to `BGR15=248,0,248` when precision loss is accounted for. This means that if, for example, `RGBA=250,0,250` is used in the input tile assets, it will collapse to the transparent BGR15 upon compilation. This warning will alert you to the collapse, as it is not likely your intention. Defaults to off.
 
 ### `-Wassign-config-override`
 TODO. Defaults to on.

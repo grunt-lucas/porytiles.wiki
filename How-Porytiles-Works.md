@@ -253,7 +253,7 @@ auto buildColorIndexMaps(const std::vector<IndexedNormTile> &normalizedTiles) {
   }
 
   /*
-   * This error is merely a fail-early heuristic. E.g. just because a primary tileset passes this check does not mean
+   * This error is merely a fail-early heuristic. I.e. just because a primary tileset passes this check does not mean
    * it is actually allocatable.
    */
   std::size_t allowed = (PAL_SIZE - 1) * config.maxAllowedPalettes;

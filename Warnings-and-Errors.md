@@ -67,22 +67,22 @@ Warning options at the same level of precedence are evaluated such that the righ
 # Specific Warnings
 
 ### `-Wcolor-precision-loss`
-The GBA uses BGR15 colors while Porytiles input tile assets use 32 bit RGBA, so there will be some precision loss when converting the input colors into GBA colors (i.e. 8 bit RGBA channels get turned into 5 bit BGR15 channels). This means that you might provide two distinct RGBA colors in the input that ultimately collapse into the same BGR color in the output. This warning will tell you when that happens, so you can know when some color detailing that may be apparent on the RGBA sheets won't show up on the GBA display. This precision loss is left as a warning because it is quite common, and doesn't technically break your tileset in any real way. Defaults to off.
+The GBA uses BGR15 colors while Porytiles input tile assets use 32 bit RGBA, so there will be some precision loss when converting the input colors into GBA colors (i.e. 8 bit RGBA channels get turned into 5 bit BGR15 channels). This means that you can possibly provide two distinct RGBA colors in the input that ultimately collapse into the same BGR color in the output. This warning alerts you when that happens, so you can know when some color detailing that may be apparent on the RGBA sheets won't show up on the GBA display. This precision loss is left as a warning because it is quite common, and doesn't technically break your tileset in any real way. Defaults to off.
 
 ### `-Wkey-frame-missing-assignment`
-The animation frame specified in `key.png`, for a given animation, should be used on the layer sheets to specify that a particular tile should be animated. This warning alerts to the circumstance where the tiles specified in a certain animation's `key.png` do not appear anywhere on the layer sheet. This indicates either that there is a misunderstanding on the part of the user, or that a particular animation is not actually used. Defaults to off.
+The animation frame specified in `key.png`, for a given animation, should be used on the layer sheets to specify that a particular tile should be animated. This warning alerts you when the tiles specified in a certain animation's `key.png` do not appear anywhere on the layer sheet. This typically indicates an oversight on your part. Defaults to off.
 
 ### `-Wused-true-color-mode`
-Porytiles provides an option (`-tiles-output-pal=true-color`) to output `tiles.png` using a special 8bpp format. This format preserves the actual colors of your tiles (as opposed to the greyscale format used by the vanilla tilesets) while remaining compatible with the `pokeemerald` engine. For Porymap versions *older than* 5.2.0, this `tiles.png` format was not supported. As of Porymap 5.2.0, this format is now supported. This warning notifies the user that they must have Porymap 5.2.0 or greater if they specify `true-color` mode. In a future Porytiles release, `true-color` mode will become the default. Defaults to on.
+Porytiles provides an option (`-tiles-output-pal=true-color`) to output `tiles.png` using a special 8bpp format. This format preserves the actual colors of your tiles (as opposed to the greyscale format used by the vanilla tilesets) while remaining compatible with the `pokeemerald` engine. For Porymap versions *older than* 5.2.0, this `tiles.png` format was not supported. As of Porymap 5.2.0, this format is now supported. If you specified `true-color` mode, this warning alerts you that you must have Porymap 5.2.0 or greater. In a future Porytiles release, `true-color` mode will become the default. Defaults to on.
 
 ### `-Wattribute-format-mismatch`
-This warning alerts to the case where the attributes specified in the header of `attributes.csv` do not match the target base game. Base games `pokeemerald`/`pokeruby` and `pokefirered` have different attribute formats. Specifically, `pokefirered` metatiles contain the same `id` and `behavior` attributes as `pokeemerald`/`pokeruby`, but they additionally contain `terrain_type` and `encounter_type` attributes. This warning will display if `attributes.csv` is missing these extra attributes while the target base game is set to `pokefirered`. It will also display if fields beyond `id` and `behavior` are specified for target base games `pokeemerald`/`pokeruby`. Defaults to off.
+This warning alerts you when the attributes specified in the header of `attributes.csv` do not match the target base game. Base games `pokeemerald`/`pokeruby` and `pokefirered` have different attribute formats. Specifically, `pokefirered` metatiles contain the same `id` and `behavior` attributes as `pokeemerald`/`pokeruby`, but they additionally contain `terrain_type` and `encounter_type` attributes. This warning will display if `attributes.csv` is missing these extra attributes while the target base game is set to `pokefirered`. It will also display if you specify fields beyond `id` and `behavior` for target base games `pokeemerald`/`pokeruby`. Defaults to off.
 
 ### `-Wmissing-attributes-csv`
-This warning alerts when `attributes.csv` is missing. When there is no `attributes.csv` in the source folder, Porytiles will apply default values to all metatile attributes. Defaults to off.
+This warning alerts you when `attributes.csv` is missing. When there is no `attributes.csv` in the source folder, Porytiles will apply default values to all metatile attributes. Defaults to off.
 
 ### `-Wunused-attribute`
-TODO. Defaults to off.
+This warning alerts you when `attributes.csv` specifies an attribute for a metatile ID that does not exist in the layer sheet. Defaults to off.
 
 ### `-Wtransparency-collapse`
 TODO. Defaults to off.

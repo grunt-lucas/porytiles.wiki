@@ -73,7 +73,7 @@ The GBA uses BGR15 colors while Porytiles input tile assets use 32 bit RGBA, so 
 TODO
 
 ### `-Wused-true-color-mode`
-TODO
+Porytiles provides an option (`-tiles-output-pal=true-color`) to output `tiles.png` using an 8bpp format that preserves the actual colors of your tiles (as opposed to the greyscale format used by the vanilla tilesets). In Porymap versions *older than* 5.2.0, this `tiles.png` format is not supported. As of Porymap 5.2.0, this format is now supported. This warning defaults to on and simply warns the user that they must have Porymap 5.2.0 or greater.
 
 ### `-Wattribute-format-mismatch`
 TODO

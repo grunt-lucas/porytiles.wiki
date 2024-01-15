@@ -1,3 +1,5 @@
+Note: this demo assumes you built from source and thus have a `./release/bin/porytiles` executable in the Porytiles root folder. If you downloaded a release instead, replace `./release/bin/porytiles` with the path to your `porytiles` executable.
+
 1. Open a `pokeemerald` project (`pokefirered` and `pokeruby` are also supported via command line options) in Porymap. Porytiles supports both dual-layer-tile and triple-layer-tile project configurations.
 
 2. In Porymap, select `Tools -> New Tileset`. Create a primary set called `PorytilesPrimaryTest`.

@@ -23,7 +23,7 @@ Welcome to Porytiles! Hopefully, this wiki and the [accompanying video tutorial 
 
 ## Compilation
 
-Compiling A Primary Tileset
+[Compiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Primary-Tileset)
 
 Compiling A Secondary Tileset
 

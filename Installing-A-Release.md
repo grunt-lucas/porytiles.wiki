@@ -19,4 +19,4 @@ brew install llvm@16
 Boom! Once that's done, go ahead and download the `porytiles-macos-X.zip` for the `X` that corresponds to your MacOS architecture. If you are using a newer Mac laptop (i.e. Apple silicon), that should be `aarch64`. If you happen to have an older Intel Mac, never fear, just grab the `amd64` release.
 
 ## Windows
-Unfortunately, Porytiles does not support pure Windows at this time. If you are on a Windows machine, I recommend setting up WSL to run Porytiles. Once you have WSL set up, you can follow the [Linux and WSL](#linux-and-wsl) instructions above. Alternatively, you could try building from source. I have heard that MinGW can compile Porytiles with some minor massaging.
+Unfortunately, Porytiles does not support pure Windows at this time. If you are on a Windows machine, I recommend setting up WSL to run Porytiles. Once you have WSL set up, you can follow the [Linux and WSL](#linux-and-wsl) instructions above. Alternatively, you could try building from source. I have heard that MinGW can compile Porytiles with a little massaging.

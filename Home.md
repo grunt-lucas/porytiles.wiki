@@ -14,7 +14,7 @@ Welcome to Porytiles!
 
 [FAQs](https://github.com/grunt-lucas/porytiles/wiki/FAQs)
 
-[Installation](https://github.com/grunt-lucas/porytiles/wiki/Installation)
+[Installing A Release](https://github.com/grunt-lucas/porytiles/wiki/Installing-A-Release)
 
 [Building From Source](https://github.com/grunt-lucas/porytiles/wiki/Building-From-Source)
 

@@ -30,7 +30,7 @@ $ porytiles compile-primary -Wall -o $HOME/pokeemerald/data/tilesets/primary/por
 
 10. In Porymap, make sure `PorytilesTestMap` is open. Use the tileset selector to change `PorytilesTestMap`'s secondary tileset to `gTileset_PorytilesSecondaryTest`. Then save the map.
 
-11. Again, run the command that corresponds to your project's layer type. Replace `../pokeemerald` with the path to your project.
+11. Again, run the command that corresponds to your project's layer type.
 
 Dual layer:
 ```

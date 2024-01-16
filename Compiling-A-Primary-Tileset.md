@@ -1,4 +1,12 @@
 _Note: this tutorial assumes that the `porytiles` executable exists on your system path. It also assumes your `pokeemerald` project is stored at the `$HOME` location. If your executable or project lives elsewhere, you'll need to change those paths in the commands below._
 
-Let's get started! We're going to create a brand new tileset from scratch, so you can see how the process works from the ground up.
+Let's get started! We're going to create a brand new tileset from scratch, so you can see how the process works from the ground up. The first thing you'll need is an image editor. I recommend either Aseprite or GraphicsGale, but you can use whatever you prefer.
+
+Ok, let's go ahead and create a new folder to hold this tileset - I will create it in my home directory:
+
+```
+$ mkdir $HOME/porytiles-tutorial
+```
+
+Porytiles compiles each layer of your tileset separately, so you'll need a separate RGBA PNG to represent each later. Use your image editor to create three blank PNGs, you should name them `bottom.png`, `middle.png`, and `top.png` and save them to your tileset directory (for me that's `$HOME/porytiles-tutorial`, for you that may be elsewhere). In order for Porytiles to work properly, the layer PNGs must be exactly 128 pixels wide, and their height must be a multiple of 16 (since a metatile is 16 pixels tall). I also recommend filling your new PNGs with `RGB=255,0,255`, as this is the default Porytiles transparency color.
 

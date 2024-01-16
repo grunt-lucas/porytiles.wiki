@@ -27,7 +27,7 @@ Welcome to Porytiles! Hopefully, this wiki and the [accompanying video tutorial 
 
 Compiling A Secondary Tileset
 
-Using Animations
+Adding Animations
 
 Metatile Attributes
 

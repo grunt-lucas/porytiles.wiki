@@ -14,7 +14,11 @@ Your three layer PNGs should now look like the image below:
 
 ![A blank layer PNG](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_1.png)
 
-Now for the fun part! Let's add content to our layers. You can do whatever you want here. For the sake of example, I'll be pulling some tiles from [TheDeadHeroAlistair's Project Heliodor Tileset](https://www.deviantart.com/thedeadheroalistair/art/Project-Heliodor-Tileset-866752039), which is a wonderful tileset made available to the public with proper credits. Here's what I came up with for `bottom.png`, `middle.png`, and `top.png`:
+Now for the fun part! Let's add content to our layers. You can do whatever you want here. For the sake of example, I'll be pulling some tiles from [TheDeadHeroAlistair's Project Heliodor Tileset](https://www.deviantart.com/thedeadheroalistair/art/Project-Heliodor-Tileset-866752039), which is a wonderful tileset made available to the public with proper credits. Here's what I came up with for `bottom.png`, `middle.png`, and `top.png`. If you want to use these to follow along, you can save them by right-clicking and choosing "Save
 
+![bottom.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_2.png)
 
+![middle.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_3.png)
+
+![top.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_4.png)
 

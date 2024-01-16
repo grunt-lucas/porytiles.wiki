@@ -12,19 +12,19 @@ Porytiles compiles each layer of your tileset separately, so you'll need a separ
 
 Your three layer PNGs should now look like the image below:
 
-![A blank layer PNG](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_1.png)
+![A blank layer PNG](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_01.png)
 
 Now for the fun part! Let's add content to our layers. You can do whatever you want here. For the sake of example, I'll be pulling some tiles from [TheDeadHeroAlistair's Project Heliodor Tileset](https://www.deviantart.com/thedeadheroalistair/art/Project-Heliodor-Tileset-866752039), which is a wonderful tileset made available to the public with proper credits. Here's what I came up with for `bottom.png`, `middle.png`, and `top.png`. Notice how I have separated out some of the artwork into different layers. This is so Porytiles can automatically assign your artwork to the correct metatile layer, which ensures that your tiles will look correct in-game. If you want to use these examples to follow along, you can save them by right-clicking and choosing "Save Image As".
 
-![bottom.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_2.png)
+![bottom.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_02.png)
 
-![middle.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_3.png)
+![middle.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_03.png)
 
-![top.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_4.png)
+![top.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_04.png)
 
 Before we compile our tileset, we've got a couple more things to handle. First, let's create a tileset and map in Porymap to use for testing. Go ahead and open your `pokeemerald` project in Porymap. In Porymap's menu bar, select `Tools -> New Tileset`. Create a primary set called `PorytilesPrimaryTutorial`. In Porymap's leftside panel, right click one of the map groups and create a new map called `PorytilesTutorialMap`. For this map's primary tileset, select `gTileset_PorytilesPrimaryTutorial`. Then save the map. Your Porymap window should look something like this, since the tileset is still empty:
 
-![Porymap with the blank, tileset](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_5.png)
+![Porymap with the blank, tileset](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_05.png)
 
 Ok, now you've got a place for your compiled tileset to land. Finally, let's take care of the attributes. By default, Porytiles manages the `metatile_attributes.bin` file for you. Each time you compile your tileset, Porytiles will emit a `metatile_attributes.bin` file based on the content of `attributes.csv` and your tile layer information (if you are compiling with `-dual-layer`). This means that any attribute changes you made within Porymap *will be erased each time you re-compile.* If you really want to manage attributes via Porymap instead Porytiles, you should either compile with the `-disable-attribute-generation` flag, or set Porytiles to place its output in a temp location and then manually copy over only the files you care about.
 
@@ -53,8 +53,17 @@ $ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets
 
 Now go back to Porymap and select `File -> Reload Project` from the toolbar. You should see your tiles show up in the metatile picker on the right! Your Porymap window should look something like:
 
-![Porymap with the compiled tileset](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_6.png)
+![Porymap with the compiled tileset](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_06.png)
 
 Now you can start mapping! Here is what I did. Go ahead and create something like this and then save the map:
 
-![Porymap with the map](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_7.png)
+![Porymap with the map](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_07.png)
+
+Ok, suppose we aren't totally happy with these tiles. We don't love the house's door color, so we're going to change it. Go ahead and open `middle.png`, and change the door. I am changing it to a greenish color:
+
+![New door color](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_08.png)
+
+Once you have done that, save, re-run the compilation command above, and then `File -> Reload Project` in Porymap. You should see something like this:
+
+![New door color on map](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_09.png)
+

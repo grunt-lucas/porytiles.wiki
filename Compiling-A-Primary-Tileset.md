@@ -22,9 +22,9 @@ Now for the fun part! Let's add content to our layers. You can do whatever you w
 
 ![top.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_4.png)
 
-Before we compile our tileset, we've got a couple more things to handle. First, let's create a tileset and map in Porymap to use for testing. Go ahead and open your `pokeemerald` project in Porymap. In Porymap's menu bar, select `Tools -> New Tileset`. Create a primary set called `PorytilesPrimaryTutorial`. In Porymap's leftside panel, right click one of the map groups and create a new map called `PorytilesTutorialMap`. For this map's primary tileset, select `gTileset_PorytilesPrimaryTutorial`. Then save the map. Your Porymap screen should look something like this:
+Before we compile our tileset, we've got a couple more things to handle. First, let's create a tileset and map in Porymap to use for testing. Go ahead and open your `pokeemerald` project in Porymap. In Porymap's menu bar, select `Tools -> New Tileset`. Create a primary set called `PorytilesPrimaryTutorial`. In Porymap's leftside panel, right click one of the map groups and create a new map called `PorytilesTutorialMap`. For this map's primary tileset, select `gTileset_PorytilesPrimaryTutorial`. Then save the map. Your Porymap window should look something like this, since the tileset is still empty:
 
-![Porymap with the new tileset](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_5.png)
+![Porymap with the blank, tileset](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_5.png)
 
 Ok, now you've got a place for your compiled tileset to land. Finally, let's take care of the attributes. By default, Porytiles manages the `metatile_attributes.bin` file for you. Each time you compile your tileset, Porytiles will emit a `metatile_attributes.bin` file based on the content of `attributes.csv` and your tile layer information (if you are compiling with `-dual-layer`). This means that any attribute changes you made within Porymap *will be erased each time you re-compile.* If you really want to manage attributes via Porymap instead Porytiles, you should either compile with the `-disable-attribute-generation` flag, or set Porytiles to place its output in a temp location and then manually copy over only the files you care about.
 
@@ -51,4 +51,10 @@ $ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets
 # Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.
 ```
 
-Now go back to Porymap and select `File -> Reload Project` from the toolbar. You should see your tiles show up in the metatile picker on the right! You can go ahead and start mapping.
+Now go back to Porymap and select `File -> Reload Project` from the toolbar. You should see your tiles show up in the metatile picker on the right! Your Porymap window should look like:
+
+![Porymap with the compiled tileset](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_6.png)
+
+Now you can start mapping! Here is what I did. Go ahead and create something like this and then save the map:
+
+![Porymap with the map](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_7.png)

@@ -51,7 +51,7 @@ $ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets
 # Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.
 ```
 
-Now go back to Porymap and select `File -> Reload Project` from the toolbar. You should see your tiles show up in the metatile picker on the right! Your Porymap window should look like:
+Now go back to Porymap and select `File -> Reload Project` from the toolbar. You should see your tiles show up in the metatile picker on the right! Your Porymap window should look something like:
 
 ![Porymap with the compiled tileset](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_6.png)
 

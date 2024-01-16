@@ -55,4 +55,4 @@ Other Useful Options
 
 Primer Tiles
 
-Layering Structures for Maximum Effectiveness
+Layering Structures for Maximum Palette Efficiency

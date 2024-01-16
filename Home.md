@@ -25,7 +25,7 @@ Welcome to Porytiles! Hopefully, this wiki and the [accompanying video tutorial 
 
 [Compiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Primary-Tileset)
 
-Compiling A Secondary Tileset
+[Compiling A Secondary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Secondary-Tileset)
 
 Adding Animations
 

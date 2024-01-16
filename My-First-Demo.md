@@ -1,4 +1,4 @@
-_Note: this demo assumes you built from source and thus have a `./release/bin/porytiles` executable in the Porytiles root folder. If you downloaded a release instead, replace `./release/bin/porytiles` with the path to your `porytiles` executable. It also assumes your `pokeemerald` project is stored at the `$HOME` location. Again, if yours is elsewhere, you'll need to change that path in the commands below._
+_Note: this tutorial assumes that the `porytiles` executable exists on your system path. It also assumes your `pokeemerald` project is stored at the `$HOME` location. If your executable or project lives elsewhere, you'll need to change those paths in the commands below._
 
 1. Open a `pokeemerald` project (`pokefirered` and `pokeruby` are also supported via command line options) in Porymap. Porytiles supports both dual-layer-tile and triple-layer-tile project configurations.
 
@@ -10,12 +10,12 @@ _Note: this demo assumes you built from source and thus have a `./release/bin/po
 
 Dual layer:
 ```
-./release/bin/porytiles compile-primary -Wall -dual-layer -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test res/examples/simple_primary_1 res/examples/metatile_behaviors.h
+$ porytiles compile-primary -Wall -dual-layer -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test res/examples/simple_primary_1 res/examples/metatile_behaviors.h
 ```
 
 Triple layer:
 ```
-./release/bin/porytiles compile-primary -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test res/examples/simple_primary_1 res/examples/metatile_behaviors.h
+$ porytiles compile-primary -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test res/examples/simple_primary_1 res/examples/metatile_behaviors.h
 ```
 
 5. In Porymap, select `File -> Reload Project`.
@@ -34,12 +34,12 @@ Triple layer:
 
 Dual layer:
 ```
-./release/bin/porytiles compile-secondary -Wall -dual-layer -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_test res/examples/simple_secondary_1 res/examples/simple_primary_1 res/examples/metatile_behaviors.h
+$ porytiles compile-secondary -Wall -dual-layer -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_test res/examples/simple_secondary_1 res/examples/simple_primary_1 res/examples/metatile_behaviors.h
 ```
 
 Triple layer:
 ```
-./release/bin/porytiles compile-secondary -Wall -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_test res/examples/simple_secondary_1 res/examples/simple_primary_1 res/examples/metatile_behaviors.h
+$ porytiles compile-secondary -Wall -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_test res/examples/simple_secondary_1 res/examples/simple_primary_1 res/examples/metatile_behaviors.h
 ```
 
 12. In Porymap, select `File -> Reload Project`.

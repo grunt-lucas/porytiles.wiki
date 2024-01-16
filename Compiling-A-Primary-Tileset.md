@@ -22,7 +22,9 @@ Now for the fun part! Let's add content to our layers. You can do whatever you w
 
 ![top.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_4.png)
 
-Before we compile our tileset, we've got a couple more things to handle. First, let's create a tileset and map in Porymap to use for testing. Go ahead and open your `pokeemerald` project in Porymap. In Porymap's menu bar, select `Tools -> New Tileset`. Create a primary set called `PorytilesPrimaryTutorial`. In Porymap's leftside panel, right click one of the map groups and create a new map called `PorytilesTutorialMap`. For this map's primary tileset, select `gTileset_PorytilesPrimaryTutorial`. Then save the map.
+Before we compile our tileset, we've got a couple more things to handle. First, let's create a tileset and map in Porymap to use for testing. Go ahead and open your `pokeemerald` project in Porymap. In Porymap's menu bar, select `Tools -> New Tileset`. Create a primary set called `PorytilesPrimaryTutorial`. In Porymap's leftside panel, right click one of the map groups and create a new map called `PorytilesTutorialMap`. For this map's primary tileset, select `gTileset_PorytilesPrimaryTutorial`. Then save the map. Your Porymap screen should look something like this:
+
+![Porymap with the new tileset](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_5.png)
 
 Ok, now you've got a place for your compiled tileset to land. Finally, let's take care of the attributes. By default, Porytiles manages the `metatile_attributes.bin` file for you. Each time you compile your tileset, Porytiles will emit a `metatile_attributes.bin` file based on the content of `attributes.csv` and your tile layer information (if you are compiling with `-dual-layer`). This means that any attribute changes you made within Porymap *will be erased each time you re-compile.* If you really want to manage attributes via Porymap instead Porytiles, you should either compile with the `-disable-attribute-generation` flag, or set Porytiles to place its output in a temp location and then manually copy over only the files you care about.
 

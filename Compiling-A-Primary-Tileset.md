@@ -24,5 +24,29 @@ Now for the fun part! Let's add content to our layers. You can do whatever you w
 
 Before we compile our tileset, we've got a couple more things to handle. First, let's create a tileset and map in Porymap to use for testing. Go ahead and open your `pokeemerald` project in Porymap. In Porymap's menu bar, select `Tools -> New Tileset`. Create a primary set called `PorytilesPrimaryTutorial`. In Porymap's leftside panel, right click one of the map groups and create a new map called `PorytilesTutorialMap`. For this map's primary tileset, select `gTileset_PorytilesPrimaryTutorial`. Then save the map.
 
-Ok, now you've got a place for your compiled tileset to land. Finally, let's take care of the attributes. By default, Porytiles manages the `metatile_attributes.bin` file for you. Each time you compile your tileset, Porytiles will emit a `metatile_attributes.bin` file based on the content of `attributes.csv` and your tile layer information (if you are compiling with `-dual-layer`). This means that any attribute changes you made within Porymap *will be erased each time you re-compile.* If you really want to manage attributes via Porymap instead of via Porytiles, you should either compile with the `-disable-attribute-generation` flag, or set Porytiles to place its output in a temp location and then manually copy over only the files you care about.
+Ok, now you've got a place for your compiled tileset to land. Finally, let's take care of the attributes. By default, Porytiles manages the `metatile_attributes.bin` file for you. Each time you compile your tileset, Porytiles will emit a `metatile_attributes.bin` file based on the content of `attributes.csv` and your tile layer information (if you are compiling with `-dual-layer`). This means that any attribute changes you made within Porymap *will be erased each time you re-compile.* If you really want to manage attributes via Porymap instead Porytiles, you should either compile with the `-disable-attribute-generation` flag, or set Porytiles to place its output in a temp location and then manually copy over only the files you care about.
 
+Let's set up your `attributes.csv` file:
+
+```
+$ touch $HOME/porytiles-primary-tutorial/attributes.csv
+```
+
+Open the file in your editor of choice, paste in this content, and save:
+
+```
+id,behavior
+6,MB_TALL_GRASS
+```
+
+This will set metatile ID 6 to have the tall grass behavior. You'll notice that metatile 6 on the layer sheets is the tall grass metatile. Awesome! Since we didn't specify any other tile, those will all receive a default value (which in this case is `MB_NORMAL`, but this is toggleable via the `-default-behavior` option).
+
+Ok! We're finally ready to compile our tileset. Run the following command:
+
+```
+$ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test $HOME/porytiles-primary-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
+
+# Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.
+```
+
+Now go back to Porymap and select `File -> Reload Project` from the toolbar. You should see your tiles show up in the metatile picker on the right! You can go ahead and start mapping.

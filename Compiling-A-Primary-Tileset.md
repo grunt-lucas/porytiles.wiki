@@ -9,5 +9,6 @@ $ mkdir $HOME/porytiles-tutorial
 ```
 
 Porytiles compiles each layer of your tileset separately, so you'll need a separate RGBA PNG to represent each later. Use your image editor to create three blank PNGs, you should name them `bottom.png`, `middle.png`, and `top.png` and save them to your tileset directory (for me that's `$HOME/porytiles-tutorial`, for you that may be elsewhere). In order for Porytiles to work properly, the layer PNGs must be exactly 128 pixels wide, and their height must be a multiple of 16 (since a metatile is 16 pixels tall). I also recommend filling your new PNGs with `RGB=255,0,255`, as this is the default Porytiles transparency color. Your three layer PNGs should now look like the image below:
+
 ![](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_1.png)
 

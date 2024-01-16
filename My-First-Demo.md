@@ -1,5 +1,7 @@
 _Note: this tutorial assumes that the `porytiles` executable exists on your system path. It also assumes your `pokeemerald` project is stored at the `$HOME` location. If your executable or project lives elsewhere, you'll need to change those paths in the commands below._
 
+This tutorial is a simplified version of the tutorials contained at [Compiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Primary-Tileset) and [Compiling A Secondary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Secondary-Tileset). Check those pages for a more comprehensive look at these topics.
+
 1. Open a `pokeemerald` project (`pokefirered` and `pokeruby` are also supported via command line options) in Porymap. Porytiles supports both dual-layer-tile and triple-layer-tile project configurations.
 
 2. In Porymap's menu bar, select `Tools -> New Tileset`. Create a primary set called `PorytilesPrimaryTest`.

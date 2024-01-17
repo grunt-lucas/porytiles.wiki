@@ -21,3 +21,22 @@ Let's add some content to these layers. We'll again be using [TheDeadHeroAlistai
 ![top.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/secondary_tutorial_png_03.png)
 
 Notice how our secondary layer sheets include content that looks like it duplicates tiles that were on our primary layer sheets. That's OK! Porytiles is smart enough to figure out when it can re-use tiles and palettes from the paired primary set. In this case, since the grass tiles we used in our secondary layer sheets match those from the primary sheets, Porytiles will effectively re-use them without duplicating the assets.
+
+Just like before, we'll need to create a tileset in Porymap. In Porymap's menu bar, select `Tools -> New Tileset`. Create a secondary set called `PorytilesSecondaryTutorial`. Then in the pane on the right, change your map's secondary tileset to `gTileset_PorytilesSecondaryTutorial`. Your Porymap should now look something like this:
+
+![Porymap with the blank secondary tileset](https://github.com/grunt-lucas/porytiles/blob/trunk/img/secondary_tutorial_png_04.png)
+
+For this secondary set, we won't be specifying any custom metatile attributes, so we will omit `attributes.csv`. You can of course add this file if you wish to give some metatiles custom attributes.
+
+Ok, time to compile! Run the following command:
+
+```
+$ porytiles compile-secondary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_tutorial $HOME/porytiles-secondary-tutorial $HOME/porytiles-primary-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
+
+# Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.
+```
+
+Great. In Porymap select `File -> Reload Project`, and you should now see something like this:
+
+![Porymap with the compiled secondary tileset](https://github.com/grunt-lucas/porytiles/blob/trunk/img/secondary_tutorial_png_05.png)
+

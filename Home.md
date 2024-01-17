@@ -12,8 +12,6 @@ Welcome to Porytiles! Hopefully, this wiki and the [accompanying video tutorial 
 
 [Why Should I Use This Tool?](https://github.com/grunt-lucas/porytiles/wiki/Why-Should-I-Use-This-Tool%3F)
 
-[FAQs](https://github.com/grunt-lucas/porytiles/wiki/FAQs)
-
 [Installing A Release](https://github.com/grunt-lucas/porytiles/wiki/Installing-A-Release)
 
 [Building From Source](https://github.com/grunt-lucas/porytiles/wiki/Building-From-Source)

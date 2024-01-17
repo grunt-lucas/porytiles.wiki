@@ -31,6 +31,7 @@ Adding Animations
 
 Metatile Attributes
 
+Compilation Reports
 
 ## Decompilation
 

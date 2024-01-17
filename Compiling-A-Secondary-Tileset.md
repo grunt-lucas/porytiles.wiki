@@ -12,7 +12,7 @@ Just like before, we'll create a `bottom.png`, `middle.png`, and `top.png`, each
 
 ![A blank layer PNG](https://github.com/grunt-lucas/porytiles/blob/trunk/img/primary_tutorial_png_01.png)
 
-Let's add some content to these layers. We'll again be using [TheDeadHeroAlistair's Project Heliodor Tileset](https://www.deviantart.com/thedeadheroalistair/art/Project-Heliodor-Tileset-866752039), since it's awesome.
+Let's add some content to these layers. We'll again be using [TheDeadHeroAlistair's Project Heliodor Tileset,](https://www.deviantart.com/thedeadheroalistair/art/Project-Heliodor-Tileset-866752039) since it's awesome. Again, if you want to follow along, [you can find these assets here.](https://github.com/grunt-lucas/porytiles/tree/trunk/res/examples/porytiles-secondary-tutorial)
 
 ![bottom.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/secondary_tutorial_png_01.png)
 

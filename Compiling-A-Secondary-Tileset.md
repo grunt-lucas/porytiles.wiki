@@ -20,7 +20,7 @@ Let's add some content to these layers. We'll again be using [TheDeadHeroAlistai
 
 ![top.png](https://github.com/grunt-lucas/porytiles/blob/trunk/img/secondary_tutorial_png_03.png)
 
-Notice how our secondary layer sheets include content that looks like it duplicates tiles that were on our primary layer sheets. That's OK! Porytiles is smart enough to figure out when it can reuse tiles and palettes from the paired primary set. In this case, since the grass tiles we used in our secondary layer sheets match those from the primary sheets, Porytiles will effectively reuse them without duplicating the assets.
+Notice how our secondary layer sheets include content that looks like it duplicates tiles that were on our primary layer sheets. That's OK! Porytiles is smart enough to figure out when it can reuse tiles and palettes from the paired primary set, even including the case where tiles are flipped in new ways. In this example, since the grass tiles we used in our secondary layer sheets match those from the primary sheets, Porytiles can reuse them without duplicating the assets.
 
 Just like before, we'll need to create a tileset in Porymap. In Porymap's menu bar, select `Tools -> New Tileset`. Create a secondary set called `PorytilesSecondaryTutorial`. Then in the pane on the right, change your map's secondary tileset to `gTileset_PorytilesSecondaryTutorial`. Your Porymap should now look something like this. Note that like before, the tileset is blank because we haven't compiled anything yet.
 

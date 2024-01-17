@@ -26,7 +26,7 @@ Just like before, we'll need to create a tileset in Porymap. In Porymap's menu b
 
 ![Porymap with the blank secondary tileset](https://github.com/grunt-lucas/porytiles/blob/trunk/img/secondary_tutorial_png_04.png)
 
-For this secondary set, we won't be specifying any custom metatile attributes, so we will omit `attributes.csv`. You can of course add this file if you wish to give some metatiles custom attributes. You'll see a compiler warning letting us know that `attributes.csv` was missing, and that it will use defaults. This is fine.
+For this secondary set, we won't be specifying any custom metatile attributes, so we will omit `attributes.csv`. You can of course add this file if you wish to give some metatiles custom attributes. You'll see a compiler warning letting us know that `attributes.csv` is missing, and that it will use defaults. This is fine.
 
 Ok, time to compile! Run the following command. It's fairly similar to the primary compilation command. But notice there is an additional argument where we specify the paired primary set. In Porytiles, secondary compilation must always specify a paired primary. This is what allows Porytiles to intelligently reuse tile and palette assets where possible:
 

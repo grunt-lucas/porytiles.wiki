@@ -44,3 +44,5 @@ Awesome! Our secondary tileset is now imported. You can go ahead and add some se
 
 One final note: since secondary sets depend on their paired primary for some tile and palette assets, it's always a good idea to recompile a secondary set if you have changed its paired primary. Otherwise you may end up with strange visual artifacts due to the secondary and primary being out of sync.
 
+And that's it! You now should have a good feel for how to create primary and secondary tilesets from scratch. Take a look at the rest of the wiki articles to learn more about other topics of interest.
+

@@ -16,11 +16,11 @@ to confirm everything is working.
 ## MacOS
 Using a MacOS release is a tad more complicated, since Apple discourages static linking for MacOS executables. Before downloading Porytiles from the [Releases section](https://github.com/grunt-lucas/porytiles/releases), you'll need to install a few libraries. Assuming you already have [Homebrew installed](https://brew.sh/), install `libpng` by running:
 ```
-brew install libpng
+$ brew install libpng
 ```
 If you have been decomp hacking on Mac, you probably already had this installed. Next, you'll need the LLVM C++ libraries. You can get these by installing LLVM 16 via:
 ```
-brew install llvm@16
+$ brew install llvm@16
 ```
 Boom! Once that's done, go ahead and download the `porytiles-macos-X.zip` for the `X` that corresponds to your MacOS architecture. If you are using a newer Mac laptop (i.e. Apple silicon, M1, M2, etc) that should be `aarch64`. If you happen to have an older Intel Mac, never fear, just grab the `amd64` release. Just place the Porytiles executable somewhere on your system `$PATH`, and then run:
 

@@ -15,7 +15,6 @@ This will copy the `porytiles` executable to `/usr/local/bin`, which is the defa
 ```
 $ porytiles --help
 ```
-
 to confirm everything is working.
 
 ## MacOS
@@ -27,12 +26,16 @@ If you have been decomp hacking on Mac, you probably already had this installed.
 ```
 $ brew install llvm@16
 ```
-Boom! Once that's done, go ahead and download the `porytiles-macos-X.zip` for the `X` that corresponds to your MacOS architecture. If you are using a newer Mac laptop (i.e. Apple silicon, M1, M2, etc) that should be `aarch64`. If you happen to have an older Intel Mac, never fear, just grab the `amd64` release. Just place the Porytiles executable somewhere on your system `$PATH`, and then run:
+Boom! Once that's done, go ahead and download the `porytiles-macos-X.zip` for the `X` that corresponds to your MacOS architecture. If you are using a newer Mac laptop (i.e. Apple silicon, M1, M2, etc) that should be `aarch64`. If you happen to have an older Intel Mac, never fear, just grab the `amd64` release.
 
+Next, unzip the download folder. And finally, place the Porytiles executable somewhere on your system `$PATH`. If you're not sure what this means, just run the following command:
+```
+$ sudo cp porytiles-macos-aarch64/porytiles /usr/local/bin
+```
+This will copy the `porytiles` executable to `/usr/local/bin`, which is the default directory for user-installed exectuables! Now you can run:
 ```
 $ porytiles --help
 ```
-
 to confirm everything is working.
 
 ## Windows

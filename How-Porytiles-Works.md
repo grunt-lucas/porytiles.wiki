@@ -392,7 +392,7 @@ Step 2 above referenced a couple of sort heuristics. Those heuristics are:
 
 In the future, we may add optimization flags that change the assignment heuristics. Also, if the algorithm takes too long without finding a solution, it will bail the entire assignment and generate a compilation error. This threshold can be adjusted with the `-assign-explore-cutoff` option, but the default setting should be sensible for most cases.
 
-For the nitty-gritty details of this process, check out the code in [`src/palette_assignment.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/palette_assignment.cpp).
+For the nitty-gritty details of this process, check out the code in [`src/palette_assignment.cpp`](https://github.com/grunt-lucas/porytiles/blob/trunk/src/palette_assignment.cpp). You'll notice that this process is a bit more complicated than I let on here. In addition to the depth first search algorithm described above, Porytiles also has a breadth first search implementation which it may decide to use. Additionally, the palette assignment may run multiple times until Porytiles finds a valid combination of parameters that can successfully assign your `ColorSet`s.
 
 ## Step 5 - Transform the logical output palettes into hardware palettes
 Now that we have successfully assigned each `ColorSet` to a logical output palette, we need to convert those palettes to *hardware* output palettes. We call these hardware palettes because these represent the final palettes that get loaded into the GBA's palette memory. In a hardware palette, each color has a well defined index, with index 0 reserved for the transparency color. Below is the basic pseudocode of the algorithm.

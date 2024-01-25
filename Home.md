@@ -5,7 +5,7 @@ Welcome to Porytiles! Hopefully, this wiki and the [accompanying video tutorial 
 - [Starting Out](#starting-out)
 - [Compilation](#compilation)
 - [Decompilation](#decompilation)
-- [Advanced Usage](#advanced-usage)
+- [Advanced Topics](#advanced-topics)
 
 
 ## Starting Out
@@ -40,7 +40,7 @@ Decompiling A Secondary Tileset
 Decompiling Vanilla Tilesets
 
 
-## Advanced Usage
+## Advanced Topics
 
 [How Porytiles Works](https://github.com/grunt-lucas/porytiles/wiki/How-Porytiles-Works)
 

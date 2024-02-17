@@ -1,13 +1,5 @@
 Welcome to Porytiles! Hopefully, this wiki and the [accompanying video tutorial series](https://www.youtube.com/watch?v=dQw4w9WgXcQ) can answer any questions you may have about the tool. But if you have further inquiries, you can find me as `grunt-lucas` on the `pret` and `RH Hideout` Discord servers.
 
-## Table of Contents
-- [Table of Contents](#table-of-contents)
-- [Starting Out](#starting-out)
-- [Compilation](#compilation)
-- [Decompilation](#decompilation)
-- [Advanced Topics](#advanced-topics)
-
-
 ## Starting Out
 
 [Why Should I Use This Tool?](https://github.com/grunt-lucas/porytiles/wiki/Why-Should-I-Use-This-Tool%3F)

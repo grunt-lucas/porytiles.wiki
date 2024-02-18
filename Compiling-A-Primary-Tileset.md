@@ -14,7 +14,11 @@ Your three layer PNGs should now look like the image below:
 
 ![A blank layer PNG](https://github.com/grunt-lucas/porytiles/blob/develop/img/primary_tutorial_png_01.png)
 
-Now for the fun part! Let's add content to our layers. You can do whatever you want here. For the sake of example, I'll be pulling some tiles from [TheDeadHeroAlistair's Project Heliodor Tileset](https://www.deviantart.com/thedeadheroalistair/art/Project-Heliodor-Tileset-866752039), which is a wonderful tileset made available to the public with proper credits. Here's what I came up with for `bottom.png`, `middle.png`, and `top.png`. Notice how I have separated out some of the artwork into different layers. This is so Porytiles can automatically assign your artwork to the correct metatile layer, which ensures that your tiles will look correct in-game. If you want to use these examples to follow along, [you can find them here.](https://github.com/grunt-lucas/porytiles/tree/develop/res/examples/porytiles-primary-tutorial)
+Now for the fun part! Let's add content to our layers. You can do whatever you want here. For the sake of example, I'll be pulling some tiles from [TheDeadHeroAlistair's Project Heliodor Tileset](https://www.deviantart.com/thedeadheroalistair/art/Project-Heliodor-Tileset-866752039), which is a wonderful tileset made available to the public with proper credits.
+
+***There is one major caveat.*** Many folks download DS tiles, or tiles designed for Pokémon Essentials, and then wonder why Porytiles is struggling. These tiles are not designed to work well within the GBA's color and palette constraints. Please only use tiles specifically designed for GBA, unless you really know what you are doing. Most tile artists will advertise their tiles as GBA-compatible.
+
+With that caveat out of the way, here's what I came up with for `bottom.png`, `middle.png`, and `top.png`. Notice how I have separated out some of the artwork into different layers. This is so Porytiles can automatically assign your artwork to the correct metatile layer, which ensures that your tiles will look correct in-game. If you want to use these examples to follow along, [you can find them here.](https://github.com/grunt-lucas/porytiles/tree/develop/res/examples/porytiles-primary-tutorial)
 
 ![bottom.png](https://github.com/grunt-lucas/porytiles/blob/develop/img/primary_tutorial_png_02.png)
 

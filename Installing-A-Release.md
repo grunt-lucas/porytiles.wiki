@@ -5,7 +5,9 @@
 - [Windows](#windows)
 
 ## Linux and WSL
-Using a Linux/WSL release should be straightforward. Navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download (I recommend whatever is latest). Then simply download `porytiles-linux-X.zip` where `X` corresponds to the architecture of your system. If you're not sure what your system architecture is, it's probably `amd64`. You can check the output of `uname -m` to determine your architecture. Note that the Linux release for Porytiles is statically linked, so you do not need to install any additional libraries. Everything should work out of the box!
+Using a Linux/WSL release should be straightforward. Navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. If you care about stability, you can scroll back to the latest versioned release. Otherwise, I'd recommend grabbing the latest nightly. It may have bugfixes not yet incorporated into a versioned release.
+
+Then simply download `porytiles-linux-X.zip` where `X` corresponds to the architecture of your system. If you're not sure what your system architecture is, it's probably `amd64`. You can check the output of `uname -m` to determine your architecture. Note that the Linux release for Porytiles is statically linked, so you do not need to install any additional libraries. Everything should work out of the box!
 
 Next, unzip the download folder. And finally, place the Porytiles executable somewhere on your system `$PATH`. If you're not sure what this means, just run the following command:
 ```
@@ -26,7 +28,9 @@ If you have been decomp hacking on Mac, you probably already had this installed.
 ```
 $ brew install llvm@16
 ```
-Boom! Once that's done, go ahead and download the `porytiles-macos-X.zip` for the `X` that corresponds to your MacOS architecture. If you are using a newer Mac laptop (i.e. Apple silicon, M1, M2, etc) that should be `aarch64`. If you happen to have an older Intel Mac, never fear, just grab the `amd64` release.
+Boom! Once that's done, navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. If you care about stability, you can scroll back to the latest versioned release. Otherwise, I'd recommend grabbing the latest nightly. It may have bugfixes not yet incorporated into a versioned release.
+
+Go ahead and download the `porytiles-macos-X.zip` for the `X` that corresponds to your MacOS architecture. If you are using a newer Mac laptop (i.e. Apple silicon, M1, M2, etc) that's `aarch64`. If you happen to have an older Intel Mac, never fear, just grab the `amd64` release.
 
 Next, unzip the download folder. And finally, place the Porytiles executable somewhere on your system `$PATH`. If you're not sure what this means, just run the following command:
 ```

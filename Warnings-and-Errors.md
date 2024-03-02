@@ -48,7 +48,7 @@ Enable warning `some-warning`, and set it to generate an error.
 Downgrade warning `some-warning` from an error to a regular warning. If `some-warning` is already at the warning level, or `some-warning` is not enabled, this will no op.
 
 # Warning Option Semantics
-By default, Porytiles disables most warnings, since input assets that generate warnings upon compilation will technically still compile to a valid tileset. However, I recommend that you enable warnings to catch silly mistakes or usage misundertandings. The best setting is to just enable `-Wall` and be done with it. However, you can enable or disable particular warnings with `-Wsome-warning`, where `some-warning` is the name of some warning listed in the next section.
+By default, Porytiles disables most warnings, since input assets that generate warnings upon compilation/decompilation will technically still compile/decompile to a valid tileset. However, I recommend that you enable warnings to catch silly mistakes or usage misundertandings. The best setting is to just enable `-Wall` and be done with it. However, you can enable or disable particular warnings with `-Wsome-warning`, where `some-warning` is the name of some warning listed in the next section.
 
 ## Warning Command Line Precedence
 Warning options on the command line follow some simple precedence rules. Higher priority options always take precedence over lower priority options. The option priority is as follows, from highest to lowest:

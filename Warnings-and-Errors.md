@@ -13,17 +13,19 @@ This page covers the command line semantics of the various warning options, as w
 - [Warning Option Semantics](#warning-option-semantics)
   - [Warning Command Line Precedence](#warning-command-line-precedence)
 - [Specific Warnings](#specific-warnings)
-    - [`-Wcolor-precision-loss`](#-wcolor-precision-loss)
-    - [`-Wkey-frame-missing-assignment`](#-wkey-frame-missing-assignment)
-    - [`-Wused-true-color-mode`](#-wused-true-color-mode)
-    - [`-Wattribute-format-mismatch`](#-wattribute-format-mismatch)
-    - [`-Wmissing-attributes-csv`](#-wmissing-attributes-csv)
-    - [`-Wunused-attribute`](#-wunused-attribute)
-    - [`-Wtransparency-collapse`](#-wtransparency-collapse)
-    - [`-Wassign-cache-override`](#-wassign-cache-override)
-    - [`-Winvalid-assign-cache`](#-winvalid-assign-cache)
-    - [`-Wmissing-assign-cache`](#-wmissing-assign-cache)
-    - [`-Winvalid-tile-index`](#-winvalid-tile-index)
+        - Compilation Warnings
+        - [`-Wcolor-precision-loss`](#-wcolor-precision-loss)
+        - [`-Wkey-frame-missing-assignment`](#-wkey-frame-missing-assignment)
+        - [`-Wused-true-color-mode`](#-wused-true-color-mode)
+        - [`-Wattribute-format-mismatch`](#-wattribute-format-mismatch)
+        - [`-Wmissing-attributes-csv`](#-wmissing-attributes-csv)
+        - [`-Wunused-attribute`](#-wunused-attribute)
+        - [`-Wtransparency-collapse`](#-wtransparency-collapse)
+        - [`-Wassign-cache-override`](#-wassign-cache-override)
+        - [`-Winvalid-assign-cache`](#-winvalid-assign-cache)
+        - [`-Wmissing-assign-cache`](#-wmissing-assign-cache)
+    - Decompilation Warnings
+        - [`-Winvalid-tile-index`](#-winvalid-tile-index)
 
 # Warning Options
 

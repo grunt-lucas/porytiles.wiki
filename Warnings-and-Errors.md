@@ -104,4 +104,4 @@ This warning alerts you when there is no `assign.cache` file present, i.e. there
 ## Decompilation Warnings
 
 ### `-Winvalid-tile-index`
-This warning alerts you when
+This warning alerts you when one of your compiled metatile entries contains a tile index that is out of range. This scenario is quite common in the vanilla tilesets or if you have shuffled your custom tilesets around a lot. The pokeemerald engine does not actually care if the metatile index is out of range. It will happily display the garbage tile content corresponding to that index. By default, Porytiles will simply substitute primary tile 0 (i.e. the transparency tile) for the invalid index, that way decompilation can continue. Defaults to off.

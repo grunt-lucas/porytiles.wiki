@@ -1,4 +1,4 @@
-This page covers the command line semantics of the various warning options, as well as the details of each specific warning.
+This page covers the command line semantics of the various warning options, as well as the details of each specific warning. Warnings can occur in compilation or decompilation modes. However, most warnings are specific to one more or the other. I suggest you always enable `-Wall`, no matter which mode you are using.
 
 # Table of Contents
 - [Table of Contents](#table-of-contents)

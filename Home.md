@@ -29,9 +29,9 @@ Decompiling A Primary Tileset
 
 Decompiling A Secondary Tileset
 
-How To Edit Your Legacy Tilesets Via The Decompiler
+Editing Legacy Tilesets
 
-How To Edit A Vanilla Tileset Via The Decompiler
+Editing Vanilla Tilesets
 
 
 ## Advanced Topics

@@ -15,7 +15,7 @@ This page covers the command line semantics of the various warning options, as w
 - [Specific Warnings](#specific-warnings)
   - [Compilation Warnings](#compilation-warnings)
     - [`-Wcolor-precision-loss`](#-wcolor-precision-loss)
-    - [`-Wkey-frame-missing-assignment`](#-wkey-frame-missing-assignment)
+    - [`-Wkey-frame-no-match`](#-wkey-frame-no-match)
     - [`-Wused-true-color-mode`](#-wused-true-color-mode)
     - [`-Wattribute-format-mismatch`](#-wattribute-format-mismatch)
     - [`-Wmissing-attributes-csv`](#-wmissing-attributes-csv)
@@ -74,8 +74,8 @@ Warning options at the same level of precedence are evaluated such that the righ
 ### `-Wcolor-precision-loss`
 The GBA uses BGR15 colors while Porytiles input tile assets use 32 bit RGBA, so there will be some precision loss when converting the input colors into GBA colors (i.e. 8 bit RGBA channels get turned into 5 bit BGR15 channels). This means that you can possibly provide two distinct RGBA colors in the input that ultimately collapse into the same BGR color in the output. This warning alerts you when that happens, so you can know when some color detailing that may be apparent on the RGBA sheets won't show up on the GBA display. This precision loss is left as a warning because it is quite common, and doesn't technically break your tileset in any real way. Defaults to off.
 
-### `-Wkey-frame-missing-assignment`
-The animation frame specified in `key.png`, for a given animation, should be used on the layer sheets to specify that a particular tile should be animated. This warning alerts you when the tiles specified in a certain animation's `key.png` do not appear anywhere on the layer sheet. This typically indicates an oversight on your part. Defaults to off.
+### `-Wkey-frame-no-match`
+The animation frame specified in `key.png`, for a given animation, should be used on the layer sheets to specify that a particular tile is animated. This warning alerts you when the tiles specified in a certain animation's `key.png` do not appear anywhere on the layer sheet. This typically indicates an oversight on your part. Defaults to off.
 
 ### `-Wused-true-color-mode`
 Porytiles provides an option (`-tiles-output-pal=true-color`) to output `tiles.png` using a special 8bpp format. This format preserves the actual colors of your tiles (as opposed to the greyscale format used by the vanilla tilesets) while remaining compatible with the `pokeemerald` engine. For Porymap versions *older than* 5.2.0, this `tiles.png` format was not supported. As of Porymap 5.2.0, this format is now supported. If you specified `true-color` mode, this warning alerts you that you must have Porymap 5.2.0 or greater. In a future Porytiles release, `true-color` mode will become the default. Defaults to on.

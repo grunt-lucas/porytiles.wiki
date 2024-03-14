@@ -29,8 +29,6 @@ Decompiling A Primary Tileset
 
 Decompiling A Secondary Tileset
 
-Editing Legacy Tilesets
-
 Editing Vanilla Tilesets
 
 

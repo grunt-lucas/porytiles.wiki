@@ -26,6 +26,7 @@ This page covers the command line semantics of the various warning options, as w
     - [`-Wmissing-assign-cache`](#-wmissing-assign-cache)
   - [Decompilation Warnings](#decompilation-warnings)
     - [`-Winvalid-tile-index`](#-winvalid-tile-index)
+    - [`-Winvalid-palette-index`](#-winvalid-palette-index)
 
 # Warning Options
 
@@ -105,3 +106,6 @@ This warning alerts you when there is no `assign.cache` file present, i.e. there
 
 ### `-Winvalid-tile-index`
 This warning alerts you when one of the input metatile entries contains a tile index that is out of range. This issue exists in the vanilla tilesets, whose metatile entries occasionally contain garbage tile indexes. It can also occur in a manually-managed tileset if you are not careful when making edits. You usually don't notice this problem because the `pokeemerald` engine doesn't actually care if a tile index is out of range. It will happily display the garbage VRAM content corresponding to the out-of-range index. However, for Porytiles decompilation, this won't work. Porytiles must choose something to display. So by default, it will simply substitute primary tile 0 (i.e. the transparency tile) for the invalid index and continue decompilation. Defaults to off.
+
+### `-Winvalid-palette-index`
+Similar to the `-Winvalid-tile-index` warning above, but triggers when the palette index is out of range. Defaults to off.

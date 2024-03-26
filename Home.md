@@ -17,7 +17,7 @@ Welcome to Porytiles! Hopefully, this wiki and the [accompanying video tutorial 
 
 [Compiling A Secondary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Secondary-Tileset)
 
-Adding Animations
+[Adding Animations](https://github.com/grunt-lucas/porytiles/wiki/Adding-Animations)
 
 Metatile Attributes
 

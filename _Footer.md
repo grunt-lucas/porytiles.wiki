@@ -1,1 +1,1 @@
-Check out the next tutorial, [Compiling A Secondary Tileset.](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Secondary-Tileset)
+[Back to wiki home page.](https://github.com/grunt-lucas/porytiles/wiki)

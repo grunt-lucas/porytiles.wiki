@@ -5,3 +5,4 @@ This tutorial continues the series we started in [Compiling A Primary Tileset](h
 Now that we have a nice primary and secondary tileset, let's go ahead and add some animated tiles to the primary tileset. Specifically, we'll set up an animation for metatile 4, the flower metatile. You can see it below, highlighted in cyan:
 
 ![The flower metatile](https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_01.png)
+

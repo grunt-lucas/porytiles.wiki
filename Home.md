@@ -21,8 +21,6 @@ Welcome to Porytiles! Hopefully, this wiki and the [accompanying video tutorial 
 
 Metatile Attributes
 
-Compilation Reports
-
 ## Decompilation
 
 Decompiling A Primary Tileset

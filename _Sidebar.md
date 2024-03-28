@@ -19,8 +19,6 @@
 
 Metatile Attributes
 
-Compilation Reports
-
 ## Decompilation
 
 Decompiling A Primary Tileset

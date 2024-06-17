@@ -13,3 +13,5 @@ The first thing we'll need to do is create some animation _frames_ for the flowe
 ![Frame 0](https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_02.png)
 ![Frame 1](https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_03.png)
 ![Frame 2](https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_04.png)
+
+If you want to follow along with this example, [you can find the assets here.](https://github.com/grunt-lucas/porytiles/tree/develop/res/examples/porytiles-anim-tutorial)

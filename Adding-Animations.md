@@ -10,7 +10,7 @@ OK! With that out of the way, let's go ahead and add some animated tiles to our 
 
 The first thing we'll need to do is create some animation _frames_ for the flower. By _frame_, we just mean a snapshot of the animation at a particular state. You'll need to create a separate PNG image for each frame, and the PNGs must be named numerically, in increasing order. So if you have three frames, you should have three PNG files called `00.png`, `01.png`, and `02.png`. See below for the three frames I came up with:
 
-![Frame 0](https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_02.png)
+![Frame 0](https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_02.png | width=50)
 ![Frame 1](https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_03.png)
 ![Frame 2](https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_04.png)
 

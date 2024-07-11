@@ -15,3 +15,5 @@ The first thing we'll need to do is create some animation _frames_ for the flowe
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_04.png" width="75">
 
 If you want to use these examples to follow along, [you can find the assets here.](https://github.com/grunt-lucas/porytiles/tree/develop/res/examples/porytiles-anim-tutorial)
+
+One thing to note about the frame PNG dimensions. Recall earlier, I said that "animations are handled on a per-tile basis". 

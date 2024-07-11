@@ -16,7 +16,7 @@ The first thing we'll need to do is create some animation _frames_ for the flowe
 
 If you want to use these examples to follow along, [you can find the assets here.](https://github.com/grunt-lucas/porytiles/tree/develop/res/examples/porytiles-anim-tutorial)
 
-Recall earlier, I said that "animations are handled on a per-tile basis". The game engine reads your animation frame PNG tilewise left-to-right, top-to-bottom. This means that you could have formatted your flower frame like I did above. Or you could have formatted it in the following two ways. It doesn't matter, as long as reading it tilewise left-to-right, top-to-bottom yields the same result.
+Recall earlier, I said that "animations are handled on a per-tile basis". The game engine reads your animation frame PNG tilewise left-to-right, top-to-bottom. This means that you could have formatted your flower frames like I did above. Alternatively, you could also format it in the following two ways. It doesn't matter, as long as reading it tilewise left-to-right, top-to-bottom yields the same result.
 
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_05.png" width="75">
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_06.png" width="75">

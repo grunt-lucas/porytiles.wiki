@@ -8,7 +8,7 @@ OK! With that out of the way, let's go ahead and add some animated tiles to our 
 
 ![The flower metatile](https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_01.png)
 
-The first thing we'll need to do is create some animation _frames_ for the flower. By _frame_, we just mean a snapshot of the animation at a particular state. You'll need to create a separate PNG image for each frame, and the PNGs must be named numerically, in increasing order. So if you have three frames, you should have three PNG files called `00.png`, `01.png`, and `02.png`. See below for the three frames I came up with:
+The first thing we'll need to do is create some animation frames for the flower. By _frame_, we just mean a snapshot of the animation at a particular state. You'll need to create a separate PNG image for each frame, and the PNGs must be named numerically, in increasing order. So if you have three frames, you should have three PNG files called `00.png`, `01.png`, and `02.png`. See below for the three frames I came up with:
 
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_02.png" width="75">
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_03.png" width="75">
@@ -16,7 +16,93 @@ The first thing we'll need to do is create some animation _frames_ for the flowe
 
 If you want to use these examples to follow along, [you can find the assets here.](https://github.com/grunt-lucas/porytiles/tree/develop/res/examples/porytiles-anim-tutorial)
 
-Recall earlier, I said that "animations are handled on a per-tile basis". The game engine copies your animation frame into VRAM tilewise left-to-right, top-to-bottom. This means that you could have formatted your flower frames like I did above. Alternatively, you could also format it in the following two ways. It doesn't matter. As long as reading it tilewise left-to-right, top-to-bottom yields the same tile order, the engine's VRAM copy will behave identically.
+Recall earlier, I said that "animations are handled on a per-tile basis". The game engine copies your animation frame into VRAM tilewise left-to-right, top-to-bottom. This means that you could have formatted your flower frames like I did above. Alternatively, you could also have formatted them in the following two ways. It doesn't matter. As long as reading them tilewise left-to-right, top-to-bottom yields the same tile order, the engine's VRAM copy will behave identically.
 
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_05.png" width="75">
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_06.png" width="75">
+
+Ok, now that we have some animation frames, we need to talk about a special frame called the _key frame_. This is a bit tricky to explain, so if you don't understand on the first read-through, don't despair. Just keep following the tutorial and re-read it later.
+
+As its name suggests, the key frame is a special frame that Porytiles uses as a key to identify your animation on the three input layer PNGs. Without the key frame, Porytiles has no way to know which tile art on the layer PNGs is supposed to be animated. Like the key in a map data structure, each tile in the key frame must be unique across all animation key frame tiles for a given tileset, including the paired primary if you are compiling a secondary tileset. For the key frame, usually just duplicating `00.png` is sufficient. That's what we'll do for this tutorial. So with that said, let's create a copy of `00.png` and call it `key.png`. Your key frame <em><strong>must</strong></em> be called `key.png`. See below:
+
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_07.png" width="75">
+
+Now that you have your animation frames and your key frame configured, you can go ahead and use your animation on your layer PNGs. It's simple. For any subtile (i.e. 8x8 tile) within a metatile that you want to animate, in the corresponding spot on your layer PNG, use the corresponding keyframe tile. For our case, this is easy. We'll just copy-paste the flower key frame directly onto the middle layer PNG. Your `middle.png` should look just like the example shown earlier:
+
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_08.png" width="75">
+
+If you are trying to animate something more complex, like ocean water or beach tiles, you may not be able to just copy your key frame over. Rather, you'll need to copy just the relevant subtiles from the key frame into the relevant metatiles on your layer sheet. If you find this confusing, don't fret. I'll cover how this works in an addendum at the bottom of this tutorial.
+
+Ok. We now have the animation assets in place. Assuming you have been following the previous two tutorials on primary and secondary compilation, go ahead and recompile the primary tileset like so:
+```
+$ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/porytiles-anim-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
+
+# Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.
+```
+
+Next, we will need to make some modifications to the game's C files in order to get the animation to display in-game.
+
+First thing: open `include/tileset_anims.h`, and add the following declaration at the bottom:
+```C
+// ### include/tileset_anims.h ###
+void InitTilesetAnim_EliteFour(void);
+void InitTilesetAnim_BattleDome(void);
+void InitTilesetAnim_BattlePyramid(void);
+
+// Our custom tileset animations:
+
+void InitTilesetAnim_PorytilesPrimaryTutorial(void);
+
+#endif // GUARD_TILESET_ANIMS_H
+```
+
+Then, open up `src/data/tilesets/headers.h` and scroll down to the bottom. You should see two entries for the Porytiles tutorial tilesets we created in the previous tutorials. Here, let's set the `.callback` for `gTileset_PorytilesPrimaryTutorial` to the function we declared previously. The `.callback` for the secondary set can be left `NULL`, since we won't have any animations for our secondary tileset in this tutorial.
+```C
+// ### src/data/tilesets/headers.h ###
+const struct Tileset gTileset_PorytilesPrimaryTutorial =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PorytilesPrimaryTutorial,
+    .palettes = gTilesetPalettes_PorytilesPrimaryTutorial,
+    .metatiles = gMetatiles_PorytilesPrimaryTutorial,
+    .metatileAttributes = gMetatileAttributes_PorytilesPrimaryTutorial,
+    .callback = InitTilesetAnim_PorytilesPrimaryTutorial,
+};
+
+const struct Tileset gTileset_PorytilesSecondaryTutorial =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PorytilesSecondaryTutorial,
+    .palettes = gTilesetPalettes_PorytilesSecondaryTutorial,
+    .metatiles = gMetatiles_PorytilesSecondaryTutorial,
+    .metatileAttributes = gMetatileAttributes_PorytilesSecondaryTutorial,
+    .callback = NULL,
+};
+```
+
+For our next step, open up `src/tileset_anims.c`. Now, we will create a definition for `InitTilesetAnim_PorytilesPrimaryTutorial`, along with some other helper functions we'll need to initialize the animation. Scroll all the way down to the bottom of the file. We'll be putting all our custom animation code down here to keep things organized. Otherwise, it'll quickly become a mess if we mix things in with the vanilla animation code.
+
+```C
+// ### src/tileset_anims.c ###
+static void BlendAnimPalette_BattleDome_FloorLightsNoBlend(u16 timer)
+{
+    CpuCopy16(sTilesetAnims_BattleDomeFloorLightPals[timer % ARRAY_COUNT(sTilesetAnims_BattleDomeFloorLightPals)], &gPlttBufferUnfaded[BG_PLTT_ID(8)], PLTT_SIZE_4BPP);
+    if ((u8)FindTaskIdByFunc(Task_BattleTransition_Intro) == TASK_NONE)
+    {
+        BlendPalette(BG_PLTT_ID(8), 16, gPaletteFade.y, gPaletteFade.blendColor & 0x7FFF);
+        if (!--sSecondaryTilesetAnimCounterMax)
+            sSecondaryTilesetAnimCallback = NULL;
+    }
+}
+
+// Our custom animation code below:
+
+void InitTilesetAnim_PorytilesPrimaryTutorial(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 256;
+    sPrimaryTilesetAnimCallback = TilesetAnim_General;
+}
+```

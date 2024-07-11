@@ -56,7 +56,7 @@ void InitTilesetAnim_PorytilesPrimaryTutorial(void);
 #endif // GUARD_TILESET_ANIMS_H
 ```
 
-Then, open up `src/data/tilesets/headers.h` and scroll down to the bottom. You should see two entries for the Porytiles tutorial tilesets we created in the previous tutorials. Here, let's set the `.callback` for `gTileset_PorytilesPrimaryTutorial` to the function we declared previously. The `.callback` for the secondary set can be left `NULL`, since we won't have any animations for our secondary tileset in this tutorial.
+Then, open up `src/data/tilesets/headers.h` and scroll down to the bottom. You should see two entries for the Porytiles tutorial tilesets we created in the previous tutorials. Here, let's set the `.callback` for `gTileset_PorytilesPrimaryTutorial` to the function we declared previously. The `.callback` for the secondary tileset can be left `NULL`, since we won't have any animations for our it in this tutorial.
 ```C
 // ### src/data/tilesets/headers.h ###
 const struct Tileset gTileset_PorytilesPrimaryTutorial =

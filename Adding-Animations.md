@@ -82,7 +82,7 @@ const struct Tileset gTileset_PorytilesSecondaryTutorial =
 };
 ```
 
-For our next step, open up `src/tileset_anims.c`. Now, we will create a definition for `InitTilesetAnim_PorytilesPrimaryTutorial`, along with some other helper functions we'll need to initialize the animation. Scroll all the way down to the bottom of the file. We'll be putting all our custom animation code down here to keep things organized. Otherwise, it'll quickly become a mess if we mix things in with the vanilla animation code.
+For our next step, open up `src/tileset_anims.c`. Now, we will create a definition for `InitTilesetAnim_PorytilesPrimaryTutorial`, along with some other helper functions we'll need to initialize the animation. Scroll all the way down to the bottom of the file. We'll be putting all our custom animation code down here to keep things organized. Otherwise, it'll quickly become a mess if we mix things in with the vanilla animation code. `BlendAnimPalette_BattleDome_FloorLightsNoBlend` is a function from the vanilla game. I've put my functions right below this one. If you are reading this in the far future, it may not longer be the last function in `src/tileset_anims.c`. Regardless, place your new animation code all the way at the bottom of the file.
 
 ```C
 // ### src/tileset_anims.c ###

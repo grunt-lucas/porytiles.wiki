@@ -3,6 +3,9 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
 # Table Of Contents
 - [Table Of Contents](#table-of-contents)
 - [Setting Up The Assets](#setting-up-the-assets)
+  - [A Note On How Animations Work](#a-note-on-how-animations-work)
+- [The Key Frame](#the-key-frame)
+- [Compiling The Animated Tileset](#compiling-the-animated-tileset)
 - [Adding The Driving C Code](#adding-the-driving-c-code)
 - [Upcoming Porytiles Feature: Automatic Driver C Code Generation](#upcoming-porytiles-feature-automatic-driver-c-code-generation)
 - [Appendix: Adding Animated Water Tiles](#appendix-adding-animated-water-tiles)
@@ -10,6 +13,7 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
 # Setting Up The Assets
 This tutorial continues the series we started in [Compiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Primary-Tileset) and [Compiling A Secondary Tileset.](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Secondary-Tileset)
 
+## A Note On How Animations Work
 **One thing we should clarify at the outset:** in the vanilla Gen III games, animations are handled on a per-tile basis, not a per-metatile basis. That is, there is no concept of an animated metatile. Rather, the animation system periodically copies a new sequence of tiles directly into a hardcoded, contiguous region of the tile section of VRAM. Those tiles will show up on-screen only insofar as they are referenced from a metatile entry, and they will display using whichever palette that metatile entry specifies. Later in this tutorial, we will walk through the C code modifications you'll need to make this all work. If you find any of the above confusing, that's OK. Please be patient and read on.
 
 OK! With that out of the way, let's go ahead and add some animated tiles to our primary tileset. Specifically, we'll set up an animation for the middle layer of metatile 4. You can see it below, highlighted in cyan:
@@ -31,6 +35,9 @@ Recall earlier, I said that "animations are handled on a per-tile basis". The ga
 
 It doesn't matter. As long as reading them tilewise left-to-right, top-to-bottom yields the same tile order, the engine's VRAM copy will behave identically.
 
+One other thing you may be wondering: where are the palettes for the animated tiles stored? In fact, the palette for an animated tile is just the palette indicated by the metatile entry that references the animated tile. This means that a given animated subtile across all your animation frames will have to use the same palette. Keep that in mind when creating animated tiles.
+
+# The Key Frame
 Ok, now that we have some animation frames, we need to talk about a special frame called the _key frame_. This is a bit tricky to explain, so if you don't understand on the first read-through, don't despair. Just keep following the tutorial and re-read it later.
 
 As its name suggests, the key frame is a special frame that Porytiles uses as a key to identify your animation on the three input layer PNGs. Without the key frame, Porytiles has no way to know which tile art on the layer PNGs is supposed to be animated. Like the key in a map data structure, each tile in the key frame must be unique across all animation key frame tiles for a given tileset, including the paired primary if you are compiling a secondary tileset. For the key frame, usually just duplicating `00.png` is sufficient. That's what we'll do for this tutorial. So with that said, let's create a copy of `00.png` and call it `key.png`. Your key frame <em><strong>must</strong></em> be called `key.png`. See below:
@@ -43,6 +50,7 @@ Now that you have your animation frames and your key frame configured, you can g
 
 If you are trying to animate something more complex, like ocean water or beach tiles, you may not be able to just copy your key frame over. Rather, you'll need to copy just the relevant subtiles from the key frame into the relevant metatiles on your layer sheet. If you find this confusing, don't fret. I'll cover how this works in an appendix at the bottom of this tutorial.
 
+# Compiling The Animated Tileset
 Ok. We now have the animation assets in place. Assuming you have been following the previous two tutorials on primary and secondary compilation, go ahead and recompile the primary tileset like so. Please note that this time, we are compiling `porytiles-anim-tutorial` and <em><strong>not</strong></em> `porytiles-primary-tutorial`. If you are following along with the `res/examples` assets, make sure you compile the correct assets.
 ```
 $ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/porytiles-anim-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h

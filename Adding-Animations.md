@@ -35,7 +35,7 @@ Recall earlier, I said that "animations are handled on a per-tile basis". The ga
 
 It doesn't matter. As long as reading them tilewise left-to-right, top-to-bottom yields the same tile order, the engine's VRAM copy will behave identically.
 
-One other thing you may be wondering: where are the palettes for the animated tiles stored? In fact, the palette for an animated tile is just the palette indicated by the metatile entry that references the animated tile. This means that a given animated subtile across all your animation frames will have to use the same palette. Keep that in mind when creating animated tiles.
+One other thing you may be wondering: where are the palettes for the animated tiles stored? [Recall what I said earlier in the note on how animations work. That in fact, the palette for an animated tile is just the palette indicated by the metatile entry that references the animated tile.](https://github.com/grunt-lucas/porytiles/wiki/Adding-Animations#a-note-on-how-animations-work) This means that a given animated subtile across all your animation frames will have to use the same palette. Keep that in mind when creating animated tiles.
 
 # The Key Frame
 Ok, now that we have some animation frames, we need to talk about a special frame called the _key frame_. This is a bit tricky to explain, so if you don't understand on the first read-through, don't despair. Just keep following the tutorial and re-read it later.

@@ -233,7 +233,7 @@ Here, we set the counter to 0. The counter is what gets passed into our callback
 If you found any of this confusing, try using mGBA's `Tools -> Game state views -> View tiles...` menu to see VRAM in real time. You can see your animated tiles getting freshly copied every few frames, right in front of your eyes. This may help you understand how the buffer copy code actually animates your tiles!
 
 ## Upcoming Porytiles Feature: Automatic Driver C Code Generation
-[As tracked here,](https://github.com/grunt-lucas/porytiles/issues/35) Porytiles eventually plans to generate all this C code for you. This will make things much easier for users with tons of animated tilesets, or for users who find all this C nonsense hopelessly confusing. We've all been there! Look out for the feature in a future Porytiles release. Once the feature is implemented, I will explain how to use it in an updated version of this tutorial page.
+[As tracked here,](https://github.com/grunt-lucas/porytiles/issues/35) Porytiles plans to eventually generate all this C code for you. This will make things much easier for users with tons of animated tilesets, or for users who find all this C nonsense hopelessly confusing. We've all been there! Look out for the feature in a future Porytiles release. Once the feature is implemented, I will explain how to use it in an updated version of this tutorial page.
 
 # Appendix: Adding Animated Water Tiles
 TODO : fill in

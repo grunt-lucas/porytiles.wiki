@@ -17,7 +17,7 @@
 
 [Adding Animations](https://github.com/grunt-lucas/porytiles/wiki/Adding-Animations)
 
-Metatile Attributes
+[Metatile Attributes](https://github.com/grunt-lucas/porytiles/wiki/Metatile-Attributes)
 
 ## Decompilation
 

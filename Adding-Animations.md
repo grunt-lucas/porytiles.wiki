@@ -8,6 +8,13 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
 - [The Key Frame](#the-key-frame)
 - [Compiling The Animated Tileset](#compiling-the-animated-tileset)
 - [Adding The Driving C Code](#adding-the-driving-c-code)
+  - [Setup Code](#setup-code)
+  - [Driver Code](#driver-code)
+  - [Driver Code, Explained](#driver-code-explained)
+    - [Frames And The Frame Table](#frames-and-the-frame-table)
+    - [Animation Buffer Copy](#animation-buffer-copy)
+    - [Main Animation Driver](#main-animation-driver)
+    - [Animation Init Function](#animation-init-function)
 - [Upcoming Porytiles Feature: Automatic Driver C Code Generation](#upcoming-porytiles-feature-automatic-driver-c-code-generation)
 - [Appendix: Adding Animated Water Tiles](#appendix-adding-animated-water-tiles)
 
@@ -61,6 +68,7 @@ $ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets
 ```
 
 # Adding The Driving C Code
+## Setup Code
 Next, we will need to make some modifications to the game's C files in order to get the animation to display in-game.
 
 First thing: open `include/tileset_anims.h`, and add a declaration for `InitTilesetAnim_PorytilesPrimaryTutorial` at the bottom:
@@ -103,36 +111,10 @@ const struct Tileset gTileset_PorytilesSecondaryTutorial =
 };
 ```
 
+## Driver Code
 For our next step, open up `src/tileset_anims.c`. Now, we will create a definition for `InitTilesetAnim_PorytilesPrimaryTutorial`, along with some other helper functions and variables we'll need to initialize the animation. Scroll all the way down to the bottom of the file. To keep things organized, we'll be putting all our custom animation code down here, below `BlendAnimPalette_BattleDome_FloorLightsNoBlend`. Otherwise, it'll quickly become a mess if we mix things together with the vanilla animation code. If you are reading this in the far future, `BlendAnimPalette_BattleDome_FloorLightsNoBlend` may no longer be the last function in `src/tileset_anims.c`. In that case, place your code below whichever is the last function.
 
-Let's walk through the code you need to add, step by step. First, paste the following into the file:
-```C
-const u16 gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame0[] = INCBIN_U16("data/tilesets/primary/porytiles_primary_tutorial/anim/flower_red/00.4bpp");
-const u16 gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame1[] = INCBIN_U16("data/tilesets/primary/porytiles_primary_tutorial/anim/flower_red/01.4bpp");
-const u16 gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame2[] = INCBIN_U16("data/tilesets/primary/porytiles_primary_tutorial/anim/flower_red/02.4bpp");
-
-const u16 *const gTilesetAnims_PorytilesPrimaryTutorial_Flower[] = {
-    gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame0,
-    gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame1,
-    gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame0,
-    gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame2
-};
-```
-This part is straightforward. We need to define some frame data variables for our three frames. Notice that we do not define one for the key frame. The key frame will never actually be displayed in-game. Rather it is simply a Porytiles construct, to help Porytiles determine how to lay out your `tiles.png` correctly. Also note that we use `u16`, since VRAM data likes to come in halfwords. In addition to the frame data, we define an array to hold the animation frames in the order in which we want them to appear in the animation cycle. Try changing up this array and recompiling the game to see what happens.
-
-Next, we need to create a function to queue up our animation into the tile buffer. Add this code below your frame definitions:
-```C
-static void QueueAnimTiles_PorytilesPrimaryTutorial_Flower(u16 timer)
-{
-    u16 i = timer % ARRAY_COUNT(gTilesetAnims_PorytilesPrimaryTutorial_Flower);
-    AppendTilesetAnimToBuffer(gTilesetAnims_PorytilesPrimaryTutorial_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 4 * TILE_SIZE_4BPP);
-}
-```
-We'll discuss where the `timer` variable comes from in the next section. For now, just understand that every game frame, the engine calls a function called `UpdateTilesetAnimations` (which you can find in `tileset_anims.c`). This function increments a counter and passes it into the callback we registered in `src/data/tilesets/headers.h`.
-
-TODO : keep going
-
-Here is the code we added, all together:
+If you just want to get the animation working, here is all the code you will need. Copy and paste this to the bottom of `src/tileset_anims.c`. If you want to understand this code, read on!
 ```C
 // ### src/tileset_anims.c ###
 // Our custom animation code:
@@ -167,6 +149,54 @@ void InitTilesetAnim_PorytilesPrimaryTutorial(void)
     sPrimaryTilesetAnimCallback = TilesetAnim_PorytilesPrimaryTutorial;
 }
 ```
+
+## Driver Code, Explained
+### Frames And The Frame Table
+Ok, now let's walk through the code we added above, step by step.
+```C
+const u16 gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame0[] = INCBIN_U16("data/tilesets/primary/porytiles_primary_tutorial/anim/flower_red/00.4bpp");
+const u16 gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame1[] = INCBIN_U16("data/tilesets/primary/porytiles_primary_tutorial/anim/flower_red/01.4bpp");
+const u16 gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame2[] = INCBIN_U16("data/tilesets/primary/porytiles_primary_tutorial/anim/flower_red/02.4bpp");
+
+const u16 *const gTilesetAnims_PorytilesPrimaryTutorial_Flower[] = {
+    gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame0,
+    gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame1,
+    gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame0,
+    gTilesetAnims_PorytilesPrimaryTutorial_Flower_Frame2
+};
+```
+This part is straightforward. We need to define some frame data variables for our three frames. Notice that we do not define one for the key frame. The key frame will never actually be displayed in-game. Rather it is simply a Porytiles construct, to help Porytiles determine how to lay out your `tiles.png` correctly. Also note that we use `u16`, since VRAM data likes to come in halfwords. In addition to the frame data, we define a frame table. The frame table stores the animation frames in the order in which we want them to appear in the animation cycle. Try changing up this table and recompiling the game to see what happens.
+
+### Animation Buffer Copy
+Next, we need to create a function that can load our animation into the tile buffer:
+```C
+static void QueueAnimTiles_PorytilesPrimaryTutorial_Flower(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_PorytilesPrimaryTutorial_Flower);
+    AppendTilesetAnimToBuffer(gTilesetAnims_PorytilesPrimaryTutorial_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 4 * TILE_SIZE_4BPP);
+}
+```
+We'll discuss where the `timer` variable comes from in the next section. For now, just understand that every game frame, the engine calls a function called `UpdateTilesetAnimations` (which you can find in `tileset_anims.c`). This function increments a counter and passes it into the callback we registered in `src/data/tilesets/headers.h`. The callback can then use the counter to decide which animation it should update, which is very useful for tilesets that have more than one animation. See `TilesetAnim_General` for a nice example.
+
+We need to highlight a couple more things in this function, specifically with this line. This is the secret sauce that makes your animation work.
+```C
+AppendTilesetAnimToBuffer(gTilesetAnims_PorytilesPrimaryTutorial_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 4 * TILE_SIZE_4BPP);
+```
+The first argument to this function, `gTilesetAnims_PorytilesPrimaryTutorial_Flower[i]`, is just an element from the frame table we defined earlier, i.e. the frame we want to copy into the tile buffer. Here, the `i` variable is computed using the `timer` value we discussed earlier.
+
+The second argument to this function, `(u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1))`, is very important. This value is effectively the starting offset of your animation within the tileset's `tiles.png`. In order to set this correctly, you need to compute the correct value to pass to the `TILE_OFFSET_4BPP` macro. In our case, this value is `1`. Why? Let's take a look below, at this tileset's `tiles.png`:
+
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_09.png" width="200">
+
+You can see here, highlighted with cyan, that our animation tiles are stored starting at tile 1 (recall that tile 0 is always the transparent tile). That's where the `1` comes from in `TILE_OFFSET_4BPP(1)`! Porytiles fixes the start tile of your animation based on its alphabetical folder name. If you add another animation, Porytiles may place it before or after this animation on your `tiles.png`, so you may need to update the values you pass to `TILE_OFFSET_4BPP`. But that's ok! Once you are done adding animations, their location on `tiles.png` will remain stable, so you won't need to mess with this anymore.
+
+Finally, the third argument to this function, `4 * TILE_SIZE_4BPP`, is just the size of your animation, in bytes. As you can see in the above `tiles.png`, our animation is `4` tiles long. Thus the `4` in our size expression. If you change the animation frame size, you will need to update this number to the new size!
+
+### Main Animation Driver
+asd
+
+### Animation Init Function
+asd
 
 # Upcoming Porytiles Feature: Automatic Driver C Code Generation
 As tracked here: https://github.com/grunt-lucas/porytiles/issues/35, Porytiles eventually plans to generate all this C code for you. This will make things much easier for users with tons of animated tilesets. Look out for this feature in a future Porytiles release! I will update this tutorial to account for the feature once it is available.

@@ -2,20 +2,22 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
 
 # Table Of Contents
 - [Table Of Contents](#table-of-contents)
-- [Setting Up The Assets](#setting-up-the-assets)
+- [Getting Started](#getting-started)
   - [A Note On How Animations Work](#a-note-on-how-animations-work)
+  - [Formatting The Assets](#formatting-the-assets)
 - [The Key Frame](#the-key-frame)
 - [Compiling The Animated Tileset](#compiling-the-animated-tileset)
 - [Adding The Driving C Code](#adding-the-driving-c-code)
 - [Upcoming Porytiles Feature: Automatic Driver C Code Generation](#upcoming-porytiles-feature-automatic-driver-c-code-generation)
 - [Appendix: Adding Animated Water Tiles](#appendix-adding-animated-water-tiles)
 
-# Setting Up The Assets
+# Getting Started
 This tutorial continues the series we started in [Compiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Primary-Tileset) and [Compiling A Secondary Tileset.](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Secondary-Tileset)
 
 ## A Note On How Animations Work
 **One thing we should clarify at the outset:** in the vanilla Gen III games, animations are handled on a per-tile basis, not a per-metatile basis. That is, there is no concept of an animated metatile. Rather, the animation system periodically copies a new sequence of tiles directly into a hardcoded, contiguous region of the tile section of VRAM. Those tiles will show up on-screen only insofar as they are referenced from a metatile entry, and they will display using whichever palette that metatile entry specifies. Later in this tutorial, we will walk through the C code modifications you'll need to make this all work. If you find any of the above confusing, that's OK. Please be patient and read on.
 
+## Formatting The Assets
 OK! With that out of the way, let's go ahead and add some animated tiles to our primary tileset. Specifically, we'll set up an animation for the middle layer of metatile 4. You can see it below, highlighted in cyan:
 
 ![The flower metatile](https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_01.png)

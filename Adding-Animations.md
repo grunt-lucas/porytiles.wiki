@@ -124,7 +124,7 @@ We'll discuss where the `timer` variable comes from in the next section. For now
 
 TODO : keep going
 
-Here is all the code we added, all together:
+Here is the code we added, all together:
 ```C
 // ### src/tileset_anims.c ###
 // Our custom animation code:
@@ -161,7 +161,7 @@ void InitTilesetAnim_PorytilesPrimaryTutorial(void)
 ```
 
 # Note: Upcoming Porytiles Feature
-As tracked here: https://github.com/grunt-lucas/porytiles/issues/35, Porytiles eventually plans to generate all this C code for you. This will make things much easier for users with tons of animated tilesets. Look out for this feature in a future Porytiles release!
+As tracked here: https://github.com/grunt-lucas/porytiles/issues/35, Porytiles eventually plans to generate all this C code for you. This will make things much easier for users with tons of animated tilesets. Look out for this feature in a future Porytiles release! I will update this tutorial to account for the feature once it is available.
 
 # Appendix: Adding Animated Water Tiles
 TODO : fill in this tutorial

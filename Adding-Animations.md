@@ -186,7 +186,7 @@ The first argument to this function, `gTilesetAnims_PorytilesPrimaryTutorial_Flo
 
 The second argument to this function, `(u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1))`, is very important. This value is effectively the starting offset of your animation within the tileset's `tiles.png`. In order to set this correctly, you need to compute the correct value to pass to the `TILE_OFFSET_4BPP` macro. In our case, this value is `1`. Why? Let's take a look below, at this tileset's `tiles.png`:
 
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_09.png" width="200">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_09.png" width="400">
 
 You can see here, highlighted with cyan, that our animation tiles are stored starting at tile 1 (recall that tile 0 is always the transparent tile). That's where the `1` comes from in `TILE_OFFSET_4BPP(1)`! Porytiles fixes the start tile of your animation based on its alphabetical folder name. If you add another animation, Porytiles may place it before or after this animation on your `tiles.png`, so you may need to update the values you pass to `TILE_OFFSET_4BPP`. But that's ok! Once you are done adding animations, their location on `tiles.png` will remain stable, so you won't need to mess with this anymore.
 

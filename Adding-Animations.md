@@ -6,6 +6,7 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
   - [A Note On How Animations Work](#a-note-on-how-animations-work)
   - [Formatting The Assets](#formatting-the-assets)
 - [The Key Frame](#the-key-frame)
+- [Using Your Key Frame](#using-your-key-frame)
 - [Compiling The Animated Tileset](#compiling-the-animated-tileset)
 - [Adding The Driving C Code](#adding-the-driving-c-code)
   - [Setup Code](#setup-code)
@@ -56,6 +57,7 @@ As its name suggests, the key frame is a special frame that Porytiles uses as a 
 
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_07.png" width="75">
 
+# Using Your Key Frame
 Now that you have your animation frames and your key frame configured, you can go ahead and use your animation on your layer PNGs. It's simple. For any subtile (i.e. 8x8 tile) within a metatile that you want to animate, in the corresponding spot on your layer PNG, use the corresponding keyframe tile. For our case, this is easy. We'll just copy-paste the flower key frame directly onto the middle layer PNG. Your `middle.png` should look just like the example shown earlier. Notice how the flowers on the middle PNG match our key frame?
 
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_08.png" width="200">

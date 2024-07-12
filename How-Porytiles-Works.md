@@ -1,27 +1,27 @@
 Below is a whirlwind tour of the inner workings of the Porytiles compiler. In many places, I have simplified the data structures and compilation algorithm for purposes of explanation. E.g. I removed all the animation specific types/code from this tutorial, since it unnecessarily complicates the general thrust of the algorithm. It goes without saying that the actual source code is always the final word on how Porytiles works.
 
-# Table of Contents
-- [Table of Contents](#table-of-contents)
-- [Compiler Inputs and Outputs](#compiler-inputs-and-outputs)
+# Table Of Contents
+- [Table Of Contents](#table-of-contents)
+- [Compiler Inputs And Outputs](#compiler-inputs-and-outputs)
   - [Colors](#colors)
-  - [Input-related Types](#input-related-types)
+  - [Input-Related Types](#input-related-types)
     - [Decompiled Tileset](#decompiled-tileset)
-  - [Output-related Types](#output-related-types)
+  - [Output-Related Types](#output-related-types)
     - [Compiled Tileset](#compiled-tileset)
   - [Metatile Order](#metatile-order)
 - [Algorithm](#algorithm)
   - [An Aside On Normalization](#an-aside-on-normalization)
     - [Normalized Types](#normalized-types)
     - [Normal Form Definition](#normal-form-definition)
-  - [Step 1 - Normalize the source tiles](#step-1---normalize-the-source-tiles)
-  - [Step 2 - Build the color index map](#step-2---build-the-color-index-map)
-  - [Step 3 - Match NormalizedTiles with their ColorSets](#step-3---match-normalizedtiles-with-their-colorsets)
-  - [Step 4 - Assign all the ColorSets to logical output palettes](#step-4---assign-all-the-colorsets-to-logical-output-palettes)
-  - [Step 5 - Transform the logical output palettes into hardware palettes](#step-5---transform-the-logical-output-palettes-into-hardware-palettes)
-  - [Step 6 - Build the tile assignments](#step-6---build-the-tile-assignments)
-- [Thanks for reading!](#thanks-for-reading)
+  - [Step 1 - Normalize The Source Tiles](#step-1---normalize-the-source-tiles)
+  - [Step 2 - Build The Color Index Map](#step-2---build-the-color-index-map)
+  - [Step 3 - Match NormalizedTiles With Their ColorSets](#step-3---match-normalizedtiles-with-their-colorsets)
+  - [Step 4 - Assign All The ColorSets To Logical Output Palettes](#step-4---assign-all-the-colorsets-to-logical-output-palettes)
+  - [Step 5 - Transform The Logical Output Palettes Into Hardware Palettes](#step-5---transform-the-logical-output-palettes-into-hardware-palettes)
+  - [Step 6 - Build The Tile Assignments](#step-6---build-the-tile-assignments)
+- [Thanks For Reading!](#thanks-for-reading)
 
-# Compiler Inputs and Outputs
+# Compiler Inputs And Outputs
 Porytiles makes use of quite a few custom types. We will first discuss the compiler's input and output types before outlining the general compilation algorithm. If you don't understand the types, you can't understand the algorithm. Check out [`include/types.h`](https://github.com/grunt-lucas/porytiles/blob/develop/include/types.h) to see the type definitions in full detail.
 
 ## Colors
@@ -42,7 +42,7 @@ struct BGR15 {
 
 The BGR15 format recognized by the Game Boy Advance hardware uses 5 bits for each of the blue, green, and red channels, respectively. The top bit is unused. Your tile assets, on the other hand, use RGBA32 format. This means that there will be precision loss when converting an RGBA color to a BGR color. Two unique colors in your RGBA tile assets may collapse into the same BGR color when compiled by Porytiles. This won't break your tileset, but it usually indicates an unintentional user oversight. Porytiles provides a warning to detect color precision collapse: `-Wcolor-precision-loss`. I suggest you enable it.
 
-## Input-related Types
+## Input-Related Types
 Porytiles uses two different raw tile types (raw as opposed to normalized tiles, which we will see shortly).
 
 Raw RGBA32 tiles are represented as:
@@ -65,7 +65,7 @@ struct DecompiledTileset {
 
 A `DecompiledTileset` is just a list of `RGBATile`s in a [well-defined order](#metatile-order). The Porytiles importer populates this structure by reading the source layer PNGs in [Metatile Order](#metatile-order). The compiler doesn't actually care about these semantics -- it just takes the list of source tiles and processes them into a compiled tileset, which includes a list of `Assignment`s, in the order that they are given. It's the job of the importer and the emitter to worry about the ordering of inputs and outputs.
 
-## Output-related Types
+## Output-Related Types
 ```C++
 struct GBATile {
   std::array<std::uint8_t, 64> colorIndexes;
@@ -207,7 +207,7 @@ Thus the `NormalizedPalette` and `NormalizedPixels` for `T_norm` are the "canoni
 
 If you'd like to understand more about "lexicographic" ordering for arrays, please see the C++ documentation here: https://en.cppreference.com/w/cpp/container/array/operator_cmp
 
-## Step 1 - Normalize the source tiles
+## Step 1 - Normalize The Source Tiles
 The first compilation step is to take the decompiled `RGBATile`s and transform them into `NormalizedTile`s. As part of
 this normalization process, we may end up with some repeat `NormalizedTile`s in our final vector. That's OK! We'll deal
 with those later.
@@ -226,7 +226,7 @@ std::vector<IndexedNormTile> indexedNormTiles = normalizeDecompTiles(decompiledT
 [Normal Form Definition](#normal-form-definition) section above. Please see the source code for more details on how this
 algorithm is actually implemented.
 
-## Step 2 - Build the color index map
+## Step 2 - Build The Color Index Map
 The next step is to build a map from each unique BGR color present in the source to a unique integer index. The process is fairly straightforward. If this is a secondary tileset, we start by carrying over the colors present in the paired primary set. Then we simply iterate over all the normalized colors and save each unique color we see into the map, incrementing an index as we go. The index range is between 0 and 240. 240 because we have 15 colors per palette (recall the first palette slot must be reserved for the transparency color), and 16 total BG palettes (in practice, none of the Generation 3 Pokémon games actually let you use all 16 BG palettes for overworld graphics).
 
 ```C++
@@ -265,7 +265,7 @@ auto buildColorIndexMaps(const std::vector<IndexedNormTile> &normalizedTiles) {
 }
 ```
 
-## Step 3 - Match NormalizedTiles with their ColorSets
+## Step 3 - Match NormalizedTiles With Their ColorSets
 First, let's take a look at the `ColorSet`:
 
 ```C++
@@ -344,7 +344,7 @@ auto matchNormalizedWithColorSets(const std::unordered_map<BGR15, std::size_t> &
 
 Now, every `NormalizedTile` is tagged with a `ColorSet` that represents its constituent colors. Additionally, we have a bare list of all the `ColorSet`s, which we will use in the next step.
 
-## Step 4 - Assign all the ColorSets to logical output palettes
+## Step 4 - Assign All The ColorSets To Logical Output Palettes
 For the purposes of this explanation, we'll focus on primary tilesets, but the process for secondary tilesets is very similar. See the code for details.
 
 Now that we have a `ColorSet` for each `NormalizedTile`, we can try to find a palette configuration that allows for every tile to be represented by at least one *logical* output palette. We call it a logical palette because at this stage, the colors don't have their final palette indexes.
@@ -394,7 +394,7 @@ In the future, we may add optimization flags that change the assignment heuristi
 
 For the nitty-gritty details of this process, check out the code in [`src/palette_assignment.cpp`](https://github.com/grunt-lucas/porytiles/blob/develop/src/palette_assignment.cpp). You'll notice that this process is a bit more complicated than I let on here. In addition to the depth first search algorithm described above, Porytiles also has a breadth first search implementation which it may decide to use. Additionally, the palette assignment may run multiple times until Porytiles finds a valid combination of parameters that can successfully assign your `ColorSet`s.
 
-## Step 5 - Transform the logical output palettes into hardware palettes
+## Step 5 - Transform The Logical Output Palettes Into Hardware Palettes
 Now that we have successfully assigned each `ColorSet` to a logical output palette, we need to convert those palettes to *hardware* output palettes. We call these hardware palettes because these represent the final palettes that get loaded into the GBA's palette memory. In a hardware palette, each color has a well defined index, with index 0 reserved for the transparency color. Below is the basic pseudocode of the algorithm.
 
 ```C++
@@ -419,7 +419,7 @@ for (std::size_t i = 0; i < numPalettesInPrimary; i++) {
 }
 ```
 
-## Step 6 - Build the tile assignments
+## Step 6 - Build The Tile Assignments
 The last step is to construct the actual assignments, that is, the `tiles` and `assignments` fields of our `CompiledTileset`. We'll iterate over our original indexed `NormalizedTile` vector, but this time with each tile tagged with its `ColorSet`. The basic assignment algorithm looks like:
 
 1. For each `[index, normalizedTile, colorSet]`:
@@ -430,5 +430,5 @@ The last step is to construct the actual assignments, that is, the `tiles` and `
 
 Again, check [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/develop/src/compiler.cpp) for more details, specifically the `assignTilesPrimary` function.
 
-# Thanks for reading!
+# Thanks For Reading!
 I hope you now have a better idea of how Porytiles works. As I said at the top of the page, the final word on the inner workings of Porytiles is the actual source code. Feel free to dive in, armed with the knowledge you gained in this tutorial!

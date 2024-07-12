@@ -1,7 +1,7 @@
 This page covers the command line semantics of the various warning options, as well as the details of each specific warning. Warnings can occur in compilation or decompilation modes. However, most warnings are specific to one more or the other. I suggest you always enable `-Wall`, no matter which mode you are using.
 
-# Table of Contents
-- [Table of Contents](#table-of-contents)
+# Table Of Contents
+- [Table Of Contents](#table-of-contents)
 - [Warning Options](#warning-options)
     - [`-Wsome-warning`](#-wsome-warning)
     - [`-Wno-some-warning`](#-wno-some-warning)
@@ -29,7 +29,6 @@ This page covers the command line semantics of the various warning options, as w
     - [`-Wpalette-index-out-of-range`](#-wpalette-index-out-of-range)
 
 # Warning Options
-
 ### `-Wsome-warning`
 Enable the warning `some-warning` ([see below for a full list of warnings](#specific-warnings)).
 

@@ -1,15 +1,13 @@
 _Note: this tutorial assumes that the `porytiles` executable exists on your system path. It also assumes your `pokeemerald` project is stored at the `$HOME` location. If your executable or project lives elsewhere, you'll need to change those paths in the commands below._
 
-# Table of Contents
-- [Table of Contents](#table-of-contents)
+# Table Of Contents
+- [Table Of Contents](#table-of-contents)
 - [Setting Up The Assets](#setting-up-the-assets)
-- [Adding the Driving C Code](#adding-the-driving-c-code)
-- [Note: Upcoming Porytiles Feature](#note-upcoming-porytiles-feature)
+- [Adding The Driving C Code](#adding-the-driving-c-code)
+- [Upcoming Porytiles Feature: Automatic Driver C Code Generation](#upcoming-porytiles-feature-automatic-driver-c-code-generation)
 - [Appendix: Adding Animated Water Tiles](#appendix-adding-animated-water-tiles)
 
-
 # Setting Up The Assets
-
 This tutorial continues the series we started in [Compiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Primary-Tileset) and [Compiling A Secondary Tileset.](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Secondary-Tileset)
 
 **One thing we should clarify at the outset:** in the vanilla Gen III games, animations are handled on a per-tile basis, not a per-metatile basis. That is, there is no concept of an animated metatile. Rather, the animation system periodically copies a new sequence of tiles directly into a hardcoded, contiguous region of the tile section of VRAM. Those tiles will show up on-screen only insofar as they are referenced from a metatile entry, and they will display using whichever palette that metatile entry specifies. Later in this tutorial, we will walk through the C code modifications you'll need to make this all work. If you find any of the above confusing, that's OK. Please be patient and read on.
@@ -52,7 +50,7 @@ $ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets
 # Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.
 ```
 
-# Adding the Driving C Code
+# Adding The Driving C Code
 Next, we will need to make some modifications to the game's C files in order to get the animation to display in-game.
 
 First thing: open `include/tileset_anims.h`, and add a declaration for `InitTilesetAnim_PorytilesPrimaryTutorial` at the bottom:
@@ -160,7 +158,7 @@ void InitTilesetAnim_PorytilesPrimaryTutorial(void)
 }
 ```
 
-# Note: Upcoming Porytiles Feature
+# Upcoming Porytiles Feature: Automatic Driver C Code Generation
 As tracked here: https://github.com/grunt-lucas/porytiles/issues/35, Porytiles eventually plans to generate all this C code for you. This will make things much easier for users with tons of animated tilesets. Look out for this feature in a future Porytiles release! I will update this tutorial to account for the feature once it is available.
 
 # Appendix: Adding Animated Water Tiles

@@ -1,10 +1,10 @@
-## Table of Contents
-- [Table of Contents](#table-of-contents)
-- [Linux and WSL](#linux-and-wsl)
+## Table Of Contents
+- [Table Of Contents](#table-of-contents)
+- [Linux And WSL](#linux-and-wsl)
 - [MacOS](#macos)
 - [Windows](#windows)
 
-## Linux and WSL
+## Linux And WSL
 Todo.
 
 ## MacOS

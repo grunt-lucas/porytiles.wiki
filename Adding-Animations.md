@@ -183,7 +183,7 @@ static void QueueAnimTiles_PorytilesPrimaryTutorial_Flower(u16 timer)
     AppendTilesetAnimToBuffer(gTilesetAnims_PorytilesPrimaryTutorial_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 4 * TILE_SIZE_4BPP);
 }
 ```
-We'll discuss where the `timer` variable comes from in the next section. For now, just understand that every game frame, the engine calls a function called `UpdateTilesetAnimations` (which you can find in `tileset_anims.c`). This function increments a counter and passes it into the callback we registered in `src/data/tilesets/headers.h`. The callback can then use the counter to decide which animation it should update, which is very useful for tilesets that have more than one animation. See `TilesetAnim_General` for a nice example.
+You may ask, what's the `timer` parameter that is passed into this function? For now, just understand that every game frame, the engine calls a function called `UpdateTilesetAnimations` (which you can find in `tileset_anims.c`). This function increments a counter and passes it into the callback we registered in `InitTilesetAnim_PorytilesPrimaryTutorial`, which you'll see below. The callback can then use the counter to decide which animation it should update, which is very useful for tilesets that have more than one animation. See `TilesetAnim_General` for a nice example.
 
 We need to highlight a couple more things in this function, specifically with this line. This is the secret sauce that makes your animation work:
 ```C

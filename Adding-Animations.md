@@ -16,10 +16,12 @@ The first thing we'll need to do is create some animation frames for the flower.
 
 If you want to use these examples to follow along, [you can find the assets here.](https://github.com/grunt-lucas/porytiles/tree/develop/res/examples/porytiles-anim-tutorial)
 
-Recall earlier, I said that "animations are handled on a per-tile basis". The game engine copies your animation frame into VRAM tilewise left-to-right, top-to-bottom. This means that you could have formatted your flower frames like I did above. Alternatively, you could also have formatted them in the following two ways. It doesn't matter. As long as reading them tilewise left-to-right, top-to-bottom yields the same tile order, the engine's VRAM copy will behave identically.
+Recall earlier, I said that "animations are handled on a per-tile basis". The game engine copies your animation frame into VRAM tilewise left-to-right, top-to-bottom. This means that you could have formatted your flower frames like I did above. Alternatively, you could also have formatted them in the following two ways:
 
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_05.png" width="50">
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_06.png" height="50">
+
+It doesn't matter. As long as reading them tilewise left-to-right, top-to-bottom yields the same tile order, the engine's VRAM copy will behave identically.
 
 Ok, now that we have some animation frames, we need to talk about a special frame called the _key frame_. This is a bit tricky to explain, so if you don't understand on the first read-through, don't despair. Just keep following the tutorial and re-read it later.
 
@@ -33,7 +35,7 @@ Now that you have your animation frames and your key frame configured, you can g
 
 If you are trying to animate something more complex, like ocean water or beach tiles, you may not be able to just copy your key frame over. Rather, you'll need to copy just the relevant subtiles from the key frame into the relevant metatiles on your layer sheet. If you find this confusing, don't fret. I'll cover how this works in an addendum at the bottom of this tutorial.
 
-Ok. We now have the animation assets in place. Assuming you have been following the previous two tutorials on primary and secondary compilation, go ahead and recompile the primary tileset like so. Please note that this time, we are compiling `porytiles-anim-tutorial` and <em><strong>must</strong></em> `porytiles-primary-tutorial`. If you are following along with the `res/examples` assets, make sure you compile the correct assets.
+Ok. We now have the animation assets in place. Assuming you have been following the previous two tutorials on primary and secondary compilation, go ahead and recompile the primary tileset like so. Please note that this time, we are compiling `porytiles-anim-tutorial` and <em><strong>not</strong></em> `porytiles-primary-tutorial`. If you are following along with the `res/examples` assets, make sure you compile the correct assets.
 ```
 $ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/porytiles-anim-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
 

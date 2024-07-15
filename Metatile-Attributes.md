@@ -27,11 +27,13 @@ On subsequent lines, you can then specify a metatile ID followed by the desired 
 ```
 This line specifies that the metatile with ID 11 should have the behavior value associated with label `MB_TALL_GRASS`. After compiling and refreshing Porymap, you should see the behaviors you specified in the CSV file appear in the tileset editor window.
 
+Any metatile you don't explicitly specify in `attributes.csv` will receive the default value of `0` for all attributes. You can change this with the various `-default-*` options detailed below.
+
 # Attributes For `pokeruby` And `pokeemerald`
-todo
+For target base games `pokeruby` and `pokeemerald`, the attribute column format should be `id,behavior` as indicated above. Any deviation from this format will present a compilation error.
 
 # Attributes For `pokefirered`
-todo
+For target base game `pokefirered`, the attribute column format should be `id,behavior,terrainType,encounterType`. Any deviation from this format will present a compilation error.
 
 # Attribute Options
 Attribute generation can be tweaked via the following command options. These options should be supplied after the compilation command, i.e. _after_ `compile-primary` or `compile-secondary`.

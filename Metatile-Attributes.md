@@ -1,8 +1,8 @@
 # Table Of Contents
 - [Table Of Contents](#table-of-contents)
 - [Basic Setup](#basic-setup)
-- [Attributes For `pokeruby` And `pokeemerald`](#attributes-for-pokeruby-and-pokeemerald)
-- [Attributes For `pokefirered`](#attributes-for-pokefirered)
+  - [Attributes For `pokeruby` And `pokeemerald`](#attributes-for-pokeruby-and-pokeemerald)
+  - [Attributes For `pokefirered`](#attributes-for-pokefirered)
 - [Attribute Options](#attribute-options)
   - [`-disable-attribute-generation`](#-disable-attribute-generation)
   - [`-default-behavior`](#-default-behavior)
@@ -29,10 +29,10 @@ This line specifies that the metatile with ID 11 should have the behavior value 
 
 Any metatile you don't explicitly specify in `attributes.csv` will receive the default value of `0` for all attributes. You can change this with the various `-default-*` options detailed below.
 
-# Attributes For `pokeruby` And `pokeemerald`
+## Attributes For `pokeruby` And `pokeemerald`
 For target base games `pokeruby` and `pokeemerald`, the attribute column format should be `id,behavior` as indicated above. Any deviation from this format will present a compilation error.
 
-# Attributes For `pokefirered`
+## Attributes For `pokefirered`
 For target base game `pokefirered`, the attribute column format should be `id,behavior,terrainType,encounterType`. Any deviation from this format will present a compilation error.
 
 # Attribute Options

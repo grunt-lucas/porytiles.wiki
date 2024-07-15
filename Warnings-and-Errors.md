@@ -84,7 +84,7 @@ Porytiles provides an option (`-tiles-output-pal=true-color`) to output `tiles.p
 This warning alerts you when the attributes specified in the header of `attributes.csv` do not match the target base game. Base games `pokeemerald`/`pokeruby` and `pokefirered` have different attribute formats. Specifically, `pokefirered` metatiles contain the same `id` and `behavior` attributes as `pokeemerald`/`pokeruby`, but they additionally contain `terrain_type` and `encounter_type` attributes. This warning will display if `attributes.csv` is missing these extra attributes while the target base game is set to `pokefirered`. It will also display if you specify fields beyond `id` and `behavior` for target base games `pokeemerald`/`pokeruby`. Defaults to off.
 
 ### `-Wmissing-attributes-csv`
-This warning alerts you when `attributes.csv` is missing. When there is no `attributes.csv` in the source folder, Porytiles will apply default values to all metatile attributes. Defaults to off.
+This warning alerts you when `attributes.csv` is missing. When there is no `attributes.csv` in the source folder, Porytiles will apply the default values to all metatile attributes. Defaults to off.
 
 ### `-Wunused-attribute`
 This warning alerts you when `attributes.csv` specifies an attribute for a metatile ID that does not exist in the layer sheet. Defaults to off.

@@ -73,9 +73,8 @@ $ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets
 ```
 
 # Adding The Driving C Code
-## Setup Code
 Next, we will need to make some modifications to the game's C files in order to get the animation to display in-game.
-
+## Setup Code
 First thing: open `include/tileset_anims.h`, and add a declaration for `InitTilesetAnim_PorytilesPrimaryTutorial` at the bottom:
 ```C
 // ### include/tileset_anims.h ###

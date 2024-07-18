@@ -208,7 +208,7 @@ Next, we'll need to define a function to drive the animation buffer copy. That p
 static void TilesetAnim_PorytilesPrimaryTutorial(u16 timer)
 {
     if (timer % 16 == 0) {
-        QueueAnimTiles_PorytilesPrimaryTutorial_Flower(timer / 16);=====
+        QueueAnimTiles_PorytilesPrimaryTutorial_Flower(timer / 16);
     }
 }
 ```

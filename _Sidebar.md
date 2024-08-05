@@ -25,7 +25,7 @@
 
 [Decompiling A Secondary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Decompiling-A-Secondary-Tileset)
 
-Editing Vanilla Tilesets
+[Editing Vanilla Tilesets](https://github.com/grunt-lucas/porytiles/wiki/Editing-Vanilla-Tilesets)
 
 
 ## Advanced Topics

@@ -23,7 +23,7 @@
 
 [Decompiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Decompiling-A-Primary-Tileset)
 
-Decompiling A Secondary Tileset
+[Decompiling A Secondary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Decompiling-A-Secondary-Tileset)
 
 Editing Vanilla Tilesets
 

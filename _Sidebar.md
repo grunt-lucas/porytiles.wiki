@@ -21,7 +21,7 @@
 
 ## Decompilation
 
-Decompiling A Primary Tileset
+[Decompiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Decompiling-A-Primary-Tileset)
 
 Decompiling A Secondary Tileset
 

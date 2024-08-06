@@ -8,7 +8,7 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
 - [A Note On Animations](#a-note-on-animations)
 
 # Choosing Our Tileset
-For the purposes of this tutorial, we will be decompiling the tileset we compiled in the [Compiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Primary-Tileset) tutorial. If you want to follow along exactly, please go back and check the tutorial so that you have a compiled version of the tileset featured there. You may also simply use any of the compiled primary tilesets from the vanilla game, though some special caveats about the vanilla tilesets are covered in [Editing Vanilla Tilesets.](https://github.com/grunt-lucas/porytiles/wiki/Editing-Vanilla-Tilesets)
+For the purposes of this tutorial, we will be decompiling the tileset we compiled in the [Compiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Primary-Tileset) tutorial. If you want to follow along exactly, please go back and complete the tutorial so that you have a compiled version of the tileset featured there. You may also simply use any of the compiled primary tilesets from the vanilla game, though some special caveats about the vanilla tilesets are covered in [Editing Vanilla Tilesets.](https://github.com/grunt-lucas/porytiles/wiki/Editing-Vanilla-Tilesets)
 
 # Decompilation Command
 Decompilation is simple. We'll use the following command to decompile our tileset. Each argument and option will be explained below:

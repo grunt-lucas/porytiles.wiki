@@ -4,7 +4,7 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
 - [Table Of Contents](#table-of-contents)
 - [Choosing Our Tileset](#choosing-our-tileset)
 - [Decompilation Command](#decompilation-command)
-- [Color Normalization](#color-normalization)
+- [Transparency Normalization](#transparency-normalization)
 - [A Note On Animations](#a-note-on-animations)
 
 # Choosing Our Tileset
@@ -15,16 +15,16 @@ Decompilation is simple. We'll use the following command to decompile our tilese
 ```
 $ porytiles decompile-primary -o decompiled-tileset $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
 ```
-`-o decompiled-tileset`: like compilation, the `-o` option controls the output location. In this case, we'll write our output to a new directory called `decompiled-tileset` in the current working directory. If it doesn't exist, Porytiles will create it. If there is already content there, Porytiles will _overwrite it without prompt._
+`-o decompiled-tileset`: like compilation, the `-o` option controls the output location. In this case, we'll write our output to a new directory called `decompiled-tileset` in the current working directory. If it doesn't exist, Porytiles will create it. If there is already content there, Porytiles will **overwrite it without prompt.**
 
 `$HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial`: this is the input tileset we want to decompile. Here, we assume you are using the compiled version of the tileset from the [Compiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Primary-Tileset) tutorial. If you'll be using a different tileset, replace this path with the path to your tileset.
 
 `$HOME/pokeemerald/include/constants/metatile_behaviors.h`: like compilation, you need to supply a behaviors header (so Porytiles will know about the text labels that correspond to the behavior integral values). Replace this path with the actual path to your `pokeemerald` (or `pokefirered`/`pokeruby`) project's behaviors header.
 
-And that's it! Check the output directory to see your decompiled layer PNGs and attribtues CSV. You can now easily edit these and recompile them with `compile-primary`!
+And that's it! Check the output directory to see your decompiled layer PNGs and attributes CSV. You can now easily edit these and recompile them with `compile-primary`!
 
-# Color Normalization
-TODO
+# Transparency Normalization
+By default, the Porytiles decompiler performs _transparency normalization_. This means that, for any transparency color in the input compiled tileset, in the output decompiled layer PNGs the color will be changed to default Porytiles magenta: `255,0,255`. This makes it really easy to recompile the tileset with Porytiles's default transparency configuration, and it does not affect the semantics of the tileset in any way. If you want to disable this behavior, supply the option `-preserve-transparency`. Alternatively, you can force Porytiles to normalize transparency to a different RGB color via `-normalize-transparency=R,G,B`. We will cover this topic a bit more in [Editing Vanilla Tilesets](https://github.com/grunt-lucas/porytiles/wiki/Editing-Vanilla-Tilesets), since this feature is essential when decompiling the vanilla tilesets.
 
 # A Note On Animations
 At this time, Porytiles does not support automatic animation decompilation. The work for this feature is tracked in [Issue #27.](https://github.com/grunt-lucas/porytiles/issues/27) Until this feature is supported, you'll need to do some extra work to decompile animations yourself. With a competent image editor, this shouldn't be too hard. Compiled animation frames are already correctly indexed, so you'll simply need to determine which compiled palette the animation uses. And then you can create RGB animation frames that follow the format outlined in [Adding Animations](https://github.com/grunt-lucas/porytiles/wiki/Adding-Animations) tutorial.

@@ -3,10 +3,10 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
 # Table Of Contents
 - [Table Of Contents](#table-of-contents)
 - [Defining Decompilation](#defining-decompilation)
-  - [Porymap-format tileset](#porymap-format-tileset)
-  - [Porytiles-format tileset](#porytiles-format-tileset)
-  - [compile](#compile)
-  - [decompile](#decompile)
+  - [Porymap-Format Tileset](#porymap-format-tileset)
+  - [Porytiles-Format Tileset](#porytiles-format-tileset)
+  - [Compilation](#compilation)
+  - [Decompilation](#decompilation)
 - [Choosing Our Tileset](#choosing-our-tileset)
 - [Decompilation Command](#decompilation-command)
 - [Transparency Normalization](#transparency-normalization)
@@ -15,16 +15,16 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
 # Defining Decompilation
 Before diving in to our tutorial, let's formally define some terminology you may have seen floating around.
 
-## Porymap-format tileset
+## Porymap-Format Tileset
 Sometimes known as a *compiled tileset*, a *Porymap-format tileset* is a tileset in the input format expected by Porymap. That is, it's a tileset made up of an indexed `tiles.png`, a `metatiles.bin`, a `metatile_attributes.bin`, a `palettes` folder with numbered `.pal` files, and an optional `anim` folder containing named folders with animation assets.
 
-## Porytiles-format tileset
+## Porytiles-Format Tileset
 Sometimes known as a *decompiled tileset*, a *Porytiles-format tileset* is a tileset in the input format expected by Porytiles. That is, it's a tileset made up of three RGB (or indexed) layer PNGs (`bottom.png`, `middle.png`, `top.png`), an `attributes.csv`, an optional `anim` folder containing named folders with animation assets, and an optional `palette-primers` folder containing primer `.pal` files.
 
-## compile
+## Compilation
 Within the Porytiles ecosystem, *compilation* refers to the process by which a *Porytiles-format tileset* is transformed into an equivalent *Porymap-format tileset*.
 
-## decompile
+## Decompilation
 Within the Porytiles ecosystem, *decompilation* refers to the process by which a *Porymap-format tileset* is transformed into an equivalent *Porytiles-format tileset*.
 
 # Choosing Our Tileset

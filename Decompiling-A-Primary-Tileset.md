@@ -11,13 +11,17 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
 # Defining Decompilation
 Before diving in to our tutorial, let's formally define some terminology you may have seen floating around.
 
-***Porymap-format tileset*** - sometimes known as a *compiled tileset*, a *Porymap-format tileset* is a tileset in the input format expected by Porymap. That is, it's a tileset made up of an indexed `tiles.png`, a `metatiles.bin`, a `metatile_attributes.bin`, a `palettes` folder with numbered `.pal` files, and an optional `anim` folder containing named folders with animation assets.
+## Porymap-format tileset
+Sometimes known as a *compiled tileset*, a *Porymap-format tileset* is a tileset in the input format expected by Porymap. That is, it's a tileset made up of an indexed `tiles.png`, a `metatiles.bin`, a `metatile_attributes.bin`, a `palettes` folder with numbered `.pal` files, and an optional `anim` folder containing named folders with animation assets.
 
-***Porytiles-format tileset*** - sometimes known as a *decompiled tileset*, a *Porytiles-format tileset* is a tileset in the input format expected by Porytiles. That is, it's a tileset made up of three RGB (or indexed) layer PNGs (`bottom.png`, `middle.png`, `top.png`), an `attributes.csv`, an optional `anim` folder containing named folders with animation assets, and an optional `palette-primers` folder containing primer `.pal` files.
+## Porytiles-format tileset
+Sometimes known as a *decompiled tileset*, a *Porytiles-format tileset* is a tileset in the input format expected by Porytiles. That is, it's a tileset made up of three RGB (or indexed) layer PNGs (`bottom.png`, `middle.png`, `top.png`), an `attributes.csv`, an optional `anim` folder containing named folders with animation assets, and an optional `palette-primers` folder containing primer `.pal` files.
 
-***compile*** - within the Porytiles ecosystem, *compilation* refers to the process by which a *Porytiles-format tileset* is transformed into an equivalent *Porymap-format tileset*.
+## compile
+Within the Porytiles ecosystem, *compilation* refers to the process by which a *Porytiles-format tileset* is transformed into an equivalent *Porymap-format tileset*.
 
-***decompile*** - within the Porytiles ecosystem, *decompilation* refers to the process by which a *Porymap-format tileset* is transformed into an equivalent *Porytiles-format tileset*.
+## decompile
+Within the Porytiles ecosystem, *decompilation* refers to the process by which a *Porymap-format tileset* is transformed into an equivalent *Porytiles-format tileset*.
 
 # Choosing Our Tileset
 For the purposes of this tutorial, we will be decompiling the tileset we compiled in the [Compiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Primary-Tileset) tutorial. If you want to follow along exactly, please go back and complete the tutorial so that you have a compiled version of the tileset featured there. You may also simply use any of the compiled primary tilesets from the vanilla game, though some special caveats about the vanilla tilesets are covered in [Editing Vanilla Tilesets.](https://github.com/grunt-lucas/porytiles/wiki/Editing-Vanilla-Tilesets)

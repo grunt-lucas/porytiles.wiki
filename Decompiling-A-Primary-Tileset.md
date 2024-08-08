@@ -3,6 +3,10 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
 # Table Of Contents
 - [Table Of Contents](#table-of-contents)
 - [Defining Decompilation](#defining-decompilation)
+  - [Porymap-format tileset](#porymap-format-tileset)
+  - [Porytiles-format tileset](#porytiles-format-tileset)
+  - [compile](#compile)
+  - [decompile](#decompile)
 - [Choosing Our Tileset](#choosing-our-tileset)
 - [Decompilation Command](#decompilation-command)
 - [Transparency Normalization](#transparency-normalization)

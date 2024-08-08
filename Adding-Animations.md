@@ -50,12 +50,24 @@ It doesn't matter. As long as reading them tilewise left-to-right, top-to-bottom
 
 One other thing you may be wondering: where are the palettes for the animated tiles stored? [Recall what I said earlier in the note on how animations work. That in fact, the palette for an animated tile is just the palette indicated by the metatile entry that references the animated tile.](https://github.com/grunt-lucas/porytiles/wiki/Adding-Animations#a-note-on-how-animations-work) This means that a given animated subtile across all your animation frames will have to use the same palette. Keep that in mind when creating animated tiles.
 
+Ok, now you'll need a place to store the frame files. Porytiles expects your animations to live in a named folder, within an `anim` folder, within your tileset's source folder. In this tutorial, we're animating a red flower, so we'll create a folder structure like so:
+
+```
+$HOME/porytiles-anim-tutorial/anim/flower_red
+```
+
+[See here for an example.](https://github.com/grunt-lucas/porytiles/tree/develop/res/examples/porytiles-anim-tutorial/anim/flower_red)
+
+Once you've got it set up, copy your frame files to the `flower_red` folder.
+
 # The Key Frame
 Ok, now that we have some animation frames, we need to talk about a special frame called the _key frame_. This is a bit tricky to explain, so if you don't understand on the first read-through, don't despair. Just keep following the tutorial and re-read it later.
 
 As its name suggests, the key frame is a special frame that Porytiles uses as a key to identify your animation on the three input layer PNGs. Without the key frame, Porytiles has no way to know which tile art on the layer PNGs is supposed to be animated. Like the key in a map data structure, each tile in the key frame must be unique across all animation key frame tiles for a given tileset, including the paired primary if you are compiling a secondary tileset. For the key frame, usually just duplicating `00.png` is sufficient. That's what we'll do for this tutorial. So with that said, let's create a copy of `00.png` and call it `key.png`. Your key frame <em><strong>must</strong></em> be called `key.png`. See below:
 
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_07.png" width="75">
+
+Copy your key frame to the `flower_red` folder, just like the other frame files.
 
 # Using Your Key Frame
 Now that you have your animation frames and your key frame configured, you can go ahead and use your animation on your layer PNGs. It's simple. For any subtile (i.e. 8x8 tile) within a metatile that you want to animate, in the corresponding spot on your layer PNG, use the corresponding keyframe tile. For our case, this is easy. We'll just copy-paste the flower key frame directly onto the middle layer PNG. Your `middle.png` should look just like the example shown earlier. Notice how the flowers on the middle PNG match our key frame?

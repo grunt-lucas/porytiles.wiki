@@ -13,7 +13,7 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
 - [A Note On Animations](#a-note-on-animations)
 
 # Defining Decompilation
-Before diving in to our tutorial, let's formally define some terminology you may have seen floating around.
+Before diving into the tutorial, let's formally define some terminology you may have seen floating around.
 
 ## Porymap-Format Tileset
 Sometimes known as a *compiled tileset*, a *Porymap-format tileset* is a tileset in the input format expected by Porymap. That is, it's a tileset made up of an indexed `tiles.png`, a `metatiles.bin`, a `metatile_attributes.bin`, a `palettes` folder with numbered `.pal` files, and an optional `anim` folder containing named folders with animation assets.
@@ -33,9 +33,9 @@ For the purposes of this tutorial, we will be decompiling the tileset we compile
 # Decompilation Command
 Decompilation is simple. We'll use the following command to decompile our tileset. Each argument and option will be explained below:
 ```
-$ porytiles decompile-primary -o decompiled-tileset $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
+$ porytiles decompile-primary -o decompiled-primary-tileset $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
 ```
-`-o decompiled-tileset`: like compilation, the `-o` option controls the output location. In this case, we'll write our output to a new directory called `decompiled-tileset` in the current working directory. If it doesn't exist, Porytiles will create it. If there is already content there, Porytiles will **overwrite it without prompting.**
+`-o decompiled-primary-tileset`: like compilation, the `-o` option controls the output location. In this case, we'll write our output to a new directory called `decompiled-primary-tileset` in the current working directory. If it doesn't exist, Porytiles will create it. If there is already content there, Porytiles will **overwrite it without prompting.**
 
 `$HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial`: this is the Porymap-format tileset we want to decompile. Here, we assume you are using the Porymap-format version of the tileset from the [Compiling A Primary Tileset](https://github.com/grunt-lucas/porytiles/wiki/Compiling-A-Primary-Tileset) tutorial. If you'll be using a different tileset, replace this path with the path to your tileset.
 

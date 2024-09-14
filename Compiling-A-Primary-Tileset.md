@@ -17,7 +17,7 @@ Let's get started! We're going to create a brand new tileset from scratch, so yo
 Ok, let's go ahead and create a new folder to hold this tileset - I will create it in my home directory:
 
 ```
-$ mkdir $HOME/porytiles-primary-tutorial
+mkdir $HOME/porytiles-primary-tutorial
 ```
 
 Porytiles compiles each layer of your tileset separately, so you'll need a separate RGBA PNG to represent each layer. Use your image editor to create three blank PNGs - you should name them `bottom.png`, `middle.png`, and `top.png` and save them to your tileset directory (for me that's `$HOME/porytiles-primary-tutorial`, for you that may be elsewhere). In order for Porytiles to work properly, the layer PNGs must be exactly 128 pixels wide, and their height must be a multiple of 16 (since a metatile is 16 pixels tall). For this tutorial, we'll make it 128 pixels tall, so it will be 8 metatiles tall. I also recommend filling your new PNGs with `RGB=255,0,255`, as this is the default Porytiles transparency color.
@@ -50,7 +50,7 @@ Ok, now you've got a place for your compiled tileset to land. Finally, let's tak
 Let's set up your `attributes.csv` file:
 
 ```
-$ touch $HOME/porytiles-primary-tutorial/attributes.csv
+touch $HOME/porytiles-primary-tutorial/attributes.csv
 ```
 
 Open the file in your editor of choice, paste in this content, and save:
@@ -68,7 +68,7 @@ For more information on metatile attributes, [check out this wiki page.](https:/
 Ok! We're finally ready to compile our tileset. Run the following command:
 
 ```
-$ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/porytiles-primary-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
+porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/porytiles-primary-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
 
 # Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.
 ```

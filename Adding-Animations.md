@@ -53,7 +53,7 @@ One other thing you may be wondering: where are the palettes for the animated ti
 Ok, now you'll need a place to store the frame files. Porytiles expects your animations to live in a named folder, within an `anim` folder, within your tileset's source folder. In this tutorial, we're animating a red flower, so we'll create a folder structure like so:
 
 ```
-$HOME/porytiles-anim-tutorial/anim/flower_red
+mkdir -p $HOME/porytiles-anim-tutorial/anim/flower_red
 ```
 
 [See here for an example.](https://github.com/grunt-lucas/porytiles/tree/develop/res/examples/porytiles-anim-tutorial/anim/flower_red)
@@ -79,10 +79,9 @@ If you are trying to animate something more complex, like ocean water or beach t
 # Compiling The Animated Tileset
 Ok. We now have the animation assets in place. Assuming you have been following the previous two tutorials on primary and secondary compilation, go ahead and recompile the primary tileset like so. Please note that this time, we are compiling `porytiles-anim-tutorial` and <em><strong>not</strong></em> `porytiles-primary-tutorial`. If you are following along with the `res/examples` assets, make sure you compile the correct assets.
 ```
-$ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/porytiles-anim-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
-
-# Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.
+porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/porytiles-anim-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
 ```
+**Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.**
 
 # Adding The Driving C Code
 Next, we will need to make some modifications to the game's C files in order to get the animation to display in-game.

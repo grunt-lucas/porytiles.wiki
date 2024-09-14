@@ -33,7 +33,7 @@ For the purposes of this tutorial, we will be decompiling the tileset we compile
 # Decompilation Command
 Decompilation is simple. We'll use the following command to decompile our tileset. Each argument and option will be explained below:
 ```
-$ porytiles decompile-primary -o decompiled-primary-tileset $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
+porytiles decompile-primary -o decompiled-primary-tileset $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
 ```
 `-o decompiled-primary-tileset`: like compilation, the `-o` option controls the output location. In this case, we'll write our output to a new directory called `decompiled-primary-tileset` in the current working directory. If it doesn't exist, Porytiles will create it. If there is already content there, Porytiles will **overwrite it without prompting.**
 

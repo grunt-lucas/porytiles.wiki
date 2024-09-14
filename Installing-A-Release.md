@@ -11,22 +11,22 @@ Then simply download `porytiles-linux-X.zip` where `X` corresponds to the archit
 
 Next, unzip the download folder. And finally, place the Porytiles executable somewhere on your system `$PATH`. If you're not sure what this means, just run the following command:
 ```
-$ sudo cp porytiles-linux-amd64/porytiles /usr/local/bin
+sudo cp porytiles-linux-amd64/porytiles /usr/local/bin
 ```
 This will copy the `porytiles` executable to `/usr/local/bin`, which is the default Linux directory for user-installed exectuables! Now you can run:
 ```
-$ porytiles --help
+porytiles --help
 ```
 to confirm everything is working.
 
 ## MacOS
 Using a MacOS release is a tad more complicated, since Apple discourages static linking for MacOS executables. Before downloading Porytiles from the [Releases section](https://github.com/grunt-lucas/porytiles/releases), you'll need to install a few libraries. Assuming you already have [Homebrew installed](https://brew.sh/), install `libpng` by running:
 ```
-$ brew install libpng
+brew install libpng
 ```
 If you have been decomp hacking on Mac, you probably already had this installed. Next, you'll need the LLVM C++ libraries. You can get these by installing LLVM 16 via:
 ```
-$ brew install llvm@16
+brew install llvm@16
 ```
 Boom! Once that's done, navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. If you care about stability, you can scroll back to the latest versioned release. Otherwise, I'd recommend grabbing the latest nightly. It may have bugfixes not yet incorporated into a versioned release.
 
@@ -34,11 +34,11 @@ Go ahead and download the `porytiles-macos-X.zip` for the `X` that corresponds t
 
 Next, unzip the download folder. And finally, place the Porytiles executable somewhere on your system `$PATH`. If you're not sure what this means, just run the following command:
 ```
-$ sudo cp porytiles-macos-aarch64/porytiles /usr/local/bin
+sudo cp porytiles-macos-aarch64/porytiles /usr/local/bin
 ```
 This will copy the `porytiles` executable to `/usr/local/bin`, which is the default directory for user-installed exectuables! Now you can run:
 ```
-$ porytiles --help
+porytiles --help
 ```
 to confirm everything is working.
 

@@ -13,7 +13,7 @@ If you haven't read [Compiling A Primary Tileset](https://github.com/grunt-lucas
 First up, let's create another directory to hold our tile assets for this secondary set:
 
 ```
-$ mkdir $HOME/porytiles-secondary-tutorial
+mkdir $HOME/porytiles-secondary-tutorial
 ```
 
 Just like before, we'll create a `bottom.png`, `middle.png`, and `top.png`, each 128x128 pixels and filled with `RGB=255,0,255`. Again, they should all look like the following:
@@ -41,10 +41,9 @@ For this secondary set, we won't be specifying any custom metatile attributes, s
 Ok, time to compile! Run the following command. It's fairly similar to the primary compilation command. But notice there is an additional argument where we specify the paired primary set. In Porytiles, secondary compilation must always specify a paired primary. This is what allows Porytiles to intelligently reuse tile and palette assets where possible:
 
 ```
-$ porytiles compile-secondary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_tutorial $HOME/porytiles-secondary-tutorial $HOME/porytiles-primary-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
-
-# Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.
+porytiles compile-secondary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_tutorial $HOME/porytiles-secondary-tutorial $HOME/porytiles-primary-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
 ```
+**Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.**
 
 Great. In Porymap select `File -> Reload Project`, and you should now see something like this:
 

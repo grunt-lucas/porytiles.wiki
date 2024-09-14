@@ -12,12 +12,12 @@ This tutorial is a simplified version of the tutorials contained at [Compiling A
 
 Dual layer:
 ```
-$ porytiles compile-primary -Wall -dual-layer -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test res/examples/simple_primary_1 res/examples/metatile_behaviors.h
+porytiles compile-primary -Wall -dual-layer -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test res/examples/simple_primary_1 res/examples/metatile_behaviors.h
 ```
 
 Triple layer:
 ```
-$ porytiles compile-primary -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test res/examples/simple_primary_1 res/examples/metatile_behaviors.h
+porytiles compile-primary -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test res/examples/simple_primary_1 res/examples/metatile_behaviors.h
 ```
 
 5. In Porymap, select `File -> Reload Project`.
@@ -36,12 +36,12 @@ $ porytiles compile-primary -Wall -o $HOME/pokeemerald/data/tilesets/primary/por
 
 Dual layer:
 ```
-$ porytiles compile-secondary -Wall -dual-layer -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_test res/examples/simple_secondary_1 res/examples/simple_primary_1 res/examples/metatile_behaviors.h
+porytiles compile-secondary -Wall -dual-layer -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_test res/examples/simple_secondary_1 res/examples/simple_primary_1 res/examples/metatile_behaviors.h
 ```
 
 Triple layer:
 ```
-$ porytiles compile-secondary -Wall -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_test res/examples/simple_secondary_1 res/examples/simple_primary_1 res/examples/metatile_behaviors.h
+porytiles compile-secondary -Wall -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_test res/examples/simple_secondary_1 res/examples/simple_primary_1 res/examples/metatile_behaviors.h
 ```
 
 12. In Porymap, select `File -> Reload Project`.

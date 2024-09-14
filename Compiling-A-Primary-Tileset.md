@@ -69,9 +69,8 @@ Ok! We're finally ready to compile our tileset. Run the following command:
 
 ```
 porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/porytiles-primary-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
-
-# Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.
 ```
+**Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.**
 
 Now go back to Porymap and select `File -> Reload Project` from the toolbar. You should see your tiles show up in the metatile picker on the right! And you should see that the tall grass tile has the correct behavior attribute. Your Porymap windows should look something like:
 

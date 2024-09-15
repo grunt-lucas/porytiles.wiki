@@ -40,6 +40,6 @@ Target Base Game and Fieldmap Overrides
 
 Other Useful Options
 
-Primer Tiles
+Palette Primers
 
 Layering Structures to Maximize Palette Efficiency

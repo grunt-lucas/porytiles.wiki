@@ -12,19 +12,19 @@ This tutorial is a simplified version of the tutorials contained at [Compiling A
 
 Dual layer:
 ```
-porytiles compile-primary -Wall -dual-layer -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test res/examples/simple_primary_1 res/examples/metatile_behaviors.h
+porytiles compile-primary -Wall -dual-layer -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test Resources/Examples/simple_primary_1 Resources/Examples/metatile_behaviors.h
 ```
 
 Triple layer:
 ```
-porytiles compile-primary -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test res/examples/simple_primary_1 res/examples/metatile_behaviors.h
+porytiles compile-primary -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_test Resources/Examples/simple_primary_1 Resources/Examples/metatile_behaviors.h
 ```
 
 5. In Porymap, select `File -> Reload Project`.
 
 6. The metatile picker on the right should now show a basic tileset! Start mapping on your new map, and then save.
 
-7. Open one of the layer PNGs in `res/examples/simple_primary_1` and edit it. Re-run the command from Step 4, and then reload Porymap again like in Step 5. You should see your changes reflected in both the map and the metatile picker.
+7. Open one of the layer PNGs in `Resources/Examples/simple_primary_1` and edit it. Re-run the command from Step 4, and then reload Porymap again like in Step 5. You should see your changes reflected in both the map and the metatile picker.
 
 8. You can stop here and enjoy! Or, if you want to bring in a secondary set as well, please read on.
 
@@ -36,12 +36,12 @@ porytiles compile-primary -Wall -o $HOME/pokeemerald/data/tilesets/primary/poryt
 
 Dual layer:
 ```
-porytiles compile-secondary -Wall -dual-layer -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_test res/examples/simple_secondary_1 res/examples/simple_primary_1 res/examples/metatile_behaviors.h
+porytiles compile-secondary -Wall -dual-layer -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_test Resources/Examples/simple_secondary_1 Resources/Examples/simple_primary_1 Resources/Examples/metatile_behaviors.h
 ```
 
 Triple layer:
 ```
-porytiles compile-secondary -Wall -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_test res/examples/simple_secondary_1 res/examples/simple_primary_1 res/examples/metatile_behaviors.h
+porytiles compile-secondary -Wall -o $HOME/pokeemerald/data/tilesets/secondary/porytiles_secondary_test Resources/Examples/simple_secondary_1 Resources/Examples/simple_primary_1 Resources/Examples/metatile_behaviors.h
 ```
 
 12. In Porymap, select `File -> Reload Project`.

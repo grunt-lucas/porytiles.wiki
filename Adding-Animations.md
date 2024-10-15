@@ -31,20 +31,20 @@ Later in this tutorial, we will walk through the C code modifications you'll nee
 ## Formatting The Assets
 OK! With that out of the way, let's go ahead and add some animated tiles to our primary tileset. Specifically, we'll set up an animation for the middle layer of metatile 4. You can see it below, highlighted in cyan:
 
-![The flower metatile](https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_01.png)
+![The flower metatile](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/anim_tutorial_png_01.png)
 
 The first thing we'll need to do is create some animation frames for the flower. By _frame_, we just mean a snapshot of the animation at a particular state. You'll need to create a separate PNG image for each frame, and the PNGs must be named numerically, in increasing order. So if you have three frames, you should have three PNG files called `00.png`, `01.png`, and `02.png`. See below for the three frames I came up with:
 
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_02.png" width="75">
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_03.png" width="75">
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_04.png" width="75">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/anim_tutorial_png_02.png" width="75">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/anim_tutorial_png_03.png" width="75">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/anim_tutorial_png_04.png" width="75">
 
-If you want to use these examples to follow along, [you can find the assets here.](https://github.com/grunt-lucas/porytiles/tree/develop/res/examples/porytiles-anim-tutorial)
+If you want to use these examples to follow along, [you can find the assets here.](https://github.com/grunt-lucas/porytiles/tree/develop/Resources/Examples/porytiles-anim-tutorial)
 
 Recall earlier, I said that "animations are handled on a per-tile basis". The game engine copies your animation frame into VRAM tilewise left-to-right, top-to-bottom. This means that you could have formatted your flower frames like I did above. Alternatively, you could also have formatted them in one of the following two ways:
 
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_05.png" width="50">
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_06.png" height="50">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/anim_tutorial_png_05.png" width="50">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/anim_tutorial_png_06.png" height="50">
 
 It doesn't matter. As long as reading them tilewise left-to-right, top-to-bottom yields the same tile order, the engine's VRAM copy will behave identically.
 
@@ -56,7 +56,7 @@ Ok, now you'll need a place to store the frame files. Porytiles expects your ani
 mkdir -p $HOME/porytiles-anim-tutorial/anim/flower_red
 ```
 
-[See here for an example.](https://github.com/grunt-lucas/porytiles/tree/develop/res/examples/porytiles-anim-tutorial/anim/flower_red)
+[See here for an example.](https://github.com/grunt-lucas/porytiles/tree/develop/Resources/Examples/porytiles-anim-tutorial/anim/flower_red)
 
 Once you've got it set up, copy your frame files to the `flower_red` folder.
 
@@ -65,19 +65,19 @@ Ok, now that we have some animation frames, we need to talk about a special fram
 
 As its name suggests, the key frame is a special frame that Porytiles uses as a key to identify your animation on the three input layer PNGs. Without the key frame, Porytiles has no way to know which tile art on the layer PNGs is supposed to be animated. Like the key in a map data structure, each tile in the key frame must be unique across all animation key frame tiles for a given tileset, including the paired primary if you are compiling a secondary tileset. For the key frame, usually just duplicating `00.png` is sufficient. That's what we'll do for this tutorial. So with that said, let's create a copy of `00.png` and call it `key.png`. Your key frame <em><strong>must</strong></em> be called `key.png`. See below:
 
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_07.png" width="75">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/anim_tutorial_png_07.png" width="75">
 
 Copy your key frame to the `flower_red` folder, just like the other frame files.
 
 # Using Your Key Frame
 Now that you have your animation frames and your key frame configured, you can go ahead and use your animation on your layer PNGs. It's simple. For any subtile (i.e. 8x8 tile) within a metatile that you want to animate, in the corresponding spot on your layer PNG, use the corresponding keyframe tile. For our case, this is easy. We'll just copy-paste the flower key frame directly onto the middle layer PNG. Your `middle.png` should look just like the example shown earlier. Notice how the flowers on the middle PNG match our key frame?
 
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_08.png" width="200">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/anim_tutorial_png_08.png" width="200">
 
 If you are trying to animate something more complex, like ocean water or beach tiles, you may not be able to just copy your key frame over. Rather, you'll need to copy just the relevant subtiles from the key frame into the relevant metatiles on your layer sheet. If you find this confusing, don't fret. I'll cover how this works in an appendix at the bottom of this tutorial.
 
 # Compiling The Animated Tileset
-Ok. We now have the animation assets in place. Assuming you have been following the previous two tutorials on primary and secondary compilation, go ahead and recompile the primary tileset like so. Please note that this time, we are compiling `porytiles-anim-tutorial` and <em><strong>not</strong></em> `porytiles-primary-tutorial`. If you are following along with the `res/examples` assets, make sure you compile the correct assets.
+Ok. We now have the animation assets in place. Assuming you have been following the previous two tutorials on primary and secondary compilation, go ahead and recompile the primary tileset like so. Please note that this time, we are compiling `porytiles-anim-tutorial` and <em><strong>not</strong></em> `porytiles-primary-tutorial`. If you are following along with the `Resources/Examples` assets, make sure you compile the correct assets.
 ```
 porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/porytiles-anim-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
 ```
@@ -203,7 +203,7 @@ The first argument to this function, `gTilesetAnims_PorytilesPrimaryTutorial_Flo
 
 The second argument to this function, `(u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1))`, is very important. This value is effectively the starting offset of your animation within the tileset's `tiles.png`. In order to set this correctly, you need to compute the correct value to pass to the `TILE_OFFSET_4BPP` macro. In our case, this value is `1`. Why? Let's take a look below, at this tileset's `tiles.png`:
 
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/img/anim_tutorial_png_09.png" width="400">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/anim_tutorial_png_09.png" width="400">
 
 You can see here that our animation tiles are stored starting at tile 1, which is highlighted in cyan (recall that tile 0 is always the transparent tile). That's why we pass `1` to the `TILE_OFFSET_4BPP` macro! For example, if our animation had started at tile 10, we would have passed `10` to this macro instead.
 

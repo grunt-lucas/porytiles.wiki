@@ -18,22 +18,22 @@ mkdir $HOME/porytiles-secondary-tutorial
 
 Just like before, we'll create a `bottom.png`, `middle.png`, and `top.png`, each 128x128 pixels and filled with `RGB=255,0,255`. Again, they should all look like the following:
 
-![A blank layer PNG](https://github.com/grunt-lucas/porytiles/blob/develop/img/primary_tutorial_png_01.png)
+![A blank layer PNG](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/primary_tutorial_png_01.png)
 
-Let's add some content to these layers. We'll again be using [TheDeadHeroAlistair's Project Heliodor Tileset,](https://www.deviantart.com/thedeadheroalistair/art/Project-Heliodor-Tileset-866752039) since it's awesome. Again, if you want to follow along, [you can find these assets here.](https://github.com/grunt-lucas/porytiles/tree/develop/res/examples/porytiles-secondary-tutorial)
+Let's add some content to these layers. We'll again be using [TheDeadHeroAlistair's Project Heliodor Tileset,](https://www.deviantart.com/thedeadheroalistair/art/Project-Heliodor-Tileset-866752039) since it's awesome. Again, if you want to follow along, [you can find these assets here.](https://github.com/grunt-lucas/porytiles/tree/develop/Resources/Examples/porytiles-secondary-tutorial)
 
-![bottom.png](https://github.com/grunt-lucas/porytiles/blob/develop/img/secondary_tutorial_png_01.png)
+![bottom.png](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/secondary_tutorial_png_01.png)
 
-![middle.png](https://github.com/grunt-lucas/porytiles/blob/develop/img/secondary_tutorial_png_02.png)
+![middle.png](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/secondary_tutorial_png_02.png)
 
-![top.png](https://github.com/grunt-lucas/porytiles/blob/develop/img/secondary_tutorial_png_03.png)
+![top.png](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/secondary_tutorial_png_03.png)
 
 Notice how our secondary layer sheets include content that looks like it duplicates tiles that were on our primary layer sheets. That's OK! Porytiles is smart enough to figure out when it can reuse tiles and palettes from the paired primary set, even including the case where tiles are flipped in new ways. In this example, since the grass tiles we used in our secondary layer sheets match those from the primary sheets, Porytiles can reuse them without duplicating the assets.
 
 # Creating The Tileset In Porymap
 Just like before, we'll need to create a tileset in Porymap. In Porymap's menu bar, select `Tools -> New Tileset`. Create a secondary set called `PorytilesSecondaryTutorial`. Then in the pane on the right, change your map's secondary tileset to `gTileset_PorytilesSecondaryTutorial`. Your Porymap should now look something like this. Note that like before, the tileset is blank because we haven't compiled anything yet.
 
-![Porymap with the blank secondary tileset](https://github.com/grunt-lucas/porytiles/blob/develop/img/secondary_tutorial_png_04.png)
+![Porymap with the blank secondary tileset](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/secondary_tutorial_png_04.png)
 
 For this secondary set, we won't be specifying any custom metatile attributes, so we will omit `attributes.csv`. You can of course add this file if you wish to give some metatiles custom attributes. You'll see a compiler warning letting us know that `attributes.csv` is missing, and that it will use defaults. This is fine.
 
@@ -47,7 +47,7 @@ porytiles compile-secondary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets
 
 Great. In Porymap select `File -> Reload Project`, and you should now see something like this:
 
-![Porymap with the compiled secondary tileset](https://github.com/grunt-lucas/porytiles/blob/develop/img/secondary_tutorial_png_05.png)
+![Porymap with the compiled secondary tileset](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/secondary_tutorial_png_05.png)
 
 Awesome! Our secondary tileset is now imported. You can go ahead and add some secondary metatiles to the map.
 

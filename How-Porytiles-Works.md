@@ -160,7 +160,7 @@ top metatile 15 S0, top metatile 15 S1, top metatile 15 S2, top metatile 15 S3,
 ```
 
 # Algorithm
-Now we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Many of the code snippets here are C++ pseudocode, intended to give you the feel of the algorithm without bogging you down in minutiae. Check out [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/develop/src/compiler.cpp) to see the full compilation algorithm in more detail.
+Now we will outline some key elements of the compilation algorithm, so you can understand how it works at a high level. Many of the code snippets here are C++ pseudocode, intended to give you the feel of the algorithm without bogging you down in minutiae. Check out [`compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/develop/Porytiles-1.x/lib/src/compiler.cpp) to see the full compilation algorithm in more detail.
 
 ## An Aside On Normalization
 Before we discuss the compilation algorithm, let's take a brief detour to cover normalization. The normalization process and its associated types are an important intermediate representation that helps the compile algorithm handle flips and color allocation.
@@ -392,7 +392,7 @@ Step 2 above referenced a couple of sort heuristics. Those heuristics are:
 
 In the future, we may add optimization flags that change the assignment heuristics. Also, if the algorithm takes too long without finding a solution, it will bail the entire assignment and generate a compilation error. This threshold can be adjusted with the `-assign-explore-cutoff` option, but the default setting should be sensible for most cases.
 
-For the nitty-gritty details of this process, check out the code in [`src/palette_assignment.cpp`](https://github.com/grunt-lucas/porytiles/blob/develop/src/palette_assignment.cpp). You'll notice that this process is a bit more complicated than I let on here. In addition to the depth first search algorithm described above, Porytiles also has a breadth first search implementation which it may decide to use. Additionally, the palette assignment may run multiple times until Porytiles finds a valid combination of parameters that can successfully assign your `ColorSet`s.
+For the nitty-gritty details of this process, check out the code in [`palette_assignment.cpp`](https://github.com/grunt-lucas/porytiles/blob/develop/Porytiles-1.x/lib/src/palette_assignment.cpp). You'll notice that this process is a bit more complicated than I let on here. In addition to the depth first search algorithm described above, Porytiles also has a breadth first search implementation which it may decide to use. Additionally, the palette assignment may run multiple times until Porytiles finds a valid combination of parameters that can successfully assign your `ColorSet`s.
 
 ## Step 5 - Transform The Logical Output Palettes Into Hardware Palettes
 Now that we have successfully assigned each `ColorSet` to a logical output palette, we need to convert those palettes to *hardware* output palettes. We call these hardware palettes because these represent the final palettes that get loaded into the GBA's palette memory. In a hardware palette, each color has a well defined index, with index 0 reserved for the transparency color. Below is the basic pseudocode of the algorithm.
@@ -424,11 +424,11 @@ The last step is to construct the actual assignments, that is, the `tiles` and `
 
 1. For each `[index, normalizedTile, colorSet]`:
 2. Find which palette index matches this tile, by checking `colorSet` against each logical output palette (recall that both operands here are bitsets, so we can easily check which logical output palette is a super-set of `colorSet`)
-3. Take the `normalizedTile` and the palette index computed in step 2, and compute a `GBATile` by comparing the colors in the `normalizedTile`'s palette to the colors in the hardware palette at the given palette index. See `makeTile` in [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/develop/src/compiler.cpp) for the full implementation.
+3. Take the `normalizedTile` and the palette index computed in step 2, and compute a `GBATile` by comparing the colors in the `normalizedTile`'s palette to the colors in the hardware palette at the given palette index. See `makeTile` in [`compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/develop/Porytiles-1.x/lib/src/compiler.cpp) for the full implementation.
 4. If this `normalizedTile` was not seen before, insert it to the `tiles` field. If we have seen it before, the insert will fail. Either way, the `insert` operation will return the index of this tile in the `tiles` field. So we save off that index.
 5. Create an `Assignment` using the palette index from step 2, tile index from step 4, and the `normalizedTile`'s `hFlip` and `vFlip` fields. Add this assignment to our assignments vector.
 
-Again, check [`src/compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/develop/src/compiler.cpp) for more details, specifically the `assignTilesPrimary` function.
+Again, check [`compiler.cpp`](https://github.com/grunt-lucas/porytiles/blob/develop/Porytiles-1.x/lib/src/compiler.cpp) for more details, specifically the `assignTilesPrimary` function.
 
 # Thanks For Reading!
 I hope you now have a better idea of how Porytiles works. As I said at the top of the page, the final word on the inner workings of Porytiles is the actual source code. Feel free to dive in, armed with the knowledge you gained in this tutorial!

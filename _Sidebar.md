@@ -8,6 +8,7 @@
 
 [My First Demo](https://github.com/grunt-lucas/porytiles/wiki/My-First-Demo)
 
+[FAQs](https://github.com/grunt-lucas/porytiles/wiki/FAQs)
 
 ## Compilation
 

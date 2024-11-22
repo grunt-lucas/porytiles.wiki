@@ -41,6 +41,6 @@ Target Base Game and Fieldmap Overrides
 
 Other Useful Options
 
-Palette Primers
+[Palette Primers](https://github.com/grunt-lucas/porytiles/wiki/Palette-Primers)
 
 Layering Structures to Maximize Palette Efficiency

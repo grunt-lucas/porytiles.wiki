@@ -43,4 +43,4 @@ Other Useful Options
 
 [Palette Primers](https://github.com/grunt-lucas/porytiles/wiki/Palette-Primers)
 
-Layering Structures to Maximize Palette Efficiency
+Tileset Optimization

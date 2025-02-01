@@ -19,9 +19,9 @@ CXX=g++-14 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cd build
 cmake --build .
 cd ..
-./build/Porytiles-1.x/tests/Porytiles1xTestSuite
+./build/Porytiles-0.x/tests/Porytiles0xTestSuite
 # if those tests pass, you're all set, then just do
-sudo cp build/Porytiles-1.x/cli/porytiles /usr/local/bin
+sudo cp build/Porytiles-0.x/cli/porytiles /usr/local/bin
 ```
 
 ## Windows

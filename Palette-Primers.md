@@ -25,7 +25,7 @@ In the Resources directory, [you can find a small example](https://github.com/gr
 
 Let's walk through compilation and see what happens. The `bottom.png` file is the only relevant layer PNG for this tutorial. It looks like this:
 
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Examples/palette-primers-tutorial/without/bottom.png" width="900">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Examples/palette-primers-tutorial/without/bottom.png" width="800">
 
 As you can see, one of the metatiles uses the door's red and the grass's green in the same subtile. I have deliberately setup this example so that it slightly stymies Porytiles's palette allocation algorithm. If you want to understand more deeply, [check out the How Porytiles Works article.](https://github.com/grunt-lucas/porytiles/wiki/How-Porytiles-Works) If you (understandably) don't want to read all this, the key takeaway is that this particular tile configuration will cause Porytiles to duplicate one of the door reds across two different palettes. Suffice it to say, a human can see this duplicate is not actually necessary.
 

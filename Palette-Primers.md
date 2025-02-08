@@ -21,7 +21,53 @@ Given a set of properly formatted .pal files in your `palette-primers` folder, P
 Please note: palette primers make no guarantees about the ordering of colors within a given palette, nor the final ordering of palettes. For more on this, see the [Palette Overrides](#palette-overrides) section below.
 
 # A Quick Example
-foo
+In the Resources directory, [you can find a small example](https://github.com/grunt-lucas/porytiles/tree/develop/Resources/Examples/palette-primers-tutorial) that demonstrates how palette primers alter the tileset compilation process. The example is a bit contrived, but it should serve to illustrate how the feature works.
+
+Let's walk through compilation and see what happens. The `bottom.png` file is the only relevant layer PNG for this tutorial. It looks like this:
+
+![Bottom layer PNG](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Examples/palette-primers-tutorial/without/bottom.png)
+
+As you can see, one of the metatiles uses the door's red and the grass's green in the same subtile. I have deliberately setup this example so that it slightly stymies Porytiles's palette allocation algorithm. If you want to understand more deeply, [check out the How Porytiles Works article.](https://github.com/grunt-lucas/porytiles/wiki/How-Porytiles-Works) If you (understandably) don't want to read all this, the key takeaway is that this particular tile configuration will cause Porytiles to duplicate one of the door reds across two different palettes. Suffice it to say, a human can see this duplicate is not actually necessary.
+
+So we'll start by compiling the `without` example, which does not make use of palette primers:
+```
+porytiles compile-primary -Wall -pals-primary-override=2 -tiles-output-pal=true-color -o without-compiled ./Resources/Examples/palette-primers-tutorial/without ./Resources/Examples/metatile_behaviors.h
+```
+Note the `-pals-primary-override=2` and `-tiles-output-pal=true-color`, they are essential for understanding this tutorial. If you inspect the resulting `tiles.png`, you'll see this:
+
+![Without tiles.png](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/palette_primers_tutorial_00.png)
+
+Notice that one of the door reds is duplicated. A human can look at this palette allocation and realize that it would be better if Porytiles had put all the colors in one palette, since there are less than 15 unique colors. Palette primers to the rescue! Let's create a .pal primer called `colors.pal`, which the following contents (note that palette primers ***must*** use DOS line endings, i.e. `\r\n` or CRLF):
+```
+JASC-PAL
+0100
+13
+64 72 104
+96 96 120
+200 64 80
+216 104 96
+255 0 255
+64 176 128
+112 192 160
+96 168 232
+112 184 240
+128 128 136
+160 208 192
+184 200 224
+248 248 248
+```
+
+Now, let's compile the `with` version of the tileset:
+```
+porytiles compile-primary -Wall -pals-primary-override=2 -tiles-output-pal=true-color -o with-compiled ./Resources/Examples/palette-primers-tutorial/with ./Resources/Examples/metatile_behaviors.h
+```
+Inspecting the `tiles.png`, you'll see:
+
+![With tiles.png](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/palette_primers_tutorial_01.png)
+
+Notice how now, Porytiles has placed all colors in the same palette. The red duplication is gone!
+
+While this was a trivial example, you can extend the principles you've learned here to help Porytiles allocate more complex tilesets. Any time you see Porytiles duplicating colors that you know are not necessary, you can use palette primers to help it make better allocation decisions.
 
 # Manual Palette Allocation
 Palette primers provide a way to force Porytiles to use a manual palette allocation. For example, let's assume you want to manually allocate the palettes for a pokeemerald primary tileset. First, create your `palette-primers` directory within the Porytiles-format tileset directory. Then, within the `palette-primers` directory, create six .pal files. You can call them whatever you want. In each .pal file, place your desired 15 colors. Remember, palette primers should not contain the transparency color. When you compile this tileset with Porytiles, it will pre-allocate all six primary palettes with the colors from your primer .pal files. If your tiles are not allocatable with the colors you've provided, you'll receive the usual error message.

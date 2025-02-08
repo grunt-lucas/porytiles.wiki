@@ -15,8 +15,9 @@ First step: create a `palette-primers` directory in your source folder, right al
 Given a set of properly formatted .pal files in your `palette-primers` folder, Porytiles makes the following guarantees:
 
 1. All colors in a given .pal primer are *guaranteed* to appear together in the same palette in the final allocation.
-2. Colors which appear in your layer sheets but are not present in the .pal primers will be allocated in the usual fashion.
-3. If the above conditions cannot be guaranteed, compilation will fail with an error message.
+2. Each palette primer becomes a special kind of tile. The palette primer tiles are pre-allocated, that is, Porytiles palette allocation runs on them before running on your tileset's regular tiles. Hence the "priming" terminology. Thus, tiles whose colors are covered by a palette primer are guaranteed to find a palette allocation without needing to "branch" the search algorithm, since their colors are already trivially present in the result palettes.
+3. Colors which appear in your layer sheets but are not present in the .pal primers will be allocated in the usual fashion.
+4. If the above conditions cannot be guaranteed, compilation will fail with an error message.
 
 Please note: palette primers make no guarantees about the ordering of colors within a given palette, nor the final ordering of palettes. For more on this, see the [Palette Overrides](#palette-overrides) section below.
 

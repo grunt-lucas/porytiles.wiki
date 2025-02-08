@@ -6,7 +6,8 @@ _Note: this tutorial assumes that the `porytiles` executable exists on your syst
   - [A Note On How Animations Work](#a-note-on-how-animations-work)
   - [Formatting The Assets](#formatting-the-assets)
 - [The Key Frame](#the-key-frame)
-- [Using Your Key Frame](#using-your-key-frame)
+  - [Using Your Key Frame](#using-your-key-frame)
+  - [A Note On Key Frame Colors](#a-note-on-key-frame-colors)
 - [Compiling The Animated Tileset](#compiling-the-animated-tileset)
 - [Adding The Driving C Code](#adding-the-driving-c-code)
   - [Setup Code](#setup-code)
@@ -69,12 +70,15 @@ As its name suggests, the key frame is a special frame that Porytiles uses as a 
 
 Copy your key frame to the `flower_red` folder, just like the other frame files.
 
-# Using Your Key Frame
+## Using Your Key Frame
 Now that you have your animation frames and your key frame configured, you can go ahead and use your animation on your layer PNGs. It's simple. For any subtile (i.e. 8x8 tile) within a metatile that you want to animate, in the corresponding spot on your layer PNG, use the corresponding keyframe tile. For our case, this is easy. We'll just copy-paste the flower key frame directly onto the middle layer PNG. Your `middle.png` should look just like the example shown earlier. Notice how the flowers on the middle PNG match our key frame?
 
 <img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/anim_tutorial_png_08.png" width="200">
 
 If you are trying to animate something more complex, like ocean water or beach tiles, you may not be able to just copy your key frame over. Rather, you'll need to copy just the relevant subtiles from the key frame into the relevant metatiles on your layer sheet. If you find this confusing, don't fret. I'll cover how this works in an appendix at the bottom of this tutorial.
+
+## A Note On Key Frame Colors
+Each subtile within your key frame must contain all colors that appear in that subtile *across all other animation frames.* Due to a quirk in the way Porytiles works internally, if you don't do this, [you may experience buggy behavior, explained here.](https://github.com/grunt-lucas/porytiles/issues/60) Luckily, Porytiles provides [a default-on warning, `-Wkey-frame-missing-colors`,](https://github.com/grunt-lucas/porytiles/wiki/Warnings-and-Errors#-wkey-frame-missing-colors) that notifies you if any key frame subtiles to not meet this criterion. The warning note will show you which colors the key frame is missing, so it should be very easy to add them in. I suggest enabling this warning at error level via `-Werror=key-frame-missing-colors`.
 
 # Compiling The Animated Tileset
 Ok. We now have the animation assets in place. Assuming you have been following the previous two tutorials on primary and secondary compilation, go ahead and recompile the primary tileset like so. Please note that this time, we are compiling `porytiles-anim-tutorial` and <em><strong>not</strong></em> `porytiles-primary-tutorial`. If you are following along with the `Resources/Examples` assets, make sure you compile the correct assets.

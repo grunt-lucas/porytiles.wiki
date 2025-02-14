@@ -44,4 +44,4 @@ Now you can run:
 ```
 porytiles --help
 ```
-to confirm everything is working.
+to confirm everything is working. Porytiles should print a lengthy help text to your terminal. If you see `bash: porytiles: command not found` or something similar, that means Porytiles is still not on your system `$PATH`. Please revisit the [Installing The Release](#installing-the-release) instructions above.

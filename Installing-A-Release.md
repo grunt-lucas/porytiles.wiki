@@ -13,7 +13,12 @@ Next, unzip the download folder. And finally, place the Porytiles executable som
 ```
 sudo cp ${DOWNLOADED_FOLDER}/porytiles /usr/local/bin
 ```
-where `${DOWNLOADED_FOLDER}` is the name of whichever release directory you downloaded and unzipped. This will copy the `porytiles` executable to `/usr/local/bin`, which is the default Linux directory for user-installed exectuables! Now you can run:
+where `${DOWNLOADED_FOLDER}` is the name of whichever release directory you downloaded and unzipped. This will copy the `porytiles` executable to `/usr/local/bin`, which is the default Linux directory for user-installed exectuables!
+
+> [!TIP]
+> If you're seeing an error message saying something like
+
+Now you can run:
 ```
 porytiles --help
 ```

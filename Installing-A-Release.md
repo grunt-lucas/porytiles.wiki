@@ -1,19 +1,19 @@
 ## Table Of Contents
 - [Table Of Contents](#table-of-contents)
-- [Linux And WSL](#linux-and-wsl)
+- [Linux And WSL2](#linux-and-wsl2)
 - [MacOS](#macos)
 - [Windows](#windows)
 
-## Linux And WSL
-Using a Linux/WSL release should be straightforward. Navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. If you care about stability, you can scroll back to the latest versioned release. Otherwise, I'd recommend grabbing the latest nightly. It may have bugfixes not yet incorporated into a versioned release.
+## Linux And WSL2
+Using a Linux/WSL2 release should be straightforward. Navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. ~If you care about stability, you can scroll back to the latest versioned release.~ There are currently no stable, versioned releases. I am working on addressing this. For now, I'd recommend grabbing the latest nightly release.
 
-Then simply download `porytiles-linux-X.zip` where `X` corresponds to the architecture of your system. If you're not sure what your system architecture is, it's probably `amd64`. You can check the output of `uname -m` to determine your architecture. Note that the Linux release for Porytiles is statically linked, so you do not need to install any additional libraries. Everything should work out of the box!
+Then simply download `porytiles-linux-X.zip` where `X` corresponds to the architecture of your system. If you're not sure what your system architecture is, it's probably `amd64`. You can check the output of `uname -m` to determine your architecture. ~Note that the Linux release for Porytiles is statically linked, so you do not need to install any additional libraries. Everything should work out of the box!~ Not currently true, working on a fix for this.
 
 Next, unzip the download folder. And finally, place the Porytiles executable somewhere on your system `$PATH`. If you're not sure what this means, just run the following command:
 ```
-sudo cp porytiles-linux-amd64/porytiles /usr/local/bin
+sudo cp ${DOWNLOADED_FOLDER}/porytiles /usr/local/bin
 ```
-This will copy the `porytiles` executable to `/usr/local/bin`, which is the default Linux directory for user-installed exectuables! Now you can run:
+where `${DOWNLOADED_FOLDER}` is the name of whichever release directory you downloaded and unzipped. This will copy the `porytiles` executable to `/usr/local/bin`, which is the default Linux directory for user-installed exectuables! Now you can run:
 ```
 porytiles --help
 ```
@@ -24,23 +24,23 @@ Using a MacOS release is a tad more complicated, since Apple discourages static 
 ```
 brew install libpng
 ```
-If you have been decomp hacking on Mac, you probably already had this installed. Next, you'll need the LLVM C++ libraries. You can get these by installing LLVM 16 via:
+If you have been decomp hacking on Mac, you probably already had this installed. Next, you'll need the LLVM C++ libraries. You can get these by installing the latest LLVM via:
 ```
-brew install llvm@16
+brew install llvm
 ```
-Boom! Once that's done, navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. If you care about stability, you can scroll back to the latest versioned release. Otherwise, I'd recommend grabbing the latest nightly. It may have bugfixes not yet incorporated into a versioned release.
+Boom! Once that's done, navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. ~If you care about stability, you can scroll back to the latest versioned release.~ There are currently no stable, versioned releases. I am working on addressing this. For now, I'd recommend grabbing the latest nightly release.
 
-Go ahead and download the `porytiles-macos-X.zip` for the `X` that corresponds to your MacOS architecture. If you are using a newer Mac laptop (i.e. Apple silicon, M1, M2, etc) that's `aarch64`. If you happen to have an older Intel Mac, never fear, just grab the `amd64` release.
+Go ahead and download the `porytiles-macos-X.zip` for the `X` that corresponds to your MacOS architecture. If you are using a newer Mac laptop (i.e. Apple silicon, M1, M2, etc) that's `arm64`. If you happen to have an older Intel Mac, never fear, just grab the `amd64` release. You can run `uname -m` to check if you're unsure.
 
 Next, unzip the download folder. And finally, place the Porytiles executable somewhere on your system `$PATH`. If you're not sure what this means, just run the following command:
 ```
-sudo cp porytiles-macos-aarch64/porytiles /usr/local/bin
+sudo cp ${DOWNLOADED_FOLDER}/porytiles /usr/local/bin
 ```
-This will copy the `porytiles` executable to `/usr/local/bin`, which is the default directory for user-installed exectuables! Now you can run:
+where `${DOWNLOADED_FOLDER}` is the name of whichever release directory you downloaded and unzipped. This will copy the `porytiles` executable to `/usr/local/bin`, which is the default MacOS directory for user-installed exectuables! Now you can run:
 ```
 porytiles --help
 ```
 to confirm everything is working.
 
 ## Windows
-Unfortunately, Porytiles does not support pure Windows at this time. If you are on a Windows machine, I recommend setting up WSL to run Porytiles. Once you have WSL set up, you can follow the [Linux and WSL](#linux-and-wsl) instructions above. Alternatively, you could try building from source. I have heard that MinGW can compile Porytiles with a little massaging.
+Unfortunately, Porytiles does not support pure Windows at this time. If you are on a Windows machine, I recommend setting up WSL2 to run Porytiles. Once you have WSL2 set up, you can follow the [Linux and WSL2](#linux-and-wsl2) instructions above. Alternatively, you could try building from source. I have heard that MinGW can compile Porytiles with a little massaging.

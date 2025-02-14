@@ -1,10 +1,10 @@
-## Table Of Contents
+# Table Of Contents
 - [Table Of Contents](#table-of-contents)
 - [Linux And WSL2](#linux-and-wsl2)
 - [MacOS](#macos)
 - [Windows](#windows)
 
-## Linux And WSL2
+# Linux And WSL2
 Run the following commands in sequence:
 ```
 sudo apt-get update
@@ -21,7 +21,7 @@ cd ..
 sudo cp build/Porytiles-0.x/cli/porytiles /usr/local/bin
 ```
 
-## MacOS
+# MacOS
 Run the following commands in sequence:
 ```
 brew install gcc
@@ -38,5 +38,5 @@ cd ..
 sudo cp build/Porytiles-0.x/cli/porytiles /usr/local/bin
 ```
 
-## Windows
+# Windows
 Unfortunately, Porytiles does not support pure Windows at this time. If you are on a Windows machine, I recommend setting up WSL2 to run Porytiles. Once you have WSL2 set up, you can follow the [Linux And WSL2](#linux-and-wsl2) instructions above. Alternatively, you could try MSVC or MinGW. I have heard that MinGW can compile Porytiles with a little massaging, but I have not tried MSVC. I don't have plans to support Porytiles 0.x compilation on pure Windows, since Porytiles 1.x in Go should work on Windows out of the box.

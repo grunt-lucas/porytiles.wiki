@@ -16,7 +16,7 @@ Using a Linux/WSL2 release should be straightforward. Navigate to the [Releases 
 Then simply download `porytiles-linux-X.zip` where `X` corresponds to the architecture of your system. If you're not sure what your system architecture is, it's probably `amd64`. You can check the output of `uname -m` to determine your architecture. Note that the Linux release for Porytiles is statically linked, so you do not need to install any additional libraries. Everything should work out of the box!
 
 ## MacOS
-Using a MacOS release is a tad more complicated, since Apple discourages static linking for MacOS executables. Before downloading Porytiles from the [Releases section](https://github.com/grunt-lucas/porytiles/releases), you'll need to install a few dev libraries. You can get these by installing the latest LLVM via:
+Using a MacOS release is a tad more complicated, since Apple discourages static linking the standard library for MacOS executables. Before downloading Porytiles from the [Releases section](https://github.com/grunt-lucas/porytiles/releases), you'll need to install a few dev libraries. You can get these by installing the latest LLVM via:
 ```
 brew install llvm
 ```

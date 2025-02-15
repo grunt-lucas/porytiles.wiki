@@ -11,10 +11,16 @@
 Your first step is to download the release for your desired platform.
 
 ## Linux And WSL2
-Navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. Then simply download `porytiles-linux-X.zip` where `X` corresponds to the architecture of your system. If you're not sure what your system architecture is, it's probably `amd64`. You can check the output of `uname -m` to determine your architecture. Note that the Linux release for Porytiles is statically linked, so you do not need to install any additional libraries. Everything should work out of the box!
+Navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. Then simply download `porytiles-linux-X.zip` where `X` corresponds to the architecture of your system. If you're not sure what your system architecture is, it's probably `amd64`. You can check the output of `uname -m` to determine your architecture.
+
+> [!NOTE]
+> The Linux release for Porytiles is statically linked, so you do not need to install any additional libraries. Everything should work out of the box!
 
 ## MacOS
 Navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. Go ahead and download the `porytiles-macos-X.zip` for the `X` that corresponds to your MacOS architecture. If you are using a newer Mac laptop (i.e. Apple silicon, M1, M2, etc) that's `arm64`. If you happen to have an older Intel Mac, never fear, just grab the `amd64` release. You can run `uname -m` to check if you're unsure of your Mac's architecture.
+
+> [!WARNING]
+> While the MacOS Porytiles release statically links libpng and zlib, [MacOS does not support static linking for the standard library.](https://developer.apple.com/library/archive/qa/qa1118/_index.html) The MacOS Porytiles release is currently dynamically linked against your system's C++ standard library. You may run into problems if your system libraries are too old (a particular concern if you're using an Intel Mac). I am [tracking a pre-emptive fix for this potential issue here.](https://github.com/grunt-lucas/porytiles/issues/109)
 
 ## Windows
 Unfortunately, Porytiles does not support pure Windows at this time. If you are on a Windows machine, I recommend setting up WSL2 to run Porytiles. Once you have WSL2 set up, you can follow the [Linux and WSL2](#linux-and-wsl2) instructions above. Alternatively, you could try building from source. I have heard that MinGW can compile Porytiles with a little massaging. I don't have plans to support Porytiles 0.x compilation on pure Windows, since Porytiles 1.x in Go should work on Windows out of the box.

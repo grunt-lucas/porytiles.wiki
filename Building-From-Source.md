@@ -1,7 +1,8 @@
 # Table Of Contents
 - [Table Of Contents](#table-of-contents)
 - [Linux And WSL2](#linux-and-wsl2)
-- [MacOS](#macos)
+- [MacOS Arm64](#macos-arm64)
+- [MacOS Amd64](#macos-amd64)
 - [Windows](#windows)
 
 # Linux And WSL2
@@ -21,15 +22,32 @@ cd ..
 sudo cp build/Porytiles-0.x/cli/porytiles /usr/local/bin
 ```
 
-# MacOS
+# MacOS Arm64
 Run the following commands in sequence:
 ```
-brew install gcc
+brew install llvm
 brew install libpng
 brew install cmake
 git clone git@github.com:grunt-lucas/porytiles.git
 cd porytiles
-CXX=g++-14 cmake -B build -DCMAKE_BUILD_TYPE=Release
+CXX=/opt/homebrew/opt/llvm/bin/clang++ cmake -B build -DCMAKE_BUILD_TYPE=Release
+cd build
+cmake --build .
+cd ..
+./build/Porytiles-0.x/tests/Porytiles0xTestSuite
+# if those tests pass, you're all set, then just do
+sudo cp build/Porytiles-0.x/cli/porytiles /usr/local/bin
+```
+
+# MacOS Amd64
+Run the following commands in sequence:
+```
+brew install llvm
+brew install libpng
+brew install cmake
+git clone git@github.com:grunt-lucas/porytiles.git
+cd porytiles
+CXX=/usr/local/opt/llvm/bin/clang++ cmake -B build -DCMAKE_BUILD_TYPE=Release
 cd build
 cmake --build .
 cd ..

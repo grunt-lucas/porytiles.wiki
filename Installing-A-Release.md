@@ -13,14 +13,10 @@ Your first step is to download the release for your desired platform.
 ## Linux And WSL2
 Using a Linux/WSL2 release should be straightforward. Navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. ~If you care about stability, you can scroll back to the latest versioned release.~ There are currently no stable, versioned releases. I am working on addressing this. For now, I'd recommend grabbing the latest nightly release.
 
-Then simply download `porytiles-linux-X.zip` where `X` corresponds to the architecture of your system. If you're not sure what your system architecture is, it's probably `amd64`. You can check the output of `uname -m` to determine your architecture. ~Note that the Linux release for Porytiles is statically linked, so you do not need to install any additional libraries. Everything should work out of the box!~ Not currently true, working on a fix for this.
+Then simply download `porytiles-linux-X.zip` where `X` corresponds to the architecture of your system. If you're not sure what your system architecture is, it's probably `amd64`. You can check the output of `uname -m` to determine your architecture. Note that the Linux release for Porytiles is statically linked, so you do not need to install any additional libraries. Everything should work out of the box!
 
 ## MacOS
-Using a MacOS release is a tad more complicated, since Apple discourages static linking for MacOS executables. Before downloading Porytiles from the [Releases section](https://github.com/grunt-lucas/porytiles/releases), you'll need to install a few libraries. Assuming you already have [Homebrew installed](https://brew.sh/), install `libpng` by running:
-```
-brew install libpng
-```
-If you have been decomp hacking on Mac, you probably already had this installed. Next, you'll need the LLVM C++ libraries. You can get these by installing the latest LLVM via:
+Using a MacOS release is a tad more complicated, since Apple discourages static linking for MacOS executables. Before downloading Porytiles from the [Releases section](https://github.com/grunt-lucas/porytiles/releases), you'll need to install a few dev libraries. You can get these by installing the latest LLVM via:
 ```
 brew install llvm
 ```

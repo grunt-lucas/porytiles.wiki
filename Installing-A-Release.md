@@ -11,7 +11,7 @@
 Your first step is to download the release for your desired platform.
 
 ## Linux And WSL2
-Using a Linux/WSL2 release should be straightforward. Navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. Then simply download `porytiles-linux-X.zip` where `X` corresponds to the architecture of your system. If you're not sure what your system architecture is, it's probably `amd64`. You can check the output of `uname -m` to determine your architecture. Note that the Linux release for Porytiles is statically linked, so you do not need to install any additional libraries. Everything should work out of the box!
+Navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. Then simply download `porytiles-linux-X.zip` where `X` corresponds to the architecture of your system. If you're not sure what your system architecture is, it's probably `amd64`. You can check the output of `uname -m` to determine your architecture. Note that the Linux release for Porytiles is statically linked, so you do not need to install any additional libraries. Everything should work out of the box!
 
 ## MacOS
 Navigate to the [Releases section.](https://github.com/grunt-lucas/porytiles/releases) Find the release you want to download. Go ahead and download the `porytiles-macos-X.zip` for the `X` that corresponds to your MacOS architecture. If you are using a newer Mac laptop (i.e. Apple silicon, M1, M2, etc) that's `arm64`. If you happen to have an older Intel Mac, never fear, just grab the `amd64` release. You can run `uname -m` to check if you're unsure of your Mac's architecture.

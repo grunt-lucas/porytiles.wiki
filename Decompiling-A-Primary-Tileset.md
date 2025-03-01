@@ -53,7 +53,7 @@ At this time, Porytiles does not support automatic animation decompilation. The 
 2. Within `anim`, create a directory with the name of your anim, e.g. `water`
 3. From the original compiled tileset, copy over all the water frame PNGs into the `anim/water` folder you just created, e.g. `0.png`, `1.png`, etc. *Note:* vanilla emerald anim frame PNGs have an internal palette, so Porytiles can read them like a regular RGB PNG without issue
 4. Within your source `anim/water` folder, create a copy of `0.png` and call it `key.png`
-5. You'll need to replace the vanilla placeholder water tiles on `bottom.png`, `middle.png`, and `top.png` with the correct subtile from your `key,png`
-6. Once you've done that, compile the tileset. You will probably get a ton of `-Wkey-frame-missing-color` warnings.
-7. Solve all of the above warnings.
-8. Put in the driver C code and debug any issues that arise
+5. You'll need to replace the vanilla placeholder water tiles on `bottom.png`, `middle.png`, and `top.png` with the correct subtile from your `key.png`
+6. Once you've done that, compile the tileset. You will probably get a ton of `-Wkey-frame-missing-color` and `-Wcolor-precision-loss` warnings.
+7. Solve all of the above warnings. It will help prevent future bugs or issues, especially the pesky [Issue #60.](https://github.com/grunt-lucas/porytiles/issues/60)
+8. Put in the driver C code and debug any issues that arise. [See this section of the Adding Animations wiki page](https://github.com/grunt-lucas/porytiles/wiki/Adding-Animations#adding-the-driving-c-code) for help setting up the driver C code if you are unsure how that works.

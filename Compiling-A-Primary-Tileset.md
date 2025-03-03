@@ -24,7 +24,7 @@ Porytiles compiles each layer of your tileset separately, so you'll need a separ
 
 Your three layer PNGs should now look like the image below:
 
-![A blank layer PNG](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/primary_tutorial_png_01.png)
+![A blank layer PNG](./Resources/compiling_a_primary_tileset/primary_tutorial_png_01.png)
 
 # Adding Tile Art To The Layer PNGs
 Now for the fun part! Let's add content to our layers. You can do whatever you want here. For the sake of example, I'll be pulling some tiles from [TheDeadHeroAlistair's Project Heliodor Tileset](https://www.deviantart.com/thedeadheroalistair/art/Project-Heliodor-Tileset-866752039), which is a wonderful tileset made available to the public with proper credits.
@@ -33,16 +33,16 @@ Now for the fun part! Let's add content to our layers. You can do whatever you w
 
 With that caveat out of the way, here's what I came up with for `bottom.png`, `middle.png`, and `top.png`. Notice how I have separated out some of the artwork into different layers. This is so Porytiles can automatically assign your artwork to the correct metatile layer, which ensures that your tiles will look correct in-game. If you want to use these examples to follow along, [you can find them here.](https://github.com/grunt-lucas/porytiles/tree/develop/Resources/Examples/porytiles-primary-tutorial)
 
-![bottom.png](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/primary_tutorial_png_02.png)
+![bottom.png](./Resources/compiling_a_primary_tileset/primary_tutorial_png_02.png)
 
-![middle.png](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/primary_tutorial_png_03.png)
+![middle.png](./Resources/compiling_a_primary_tileset/primary_tutorial_png_03.png)
 
-![top.png](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/primary_tutorial_png_04.png)
+![top.png](./Resources/compiling_a_primary_tileset/primary_tutorial_png_04.png)
 
 # Creating The Tileset In Porymap
 Before we compile our tileset, we've got a couple more things to handle. First, let's create a tileset and map in Porymap to use for testing. Go ahead and open your `pokeemerald` project in Porymap. In Porymap's menu bar, select `Tools -> New Tileset`. Create a primary set called `PorytilesPrimaryTutorial`. In Porymap's leftside panel, right click one of the map groups and create a new map called `PorytilesTutorialMap`. For this map's primary tileset, select `gTileset_PorytilesPrimaryTutorial`. Then save the map. Your Porymap window should look something like this, since the tileset is still empty:
 
-![Porymap with the blank tileset](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/primary_tutorial_png_05.png)
+![Porymap with the blank tileset](./Resources/compiling_a_primary_tileset/primary_tutorial_png_05.png)
 
 # Setting Up The Attributes
 Ok, now you've got a place for your compiled tileset to land. Finally, let's take care of the attributes. By default, Porytiles manages the `metatile_attributes.bin` file for you. Each time you compile your tileset, Porytiles will emit a `metatile_attributes.bin` file based on the content of `attributes.csv` and your tile layer information (if you are compiling with `-dual-layer`). This means that any attribute changes you made within Porymap *will be erased each time you re-compile.* If you really want to manage attributes via Porymap instead Porytiles, you should either compile with the `-disable-attribute-generation` flag, or set Porytiles to place its output in a temp location and then manually copy over only the files you care about.
@@ -74,23 +74,23 @@ porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/p
 
 Now go back to Porymap and select `File -> Reload Project` from the toolbar. You should see your tiles show up in the metatile picker on the right! And you should see that the tall grass tile has the correct behavior attribute. Your Porymap windows should look something like:
 
-![Porymap with the compiled tileset](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/primary_tutorial_png_06.png)
+![Porymap with the compiled tileset](./Resources/compiling_a_primary_tileset/primary_tutorial_png_06.png)
 
-![Correct attribute for tall grass](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/primary_tutorial_png_10.png)
+![Correct attribute for tall grass](./Resources/compiling_a_primary_tileset/primary_tutorial_png_10.png)
 
 # Mapping
 Now you can start mapping! Here is what I did. Go ahead and create something like this and then save the map:
 
-![Porymap with the map](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/primary_tutorial_png_07.png)
+![Porymap with the map](./Resources/compiling_a_primary_tileset/primary_tutorial_png_07.png)
 
 # Making A Correction
 Ok, suppose we aren't totally happy with these tiles. We don't love the house's door color, so we're going to change it. Go ahead and open `middle.png`, and change the door. I am changing it to a greenish color:
 
-![New door color](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/primary_tutorial_png_08.png)
+![New door color](./Resources/compiling_a_primary_tileset/primary_tutorial_png_08.png)
 
 Once you have done that, save, re-run the compilation command above, and then `File -> Reload Project` in Porymap. You should see something like this:
 
-![New door color on map](https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Wiki/primary_tutorial_png_09.png)
+![New door color on map](./Resources/compiling_a_primary_tileset/primary_tutorial_png_09.png)
 
 Awesome. Now you can see how easy it is to iterate on your tilesets using Porytiles! If you are curious about how Porytiles is assigning your palettes, you can easily see the palettes via Porymap's tileset editor. In Porymap's toolbar, select `Tools -> Tileset Editor` and then `Tools -> Palette Editor`. Here you can see how Porytiles decided to assign your palettes.
 

@@ -4,7 +4,7 @@
 - [Palette Overrides](#palette-overrides)
 
 # Manual Palette Allocation
-Palette primers provide a way to force Porytiles to use a manual palette allocation. For example, let's assume you want to manually allocate the palettes for a pokeemerald primary tileset. First, create your `palette-primers` directory within the Porytiles-format tileset directory. Then, within the `palette-primers` directory, create six .pal files. You can call them whatever you want. In each .pal file, place your desired 15 colors. Remember, palette primers should not contain the transparency color. When you compile this tileset with Porytiles, it will pre-allocate all six primary palettes with the colors from your primer .pal files. If your tiles are not allocatable with the colors you've provided, you'll receive the usual error message.
+Palette overrides provide a way to force Porytiles to use a manual palette allocation. For example, let's assume you want to manually allocate the palettes for a pokeemerald primary tileset. First, create your `palette-overrides` directory within the Porytiles-format tileset directory. Then,  If your tiles are not allocatable with the palettes you've provided, you'll receive the usual error message.
 
 This functionality is very useful in the following scenarios:
 

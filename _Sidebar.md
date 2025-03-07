@@ -43,4 +43,6 @@ Other Useful Options
 
 [Palette Primers](https://github.com/grunt-lucas/porytiles/wiki/Palette-Primers)
 
+[Palette Overrides](https://github.com/grunt-lucas/porytiles/wiki/Palette-Overrides)
+
 Tileset Optimization

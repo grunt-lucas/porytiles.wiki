@@ -1,9 +1,9 @@
 # Table Of Contents
 - [Table Of Contents](#table-of-contents)
-- [Manual Palette Allocation](#manual-palette-allocation)
+- [Manual Palette Allocation With Overrides](#manual-palette-allocation-with-overrides)
 - [Palette Overrides](#palette-overrides)
 
-# Manual Palette Allocation
+# Manual Palette Allocation With Overrides
 Palette overrides provide a way to force Porytiles to use a manual palette allocation. For example, let's assume you want to manually allocate the palettes for a pokeemerald primary tileset. First, create your `palette-overrides` directory within the Porytiles-format tileset directory. Then,  If your tiles are not allocatable with the palettes you've provided, you'll receive the usual error message.
 
 This functionality is very useful in the following scenarios:

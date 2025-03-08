@@ -25,6 +25,7 @@ This page covers the command line semantics of the various warning options, as w
     - [`-Wassign-cache-override`](#-wassign-cache-override)
     - [`-Winvalid-assign-cache`](#-winvalid-assign-cache)
     - [`-Wmissing-assign-cache`](#-wmissing-assign-cache)
+    - [`-Wunused-manual-pal-color`](#-wunused-manual-pal-color)
   - [Decompilation Warnings](#decompilation-warnings)
     - [`-Wtile-index-out-of-range`](#-wtile-index-out-of-range)
     - [`-Wpalette-index-out-of-range`](#-wpalette-index-out-of-range)
@@ -104,6 +105,9 @@ This warning alerts you when the compile settings cached in `assign.cache` fail 
 
 ### `-Wmissing-assign-cache`
 This warning alerts you when there is no `assign.cache` file present, i.e. there are no cached compilation settings. In this case, Porytiles will run the assignment parameter search matrix. Defaults to off.
+
+### `-Wunused-manual-pal-color`
+This warning alerts you when there is a color present in one of your palette primers or palette overrides that is not present in your layer PNGs or anim PNGs. Leaving unused colors in your primers or overrides wastes palette slots and makes it more difficult for Porytiles to automatically assign your palettes. Defaults to off.
 
 ## Decompilation Warnings
 

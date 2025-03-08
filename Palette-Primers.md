@@ -3,13 +3,12 @@
 - [Motivation](#motivation)
 - [How To Use The Feature](#how-to-use-the-feature)
 - [A Quick Example](#a-quick-example)
-- [Manual Palette Allocation With Primers](#manual-palette-allocation-with-primers)
 
 # Motivation
 Sometimes the Porytiles palette assignment algorithm just doesn't cut it. This is a common cause of the dreaded `palette assignment parameter search matrix failed to find any suitable parameters` error message. Luckily, Porytiles palette primers provide a way for you to "hint" the assigment algorithm with some sensible allocations. It's a way to "inject" human intelligence into the not-very-intelligent assignment process. If you find that Porytiles is struggling to assign your palettes at the desired palette count, or you notice Porytiles is duplicating lots of colors unnecessarily, it might be worth helping it out by providing some palette primers.
 
 # How To Use The Feature
-First step: create a `palette-primers` directory in your source folder, right along side your layer PNGs and attributes CSV. Within the `palette-primers` directory, you can place an arbitrary number of JASC .pal files. These .pal files may have arbitrary names, and can have a maximum of 15 colors, They ***must not*** contain the transparency color. Porytiles handles transparency automatically. Also, Porytiles accepts JASC pal files with either CRLF or LF line-ending format. No need to worry about platform-specific line endings.
+First step: create a `palette-primers` directory in your source folder, right along side your layer PNGs and attributes CSV. Within the `palette-primers` directory, you can place an arbitrary number of JASC .pal files. These .pal files may have arbitrary names, and can have a maximum of 15 colors, They ***must not*** contain the transparency color. Porytiles handles transparency automatically. Also, Porytiles accepts JASC .pal files with either CRLF or LF line-ending format. No need to worry about platform-specific line endings.
 
 Given a set of properly formatted .pal files in your `palette-primers` folder, Porytiles makes the following guarantees:
 
@@ -68,14 +67,3 @@ Inspecting the `tiles.png`, you'll see:
 Notice how now, Porytiles has placed all colors in the same palette. The red duplication is gone!
 
 While this was a trivial example, you can extend the principles you've learned here to help Porytiles allocate more complex tilesets. Any time you see Porytiles duplicating colors that you know are not necessary, you can use palette primers to help it make better allocation decisions.
-
-# Manual Palette Allocation With Primers
-Palette primers provide a way to force Porytiles to use a manual palette allocation. For example, let's assume you want to manually allocate the palettes for a pokeemerald primary tileset. First, create your `palette-primers` directory within the Porytiles-format tileset directory. Then, within the `palette-primers` directory, create six .pal files. You can call them whatever you want. In each .pal file, place your desired 15 colors. Remember, palette primers should not contain the transparency color. When you compile this tileset with Porytiles, it will pre-allocate all six primary palettes with the colors from your primer .pal files. If your tiles are not allocatable with the colors you've provided, you'll receive the usual error message.
-
-This functionality is very useful in the following scenarios:
-
-1. You want Porytiles to handle tile flip/dupe optimization and metatile construction, but you'd like to set up palettes manually.
-2. Porytiles is struggling to allocate palettes for your tileset, but you know it's possible and can see where the allocation algorithm is going wrong.
-3. You have an old manually-constructed Porymap-format tileset that you've imported to Porytiles-format via the decompiler, but you want to keep your originally, manually-constructed palettes.
-
-You can also manually allocate your palettes using palette overrides. [See this section for more information.](https://github.com/grunt-lucas/porytiles/wiki/Palette-Overrides#manual-palette-allocation-with-overrides)

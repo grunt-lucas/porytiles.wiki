@@ -10,7 +10,7 @@ Sometimes the Porytiles palette assignment algorithm just doesn't cut it. This i
 # How To Use The Feature
 First step: create a `palette-primers` directory in your source folder, right along side your layer PNGs and attributes CSV. Within the `palette-primers` directory, you can place an arbitrary number of JASC .pal files. These .pal files may have arbitrary names, and can have a maximum of 15 colors, They ***must not*** contain the transparency color. Porytiles handles transparency automatically. Also, you'll also get an error if your actual pal size does not match the declared size.
 
-> [!NOTE]  
+> [!NOTE]
 > Porytiles accepts JASC .pal files with either CRLF or LF line-ending format. No need to worry about platform-specific line endings.
 
 Given a set of properly formatted .pal files in your `palette-primers` folder, Porytiles makes the following guarantees:

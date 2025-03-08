@@ -107,7 +107,12 @@ This warning alerts you when the compile settings cached in `assign.cache` fail 
 This warning alerts you when there is no `assign.cache` file present, i.e. there are no cached compilation settings. In this case, Porytiles will run the assignment parameter search matrix. Defaults to off.
 
 ### `-Wunused-manual-pal-color`
-This warning alerts you when there is a color present in one of your palette primers or palette overrides that is not present in your layer PNGs or anim PNGs. Leaving unused colors in your primers or overrides wastes palette slots and makes it more difficult for Porytiles to automatically assign your palettes. Defaults to off.
+This warning alerts you when there is a color present in one of your palette primers or palette overrides that is not present in your layer PNGs or anim PNGs. Leaving unused colors in your primers or overrides wastes palette slots and makes it more difficult for Porytiles to automatically assign your palettes.
+
+> [!NOTE]
+> `-Wunused-manual-pal-color` does not account for BGR conversion. This means that if e.g. one of your primers contains `254 19 0`, and your layer PNGs contain `252 21 3`, you will see a `-Wunused-manual-pal-color` showing `254 19 0` as unused, as well as a `-Wcolor-precision-loss` showing that both `254 19 0` and `252 21 3` collapsed to the same BGR. However, your tileset will still compile, and the layer tile containing `252 21 3` will be correctly mapped to the primer containing `254 19 0`. However, it's recommended that you fix these warnings, since they usually indicate careless asset copy-paste. You should always carefully consider which new colors you are introducing when making edits. This makes debugging issues much easier.
+
+Defaults to off.
 
 ## Decompilation Warnings
 

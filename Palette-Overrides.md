@@ -22,7 +22,7 @@ A palette override JASC .pal file is like any other JASC .pal file, except it al
 
 A palette override JASC .pal file must have a declared size of 16, and ***must*** use the wildcard `-` symbol in the 0th pal slot. This is because pal slot 0 is always transparent. So we need to leave that slot open so Porytiles can place the transparent color there. You'll get an error if either your declared pal size isn't 16 or if your 0th pal slot isn't set to `-`. You'll also get an error if your actual pal size does not match the declared size.
 
-> [!NOTE]  
+> [!NOTE]
 > Porytiles accepts JASC .pal files with either CRLF or LF line-ending format. No need to worry about platform-specific line endings.
 
 Here's a simple example. Suppose you want output pal 1 in your primary tileset to contain a particular red tone in pal slot 2, and a particular green tone in pal slot 3. You don't care about the contents of any other palette slots. Create a `01.pal` file with the following contents, and place it in your `palette-overrides` folder:

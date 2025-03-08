@@ -9,7 +9,7 @@
 Sometimes the Porytiles palette assignment algorithm just doesn't cut it. This is a common cause of the dreaded `palette assignment parameter search matrix failed to find any suitable parameters` error message. Luckily, Porytiles palette primers provide a way for you to "hint" the assigment algorithm with some sensible allocations. It's a way to "inject" human intelligence into the not-very-intelligent assignment process. If you find that Porytiles is struggling to assign your palettes at the desired palette count, or you notice Porytiles is duplicating lots of colors unnecessarily, it might be worth helping it out by providing some palette primers.
 
 # How To Use The Feature
-First step: create a `palette-primers` directory in your source folder, right along side your layer PNGs and attributes CSV. Within the `palette-primers` directory, you can place an arbitrary number of JASC .pal files (using Windows line-ending format). These .pal files may have arbitrary names, and can have a maximum of 15 colors, They ***must not*** contain the transparency color. Porytiles handles transparency automatically.
+First step: create a `palette-primers` directory in your source folder, right along side your layer PNGs and attributes CSV. Within the `palette-primers` directory, you can place an arbitrary number of JASC .pal files. These .pal files may have arbitrary names, and can have a maximum of 15 colors, They ***must not*** contain the transparency color. Porytiles handles transparency automatically. Also, Porytiles accepts JASC pal files with either CRLF or LF line-ending format. No need to worry about platform-specific line endings.
 
 Given a set of properly formatted .pal files in your `palette-primers` folder, Porytiles makes the following guarantees:
 
@@ -18,7 +18,7 @@ Given a set of properly formatted .pal files in your `palette-primers` folder, P
 3. Colors which appear in your layer sheets but are not present in the .pal primers will be allocated in the usual fashion.
 4. If the above conditions cannot be guaranteed, compilation will fail with an error message.
 
-Please note: palette primers make no guarantees about the ordering of colors within a given palette, nor the final ordering of palettes. For more on this, see the [Palette Overrides](#palette-overrides) section below.
+Please note: palette primers make no guarantees about the ordering of colors within a given palette, nor the final ordering of the output palettes. If you need these guarantees, see the [wiki page for the palette overrides feature.](https://github.com/grunt-lucas/porytiles/wiki/Palette-Overrides)
 
 # A Quick Example
 In the Resources directory, [you can find a small example](https://github.com/grunt-lucas/porytiles/tree/develop/Resources/Examples/palette-primers-tutorial) that demonstrates how palette primers alter the tileset compilation process. The example is a bit contrived, but it should serve to illustrate how the feature works.

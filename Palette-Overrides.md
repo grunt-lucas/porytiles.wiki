@@ -2,7 +2,6 @@
 - [Table Of Contents](#table-of-contents)
 - [Motivation](#motivation)
 - [How To Use The Feature](#how-to-use-the-feature)
-  - [A Note About Transparent And Pal Slot 0](#a-note-about-transparent-and-pal-slot-0)
 - [Case Study: Tile Sharing](#case-study-tile-sharing)
 - [Manual Palette Allocation With Overrides](#manual-palette-allocation-with-overrides)
 
@@ -16,13 +15,19 @@ You may have noticed that palette primers do not give you control over the order
 Palette overrides and palette primers are complementary features. Both will work together, and (in most cases) play nicely with Porytiles's automatic palette assigment algorithm.
 
 # How To Use The Feature
-First step: create a `palette-overrides` directory in your source folder, right along side your layer PNGs and attributes CSV. Within the `palette-overrides` directory, you can place a JASC .pal file for each output palette you want to override. E.g. if you want to override some slots in output palette one, then place a JASC .pal file called `01.pal` in your `palette-overrides` directory. A palette override JASC .pal file must have size 15, and ***must not*** include the transparent color. Porytiles handles this for you.
+First step: create a `palette-overrides` directory in your source folder, right along side your layer PNGs and attributes CSV. Within the `palette-overrides` directory, you can place a JASC .pal file for each output palette you want to override. E.g. if you want to override some slots in output palette one, then place a JASC .pal file called `01.pal` in your `palette-overrides` directory.
+
+A palette override JASC .pal file must have a declared size of 16, and ***must*** use a `-` symbol in the 0th pal slot. This is because pal slot 0 is always transparent. So we need to leave that slot open so Porytiles can place the transparent color there. You'll get an error if either your declared pal size isn't 16 or if your first pal slot isn't set to `-`. You'll also get an error if your actual pal size does not match the declared size.
+
+> [!NOTE]  
+> Porytiles accepts JASC .pal files with either CRLF or LF line-ending format. No need to worry about platform-specific line endings.
 
 Here's a simple example. Suppose you want output pal 1 in your primary tileset to contain a particular red tone in pal slot 2, and a particular green tone in pal slot 3. You don't care about the contents of any other palette slots. Create a `01.pal` file with the following contents, and place it in your `palette-overrides` folder:
 ```
 JASC-PAL
 0100
-15
+16
+-
 -
 240 20 40
 50 200 40
@@ -40,9 +45,6 @@ JASC-PAL
 -
 ```
 A `-` tells Porytiles that you don't care what it puts in that particular palette slot. After compilation, you should see that your `01.pal` in the output palettes directory contains the colors you specified at the appropriate slots!
-
-## A Note About Transparent And Pal Slot 0
-You'll notice after compilation that the output palette has size 16, and that the 0th slot is transparent. So the colors you specified in `palette-overrides/01.pal` are "shifted down" one slot in the output `palettes/01.pal`. Recall that since pal slot 0 always contains the transparent color, you don't need to specify it in your override. The 0th pal slot in your 15-slot override becomes the 1st pal slot in the 16-slot output pal. Keep this in mind when placing colors in your override. For example, if you want your DNS window color to be in pal slot 2 in the final output pal, you'll need to place it in pal slot 1 in the override, since the final output pal will contain transparent at its slot 0, thus shifting your window color down one slot.
 
 # Case Study: Tile Sharing
 Let's now look at a more complex example which showcases how you can use palette overrides to pull off a tile sharing optimization.

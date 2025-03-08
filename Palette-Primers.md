@@ -36,7 +36,7 @@ Note the `-pals-primary-override=2` and `-tiles-output-pal=true-color`, they are
 
 <img src="./Resources/palette_primers/palette_primers_tutorial_00.png">
 
-Notice that one of the door reds is duplicated. A human can look at this palette allocation and realize that it would be better if Porytiles had put all the colors in one palette, since there are less than 15 unique colors. Palette primers to the rescue! Let's create a .pal primer called `colors.pal`, which the following contents (note that palette primers ***must*** use DOS line endings, i.e. `\r\n` or CRLF):
+Notice that one of the door reds is duplicated. A human can look at this palette allocation and realize that it would be better if Porytiles had put all the colors in one palette, since there are less than 15 unique colors. Palette primers to the rescue! Let's create a .pal primer called `colors.pal`, which the following contents:
 ```
 JASC-PAL
 0100

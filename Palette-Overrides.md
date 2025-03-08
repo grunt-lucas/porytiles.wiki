@@ -17,7 +17,9 @@ Palette overrides and palette primers are complementary features. Both will work
 # How To Use The Feature
 First step: create a `palette-overrides` directory in your source folder, right along side your layer PNGs and attributes CSV. Within the `palette-overrides` directory, you can place a JASC .pal file for each output palette you want to override. E.g. if you want to override some slots in output palette one, then place a JASC .pal file called `01.pal` in your `palette-overrides` directory.
 
-A palette override JASC .pal file must have a declared size of 16, and ***must*** use a `-` symbol in the 0th pal slot. This is because pal slot 0 is always transparent. So we need to leave that slot open so Porytiles can place the transparent color there. You'll get an error if either your declared pal size isn't 16 or if your first pal slot isn't set to `-`. You'll also get an error if your actual pal size does not match the declared size.
+A palette override JASC .pal file is like any other JASC .pal file, except it allows for a special *wildcard* `-` symbol which denotes any color. You can use this symbol to tell Porytiles that you don't care what it puts at this particular slot. That slot is "open" for Porytiles's automatic palette assignment algorithm to freely use.
+
+A palette override JASC .pal file must have a declared size of 16, and ***must*** use the wildcard `-` symbol in the 0th pal slot. This is because pal slot 0 is always transparent. So we need to leave that slot open so Porytiles can place the transparent color there. You'll get an error if either your declared pal size isn't 16 or if your first pal slot isn't set to `-`. You'll also get an error if your actual pal size does not match the declared size.
 
 > [!NOTE]  
 > Porytiles accepts JASC .pal files with either CRLF or LF line-ending format. No need to worry about platform-specific line endings.
@@ -44,7 +46,7 @@ JASC-PAL
 -
 -
 ```
-A `-` tells Porytiles that you don't care what it puts in that particular palette slot. After compilation, you should see that your `01.pal` in the output palettes directory contains the colors you specified at the appropriate slots!
+After compilation, you should see that your `01.pal` in the output palettes directory contains the colors you specified at the appropriate slots!
 
 # Case Study: Tile Sharing
 Let's now look at a more complex example which showcases how you can use palette overrides to pull off a tile sharing optimization.

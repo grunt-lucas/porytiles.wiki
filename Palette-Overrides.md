@@ -11,6 +11,7 @@ You may have noticed that palette primers do not give you control over the order
 1. DNS systems which expect window lights to be in specific, fixed palette slots
 2. Forcing tile sharing, i.e. saving tile space by storing one tile that can index into multiple palettes, e.g. the vanilla Pokémart and Pokécenter roof tile
 3. Cases where you want to manually construct palettes, or re-use palettes you already created manually
+4. Fix the palette slots for your door anim colors, so they don't keep breaking as you update your tileset
 
 Palette overrides and palette primers are complementary features. Both will work together, and (in most cases) play nicely with Porytiles's automatic palette assigment algorithm.
 

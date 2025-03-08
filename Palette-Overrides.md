@@ -19,7 +19,7 @@ First step: create a `palette-overrides` directory in your source folder, right 
 
 A palette override JASC .pal file is like any other JASC .pal file, except it allows for a special *wildcard* `-` symbol which denotes any color. You can use this symbol to tell Porytiles that you don't care what it puts at this particular slot. That slot is "open" for Porytiles's automatic palette assignment algorithm to freely use.
 
-A palette override JASC .pal file must have a declared size of 16, and ***must*** use the wildcard `-` symbol in the 0th pal slot. This is because pal slot 0 is always transparent. So we need to leave that slot open so Porytiles can place the transparent color there. You'll get an error if either your declared pal size isn't 16 or if your first pal slot isn't set to `-`. You'll also get an error if your actual pal size does not match the declared size.
+A palette override JASC .pal file must have a declared size of 16, and ***must*** use the wildcard `-` symbol in the 0th pal slot. This is because pal slot 0 is always transparent. So we need to leave that slot open so Porytiles can place the transparent color there. You'll get an error if either your declared pal size isn't 16 or if your 0th pal slot isn't set to `-`. You'll also get an error if your actual pal size does not match the declared size.
 
 > [!NOTE]  
 > Porytiles accepts JASC .pal files with either CRLF or LF line-ending format. No need to worry about platform-specific line endings.

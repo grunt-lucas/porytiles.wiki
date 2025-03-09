@@ -72,6 +72,8 @@ The result of this compilation:
 
 <img src="./Resources/palette_overrides/00.png">
 
+As you can see, a lot of the building roof tiles are essentially duplicated, with a red and blue version of each. The palettes are also quite scrambled, and contain quite a bit of color duplication. We can do a lot better. If we can set the corresponding reds and blues to line up in two different palettes, we can force Porytiles to generate one tile that correctly indexes into multiple palettes, saving quite a bit of tile space.
+
 # Manual Palette Allocation With Overrides
 Palette overrides provide a way to force Porytiles to use a manual palette allocation. For example, let's assume you want to manually allocate the palettes for a pokeemerald primary tileset. First, create your `palette-overrides` directory within the Porytiles-format tileset directory. Then, copy your `00.pal` through `05.pal` into the `palette-overrides` folder. Finally, open each palette and adjust the declared size to `15` and remove the transparency color in slot 0. If your tiles are not allocatable with the palettes you've provided, you'll receive the usual error message.
 

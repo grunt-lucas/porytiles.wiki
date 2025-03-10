@@ -4,7 +4,8 @@
 - [How To Use The Feature](#how-to-use-the-feature)
 - [Case Study: Tile Sharing](#case-study-tile-sharing)
   - [Compiling Without Overrides](#compiling-without-overrides)
-  - [Setting Up Tile Sharing](#setting-up-tile-sharing)
+  - [Tile Sharing: Mathematical Definition](#tile-sharing-mathematical-definition)
+  - [Setting Up Tile Sharing: In Practice](#setting-up-tile-sharing-in-practice)
 - [Manual Palette Allocation With Overrides](#manual-palette-allocation-with-overrides)
 
 # Motivation
@@ -73,19 +74,28 @@ The result of this compilation:
 
 <img src="./Resources/palette_overrides/00.png">
 
-As you can see, a lot of the building roof tiles are essentially duplicated with a red and blue version of each. The palettes are also quite scrambled and contain quite a bit of color duplication. We can do a lot better. If we can make the corresponding reds and blues line up in two different palettes, then we can force Porytiles to generate one tile that correctly indexes into multiple palettes, saving quite a bit of tile space.
+As you can see, a lot of the building roof tiles are essentially duplicated with a red and blue version of each. The palettes are also quite scrambled and aren't grouping the colors logically. We can do a lot better. If we can make the corresponding reds and blues line up in two different palettes, then we can force Porytiles to generate one tile that correctly indexes into multiple palettes, saving quite a bit of tile space.
 
-## Setting Up Tile Sharing
+## Tile Sharing: Mathematical Definition
 
 So what exactly do we mean by "make the corresponding reds and blues line up in two different palettes?" Consider the pairs tiles marked by the matching arrows in the picture below:
 
 <img src="./Resources/palette_overrides/01.png">
 
-If you look closely, you'll notice that each tile "pair" denoted by equivalent-colored arrows looks like the same tile, just with shifted colors. That is, for each tile pair `[T1, T2]`, where both `T1` and `T2` contain `N` unique colors, each unique color `U_n` in `T1` maps to one and only one corresponding color `V_n` in `T2`. And each unique `V_n` in `T2` maps to one and only one corresponding color `U_n` in `T1`. In some cases, `U_n` and `V_n` are the same color. Other times, they're not. The point is, `U_n` and `V_n` always correspond in a given tile pair. In other words, there is a set `U` of cardinality `N` of unique colors in `T1`, and a set `V` of cardinality `N` of unique colors in `T2`. These sets `U` and `V` will become our palette overrides.
+If you look closely, you'll notice that each tile "pair" denoted by equivalent-colored arrows looks like the same tile, just with shifted colors. That is, for each tile pair `[T1, T2]`, where both `T1` and `T2` contain `N` unique colors, each unique color `U_n` in `T1` maps to one and only one corresponding color `V_n` in `T2`. And each unique `V_n` in `T2` maps to one and only one corresponding color `U_n` in `T1`. In some cases, `U_n` and `V_n` are the same color. Other times, they're not. The point is, `U_n` and `V_n` always correspond in a given tile pair.
+
+In other words, two tiles `T1` and `T2` are "sharable" when:
+
+1. There exists a set `U` of unique colors in `T1` with cardinality `N`
+2. There exists a set `V` of unique colors in `T2` with cardinality `N`
+3. The pixel-mapping function `f` that yields the `V_n` in `T2` for any `U_n` in `T1` is an *involution*
+
+To construct your palette overrides such that `T1` and `T2` share hardware tiles, you simply need to list all the colors of `U` in one palette and all the colors of `V` in another palette
 
 > [!WARNING]
-> If this condition does not hold, then you don't have a candidate for tile sharing, and overrides won't help you here.
+> If these conditions do not hold, then you don't have a candidate for tile sharing, and overrides won't help you here.
 
+## Setting Up Tile Sharing: In Practice
 Usually, the easiest way to get started is to pick some pair of tiles `T1` and `T2`, then figure out the full set `U` of unique colors in `T1` and the full set `V` of unique colors in `T2`. Then, choose a palette to use for `U` and a different palette to use for `V`. Then line up the colors in each palette such that color `U_n` and color `V_n` are in the same palette slot. For this example, we've already constructed some palettes that satisfy all these constraints. See below:
 
 `00.pal`

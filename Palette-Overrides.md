@@ -86,8 +86,8 @@ If you look closely, you'll notice that each tile "pair" denoted by equivalent-c
 
 In other words, two tiles `T1` and `T2` are "sharable" when:
 
-1. There exists a set `U` of unique colors in `T1` with cardinality `N`
-2. There exists a set `V` of unique colors in `T2` with cardinality `N`
+1. The set `U` of unique colors in `T1` has cardinality `N`
+2. The set `V` of unique colors in `T2` has cardinality `N`
 3. The pixel-mapping function `f` that yields the `V_n` in `T2` for any `U_n` in `T1` is an *involution*
 
 To construct your palette overrides such that `T1` and `T2` share hardware tiles, you simply need to list all the colors of `U` in one palette and all the colors of `V` in another palette

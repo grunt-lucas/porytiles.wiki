@@ -4,6 +4,7 @@
 - [How To Use The Feature](#how-to-use-the-feature)
 - [Case Study: Tile Sharing](#case-study-tile-sharing)
   - [Compiling Without Overrides](#compiling-without-overrides)
+  - [Setting Up Tile Sharing](#setting-up-tile-sharing)
 - [Manual Palette Allocation With Overrides](#manual-palette-allocation-with-overrides)
 
 # Motivation
@@ -73,6 +74,8 @@ The result of this compilation:
 <img src="./Resources/palette_overrides/00.png">
 
 As you can see, a lot of the building roof tiles are essentially duplicated with a red and blue version of each. The palettes are also quite scrambled and contain quite a bit of color duplication. We can do a lot better. If we can make the corresponding reds and blues line up in two different palettes, then we can force Porytiles to generate one tile that correctly indexes into multiple palettes, saving quite a bit of tile space.
+
+## Setting Up Tile Sharing
 
 So what exactly do we mean by "make the corresponding reds and blues line up in two different palettes?" Consider the pairs tiles marked by the matching arrows in the picture below:
 

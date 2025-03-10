@@ -78,12 +78,58 @@ So what exactly do we mean by "make the corresponding reds and blues line up in 
 
 <img src="./Resources/palette_overrides/01.png">
 
-If you look closely, you'll notice that each tile "pair" denoted by equivalent-colored arrows looks like the same tile, just with shifted colors. That is, for each tile pair `[T1, T2]`, where both `T1` and `T2` contain `N` unique colors, each unique color `U_n` in `T1` maps to one and only one corresponding color `V_n` in `T2`. And each unique `V_n` in `T2` maps to one and only one corresponding color `U_n` in `T1`. In some cases, `U_n` and `V_n` are the same color. Other times, they're not. The point is, `U_n` and `V_n` always correspond in a given tile pair.
+If you look closely, you'll notice that each tile "pair" denoted by equivalent-colored arrows looks like the same tile, just with shifted colors. That is, for each tile pair `[T1, T2]`, where both `T1` and `T2` contain `N` unique colors, each unique color `U_n` in `T1` maps to one and only one corresponding color `V_n` in `T2`. And each unique `V_n` in `T2` maps to one and only one corresponding color `U_n` in `T1`. In some cases, `U_n` and `V_n` are the same color. Other times, they're not. The point is, `U_n` and `V_n` always correspond in a given tile pair. In other words, there is a set `U` of cardinality `N` of unique colors in `T1`, and a set `V` of cardinality `N` of unique colors in `T2`. These sets `U` and `V` will become our palette overrides.
 
-> [!NOTE]
-> If this condition does not hold, then you don't have a candidate for tile sharing, and overrides won't help you there.
+> [!WARNING]
+> If this condition does not hold, then you don't have a candidate for tile sharing, and overrides won't help you here.
 
+Usually, the easiest way to get started is to pick some pair of tiles `T1` and `T2`, then figure out the full set `U` of unique colors in `T1` and the full set `V` of unique colors in `T2`. Then, choose a palette to use for `U` and a different palette to use for `V`. Then line up the colors in each palette such that color `U_n` and color `V_n` are in the same palette slot. For this example, we've already constructed some palettes that satisfy all these constraints. See below:
 
+`00.pal`
+```
+JASC-PAL
+0100
+16
+-
+248 184 128
+200 64 80
+232 144 112
+216 104 96
+96 96 120
+64 72 104
+216 224 232
+248 248 248
+128 128 136
+152 176 216
+184 200 224
+-
+-
+-
+-
+```
+
+`01.pal`
+```
+JASC-PAL
+0100
+16
+-
+112 184 240
+72 112 168
+96 160 216
+80 136 192
+96 96 120
+64 72 104
+216 224 232
+248 248 248
+128 128 136
+152 176 216
+184 200 224
+-
+-
+-
+-
+```
 
 # Manual Palette Allocation With Overrides
 Palette overrides provide a way to force Porytiles to use a manual palette allocation. For example, let's assume you want to manually allocate the palettes for a pokeemerald primary tileset. First, create your `palette-overrides` directory within the Porytiles-format tileset directory. Then, copy your `00.pal` through `05.pal` into the `palette-overrides` folder. Finally, open each palette and adjust the declared size to `15` and remove the transparency color in slot 0. If your tiles are not allocatable with the palettes you've provided, you'll receive the usual error message.

@@ -78,6 +78,13 @@ So what exactly do we mean by "make the corresponding reds and blues line up in 
 
 <img src="./Resources/palette_overrides/01.png">
 
+If you look closely, you'll notice that each tile "pair" denoted by equivalent-colored arrows looks like the same tile, just with shifted colors. That is, for each tile pair `[T1, T2]`, where both `T1` and `T2` contain `N` unique colors, each unique color `U_n` in `T1` maps to one and only one corresponding color `V_n` in `T2`. And each unique `V_n` in `T2` maps to one and only one corresponding color `U_n` in `T1`. In some cases, `U_n` and `V_n` are the same color. Other times, they're not. The point is, `U_n` and `V_n` always correspond in a given tile pair.
+
+> [!NOTE]
+> If this condition does not hold, then you don't have a candidate for tile sharing, and overrides won't help you there.
+
+
+
 # Manual Palette Allocation With Overrides
 Palette overrides provide a way to force Porytiles to use a manual palette allocation. For example, let's assume you want to manually allocate the palettes for a pokeemerald primary tileset. First, create your `palette-overrides` directory within the Porytiles-format tileset directory. Then, copy your `00.pal` through `05.pal` into the `palette-overrides` folder. Finally, open each palette and adjust the declared size to `15` and remove the transparency color in slot 0. If your tiles are not allocatable with the palettes you've provided, you'll receive the usual error message.
 

@@ -92,6 +92,8 @@ In other words, two tiles `T1` and `T2` are "sharable" when:
 
 To construct your palette overrides such that `T1` and `T2` share hardware tiles, you simply need to list all the colors of `U` in one palette and all the colors of `V` in another palette
 
+**TODO : revamp this whole explanation**
+
 > [!WARNING]
 > If these conditions do not hold, then you don't have a candidate for tile sharing, and overrides won't help you here.
 
@@ -143,6 +145,8 @@ JASC-PAL
 -
 -
 ```
+
+We did a bit of work behind the scenes to put these pals together, but if you inspect them closely you'll see how they make sense. The first four colors in each are the corresponding reds and blues. You'll notice the rest of the colors are identical. These are the various greys that are shared between the mart and center tiles.
 
 # Manual Palette Allocation With Overrides
 Palette overrides provide a way to force Porytiles to use a manual palette allocation. For example, let's assume you want to manually allocate the palettes for a pokeemerald primary tileset. First, create your `palette-overrides` directory within the Porytiles-format tileset directory. Then, copy your `00.pal` through `05.pal` into the `palette-overrides` folder. Finally, open each palette and adjust the declared size to `15` and remove the transparency color in slot 0. If your tiles are not allocatable with the palettes you've provided, you'll receive the usual error message.

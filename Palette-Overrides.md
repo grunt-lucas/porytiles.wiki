@@ -6,6 +6,7 @@
   - [Compiling Without Overrides](#compiling-without-overrides)
   - [Tile Sharing: Mathematical Definition](#tile-sharing-mathematical-definition)
   - [Setting Up Tile Sharing: In Practice](#setting-up-tile-sharing-in-practice)
+  - [Tile Sharing Across Tileset Boundaries](#tile-sharing-across-tileset-boundaries)
 - [Manual Palette Allocation With Overrides](#manual-palette-allocation-with-overrides)
 
 # Motivation
@@ -146,7 +147,46 @@ JASC-PAL
 -
 ```
 
-We did a bit of work behind the scenes to put these pals together, but if you inspect them closely you'll see how they make sense. The first four colors in each are the corresponding reds and blues. You'll notice the rest of the colors are identical. These are the various greys that are shared between the mart and center tiles.
+We did a bit of work behind the scenes to put these pals together, but if you inspect them closely you'll see how they make sense. The first four colors in each are the corresponding reds and blues. You'll notice the rest of the colors are identical. These are the various greys that are shared between the mart and center tiles. Finally, let's create a `02.pal` for the tree greens. You'll see why this is important later:
+
+`02.pal`
+```
+JASC-PAL
+0100
+16
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+56 136 48
+176 248 128
+56 80 0
+128 192 96
+```
+
+Take these three palettes and place them in your `palette-overrides` directory. Now compile again:
+
+```
+porytiles compile-primary -Wall -tiles-output-pal=true-color -pals-primary-override=3 -o with-compiled ./Resources/Examples/palette-overrides-tutorial/primary-with ./Resources/Examples/metatile_behaviors.h
+```
+
+The result of this compilation:
+
+<img src="./Resources/palette_overrides/02.png">
+
+Notice how many fewer tiles we're using now! You can also see the palettes are "lined-up" in such a way that corresponding colors use the same slot. Great!
+
+## Tile Sharing Across Tileset Boundaries
+
+**TODO**
 
 # Manual Palette Allocation With Overrides
 Palette overrides provide a way to force Porytiles to use a manual palette allocation. For example, let's assume you want to manually allocate the palettes for a pokeemerald primary tileset. First, create your `palette-overrides` directory within the Porytiles-format tileset directory. Then, copy your `00.pal` through `05.pal` into the `palette-overrides` folder. Finally, open each palette and adjust the declared size to `15` and remove the transparency color in slot 0. If your tiles are not allocatable with the palettes you've provided, you'll receive the usual error message.

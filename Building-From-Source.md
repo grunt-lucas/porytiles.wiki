@@ -17,9 +17,9 @@ CXX=g++ cmake -B build -DCMAKE_BUILD_TYPE=Release
 cd build
 cmake --build .
 cd ..
-./build/Porytiles-0.x/tests/Porytiles0xTestSuite
+./build/Porytiles/tests/Porytiles0xTestSuite
 # if those tests pass, you're all set, then just do
-sudo cp build/Porytiles-0.x/cli/porytiles /usr/local/bin
+sudo cp build/Porytiles/cli/porytiles /usr/local/bin
 ```
 
 # MacOS Arm64
@@ -34,9 +34,9 @@ CXX=/opt/homebrew/opt/llvm/bin/clang++ cmake -B build -DCMAKE_BUILD_TYPE=Release
 cd build
 cmake --build .
 cd ..
-./build/Porytiles-0.x/tests/Porytiles0xTestSuite
+./build/Porytiles/tests/Porytiles0xTestSuite
 # if those tests pass, you're all set, then just do
-sudo cp build/Porytiles-0.x/cli/porytiles /usr/local/bin
+sudo cp build/Porytiles/cli/porytiles /usr/local/bin
 ```
 
 # MacOS Amd64
@@ -51,9 +51,9 @@ CXX=/usr/local/opt/llvm/bin/clang++ cmake -B build -DCMAKE_BUILD_TYPE=Release
 cd build
 cmake --build .
 cd ..
-./build/Porytiles-0.x/tests/Porytiles0xTestSuite
+./build/Porytiles/tests/Porytiles0xTestSuite
 # if those tests pass, you're all set, then just do
-sudo cp build/Porytiles-0.x/cli/porytiles /usr/local/bin
+sudo cp build/Porytiles/cli/porytiles /usr/local/bin
 ```
 
 A note on building with GNU GCC on MacOS:
@@ -69,4 +69,4 @@ string(REPLACE "-isysroot;" "" CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES "${CMAKE_C
 ```
 
 # Windows
-Unfortunately, Porytiles does not support pure Windows at this time. If you are on a Windows machine, I recommend setting up WSL2 to run Porytiles. Once you have WSL2 set up, you can follow the [Linux And WSL2](#linux-and-wsl2) instructions above. Alternatively, you could try MSVC or MinGW. I have heard that MinGW can compile Porytiles with a little massaging, but I have not tried MSVC. I don't have plans to support Porytiles 0.x compilation on pure Windows, since Porytiles 1.x in Go should work on Windows out of the box.
+Unfortunately, Porytiles does not support pure Windows at this time. If you are on a Windows machine, I recommend setting up WSL2 to run Porytiles. Once you have WSL2 set up, you can follow the [Linux And WSL2](#linux-and-wsl2) instructions above. Alternatively, you could try MSVC or MinGW. I have heard that MinGW can compile Porytiles with a little massaging, but I have not tried MSVC. I don't have plans to support Porytiles compilation on pure Windows, since Porytiles 1.x in Go should work on Windows out of the box.

@@ -77,13 +77,23 @@ The result of this compilation:
 
 As you can see, a lot of the building roof tiles are essentially duplicated with a red and blue version of each. The palettes are also quite scrambled and aren't grouping the colors logically. We can do a lot better. If we can make the corresponding reds and blues line up in two different palettes, then we can force Porytiles to generate one tile that correctly indexes into multiple palettes, saving quite a bit of tile space.
 
-## Tile Sharing: Mathematical Definition
-
 So what exactly do we mean by "make the corresponding reds and blues line up in two different palettes?" Consider the pairs tiles marked by the matching arrows in the picture below:
 
 <img src="./Resources/palette_overrides/01.png">
 
-If you look closely, you'll notice that each tile "pair" denoted by equivalent-colored arrows looks like the same tile, just with shifted colors. That is, for each tile pair `[T1, T2]`, where both `T1` and `T2` contain `N` unique colors, each unique color `U_n` in `T1` maps to one and only one corresponding color `V_n` in `T2`. And each unique `V_n` in `T2` maps to one and only one corresponding color `U_n` in `T1`. In some cases, `U_n` and `V_n` are the same color. Other times, they're not. The point is, `U_n` and `V_n` always correspond in a given tile pair.
+If you look closely, you'll notice that each tile "pair" denoted by equivalent-colored arrows looks like the same tile, just with shifted colors.
+
+## Tile Sharing: Mathematical Definition
+> [!WARNING]
+> This section is under construction and I am not entirely sure this is correct. Feel free to skip or suggest edits.
+
+*You can skip to the next section if you don't care about precise definitions or if you find this section confusing.*
+
+That is, for each tile pair `[T1, T2]`, where both `T1` and `T2` contain `N` unique colors, each unique color `u` in `T1` "corresponds" to one and only one color `v` in `T2`. Inversely, each unique `v` in `T2` "corresponds" to one and only one color `u` in `T1`. In some cases, `u` and `v` are the same color. Other times, they're not. The point is, `u` and `v` always "correspond" in a given tile pair.
+
+What do we mean by "corresponds?" For a `u` in `T1`, mark down each pixel which contains color `u`. Then, look at these same pixels in `T2`. Create a set of all the colors contained at those pixels in `T2`. If that set has cardinality one, then we can say that `u` in `T1` "corresponds" to one and only one color `v` in `T2`.
+
+If there is correspondence for all `u` in `T1`
 
 In other words, two tiles `T1` and `T2` are "sharable" when:
 
@@ -91,15 +101,10 @@ In other words, two tiles `T1` and `T2` are "sharable" when:
 2. The set `V` of unique colors in `T2` has cardinality `N`
 3. The pixel-mapping function `f` that yields the `V_n` in `T2` for any `U_n` in `T1` is an *involution*
 
-To construct your palette overrides such that `T1` and `T2` share hardware tiles, you simply need to list all the colors of `U` in one palette and all the colors of `V` in another palette
-
-**TODO : revamp this whole explanation**
-
-> [!WARNING]
-> If these conditions do not hold, then you don't have a candidate for tile sharing, and overrides won't help you here.
+To construct your palette overrides such that `T1` and `T2` share hardware tiles, you simply need to list all the colors of `U` in one palette and all the colors of `V` in another palette. As long as `U_n` and `V_n` are placed in the same palette slot, you should be OK.
 
 ## Setting Up Tile Sharing: In Practice
-Usually, the easiest way to get started is to pick some pair of tiles `T1` and `T2`, then figure out the full set `U` of unique colors in `T1` and the full set `V` of unique colors in `T2`. Then, choose a palette to use for `U` and a different palette to use for `V`. Then line up the colors in each palette such that color `U_n` and color `V_n` are in the same palette slot. For this example, we've already constructed some palettes that satisfy all these constraints. See below:
+Usually, the easiest way to get started is to pick some pair of tiles `T1` and `T2`, then figure out the full set `U` of unique colors in `T1` and the full set `V` of unique colors in `T2`. Then, choose a palette to use for `U` and a different palette to use for `V`. Then line up the colors in each palette such that corresponding colors `u` and `v` are in the same palette slot. For this example, we've already constructed some palettes that satisfy all these constraints. See below:
 
 `00.pal`
 ```
@@ -186,7 +191,27 @@ Notice how many fewer tiles we're using now! You can also see the palettes are "
 
 ## Tile Sharing Across Tileset Boundaries
 
-**TODO**
+You can also use palette overrides to force tile sharing across a primary-secondary tileset boundary. It works the same way as before. The `Resources/Examples/palette-overrides-tutorial` has a couple example secondaries to try. If you take a look, you'll notice that the secondary contains the same tree as the primary, just with differently shaded greens. Let's first try compiling without overrides and see what happens:
+
+```
+porytiles compile-secondary -Wall -tiles-output-pal=true-color -pals-primary-override=3 -pals-total-override=6 -o without-compiled-2 ./Resources/Examples/palette-overrides-tutorial/secondary-without ./Resources/Examples/palette-overrides-tutorial/primary-with ./Resources/Examples/metatile_behaviors.h
+```
+
+The result of this compilation is below. Circled in red are the secondary tree tiles and colors. You'll notice, circled in blue, the tree colors from the primary set (that we overrode into the last primary palette). Since the primary tree colors aren't properly aligned with the secondary ones, Porytiles is forced to create tiles in the secondary set for the secondary-colored tree:
+
+<img src="./Resources/palette_overrides/03.png">
+
+Let's fix this. Check out the `Resources/Examples/palette-overrides-tutorial/secondary-with/palette-overrides` folder to see how we laid out the overrides. As a bonus, you'll notice we also set up the flower colors so that Porytiles can combine those red and purple secondary flowers. Now compile again with the updated tileset:
+
+```
+porytiles compile-secondary -Wall -tiles-output-pal=true-color -pals-primary-override=3 -pals-total-override=6 -o with-compiled-2 ./Resources/Examples/palette-overrides-tutorial/secondary-with ./Resources/Examples/palette-overrides-tutorial/primary-with ./Resources/Examples/metatile_behaviors.h
+```
+
+The result:
+
+<img src="./Resources/palette_overrides/04.png">
+
+Notice how the palettes are now better aligned, and Porytiles was able to consolidate quite a few tiles. Very cool!
 
 # Manual Palette Allocation With Overrides
 Palette overrides provide a way to force Porytiles to use a manual palette allocation. For example, let's assume you want to manually allocate the palettes for a pokeemerald primary tileset. First, create your `palette-overrides` directory within the Porytiles-format tileset directory. Then, copy your `00.pal` through `05.pal` into the `palette-overrides` folder. Finally, open each palette and adjust the declared size to `15` and remove the transparency color in slot 0. If your tiles are not allocatable with the palettes you've provided, you'll receive the usual error message.

@@ -61,9 +61,9 @@ In the Resources directory, [you can find a small primary set example](https://g
 
 Let's walk through compilation and see what happens. The tileset bottom, middle, and top layers look like this:
 
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Examples/palette-overrides-tutorial/primary/bottom.png" width="800">
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Examples/palette-overrides-tutorial/primary/middle.png" width="800">
-<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Examples/palette-overrides-tutorial/primary/top.png" width="800">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Examples/palette-overrides-tutorial/primary-without/bottom.png" width="800">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Examples/palette-overrides-tutorial/primary-without/middle.png" width="800">
+<img src="https://github.com/grunt-lucas/porytiles/blob/develop/Resources/Examples/palette-overrides-tutorial/primary-without/top.png" width="800">
 
 First, we'll compile without the overrides. Note that we have explicitly overriden the primary palette count to 3. This is crucial for understanding the example.
 

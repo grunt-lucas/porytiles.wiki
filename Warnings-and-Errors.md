@@ -61,7 +61,7 @@ Warning options on the command line follow some simple precedence rules. Higher 
 1. `-Wnone`
    1. This option will supersede any other supplied warning option. If `-Wnone` is suppled anywhere on the command-line, all warnings will be disabled regardless of any other supplied warning options.
 2. `-Werror` / `-Werror=some-warning`
-   1. The next highest priority is `-Werror` and family. This means that specifying both `-Wsome-warning` and `-Werror=some-warning` on the same command line will always result in `some-warning` generating an error, no matter in which order these two options were supplied.
+   1. The next highest priority is `-Werror` and family. This means that specifying both `-Wsome-warning` and `-Werror=some-warning` on the same command line will always result in `some-warning` generating an error, no matter in which order these two options were supplied. Please note that a bare `-Werror` by itself will not actually enable any warnings/errors. Rather, it will upgrade any already-enabled warnings to errors. `-Werror` is most commonly used in conjuction with `-Wall`, like this: `-Wall -Werror`, which means "enable all warnings as errors."
 3. `-Wsome-warning`
    1. `-Wsome-warning` takes priority only over `-Wall`. This is useful because you may want to enable all warnings, and then specifically disable a particular warning like: `-Wall -Wno-some-warning` or `-Wno-some-warning -Wall`
 4. `-Wall`

@@ -39,7 +39,7 @@ porytiles compile-primary -o <ignored_for_now> pokeemerald/porytiles/my-tileset/
 ```
 
 ## Porymap-Format / Compiled Tileset
-A Porymap-format and a compiled tileset are interchangabl terms for the same thing. A compiled tileset is what you get as output when you run Porytiles. It has the following structure:
+A Porymap-format and a compiled tileset are interchangable terms for the same thing. A compiled tileset is what you get as output when you run Porytiles. It has the following structure:
 ```
 pokeemerald/data/tilesets/primary/my-tileset-compiled/
 |--- tiles.png

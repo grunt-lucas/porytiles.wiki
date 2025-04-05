@@ -22,9 +22,6 @@ This page covers the command line semantics of the various warning options, as w
     - [`-Wmissing-attributes-csv`](#-wmissing-attributes-csv)
     - [`-Wunused-attribute`](#-wunused-attribute)
     - [`-Wtransparency-collapse`](#-wtransparency-collapse)
-    - [`-Wassign-cache-override`](#-wassign-cache-override)
-    - [`-Winvalid-assign-cache`](#-winvalid-assign-cache)
-    - [`-Wmissing-assign-cache`](#-wmissing-assign-cache)
     - [`-Wunused-manual-pal-color`](#-wunused-manual-pal-color)
   - [Decompilation Warnings](#decompilation-warnings)
     - [`-Wtile-index-out-of-range`](#-wtile-index-out-of-range)
@@ -96,15 +93,6 @@ This warning alerts you when `attributes.csv` specifies an attribute for a metat
 
 ### `-Wtransparency-collapse`
 As noted in the description for [`-Wcolor-precision-loss`](#-wcolor-precision-loss), the GBA uses BGR15 colors while Porytiles input tile assets use 32 bit RGBA. This warning is like [`-Wcolor-precision-loss`](#-wcolor-precision-loss), except that it notifies you when a non-transparent RGBA color in the input tile assets will collapse to the transparent BGR15 color. For example, the default Porytiles transparent color is set to `RGBA=255,0,255`, which translates to `BGR15=248,0,248` when precision loss is accounted for. This means that if you use e.g. `RGBA=250,0,250` in the input tile assets, it will collapse to the transparent color upon compilation. This warning will alert you to the collapse, which was probably unintentional. Defaults to off.
-
-### `-Wassign-cache-override`
-This warning alerts you when there is an `assign.cache` file present for the current input tile assets, but you have also provided an explicit command line override. In this case, Porytiles will ignore `assign.cache` entirely and use the provided override, with default values for the other compile parameters. Defaults to off.
-
-### `-Winvalid-assign-cache`
-This warning alerts you when the compile settings cached in `assign.cache` fail to successfully build the tile assets. In this case, Porytiles will re-run the assignment parameter search matrix. Defaults to off.
-
-### `-Wmissing-assign-cache`
-This warning alerts you when there is no `assign.cache` file present, i.e. there are no cached compilation settings. In this case, Porytiles will run the assignment parameter search matrix. Defaults to off.
 
 ### `-Wunused-manual-pal-color`
 This warning alerts you when there is a color present in one of your palette primers or palette overrides that is not present in your layer PNGs or anim PNGs. Leaving unused colors in your primers or overrides wastes palette slots and makes it more difficult for Porytiles to automatically assign your palettes.

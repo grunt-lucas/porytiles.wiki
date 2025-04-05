@@ -35,7 +35,7 @@ pokeemerald/porytiles/my-tileset/
 
 This is the tileset that you feed into Porytiles when you run a command like this:
 ```
-porytiles compile-primary ... pokeemerald/porytiles/my-tileset/ ...
+porytiles compile-primary ... pokeemerald/porytiles/my-tileset ...
 ```
 
 ## Porymap-Format / Compiled Tileset

@@ -17,7 +17,6 @@ This page covers the command line semantics of the various warning options, as w
     - [`-Wcolor-precision-loss`](#-wcolor-precision-loss)
     - [`-Wkey-frame-no-matching-tile`](#-wkey-frame-no-matching-tile)
     - [`-Wkey-frame-missing-colors`](#-wkey-frame-missing-colors)
-    - [`-Wused-true-color-mode`](#-wused-true-color-mode)
     - [`-Wattribute-format-mismatch`](#-wattribute-format-mismatch)
     - [`-Wmissing-attributes-csv`](#-wmissing-attributes-csv)
     - [`-Wunused-attribute`](#-wunused-attribute)
@@ -78,9 +77,6 @@ The animation frame specified in `key.png`, for a given animation, should be use
 
 ### `-Wkey-frame-missing-colors`
 This warning alerts you when a subtile in an animation key frame does not contain all colors used across the rest of that subtile's animation frames. In some cases, this can lead to [the issue described here.](https://github.com/grunt-lucas/porytiles/issues/60) For backwards compatibilty reasons, the key frame missing color detection functionality defaults to the warning level. However, it's recommended that you enable it as an error via `-Werror=key-frame-missing-colors` for future compilations, since proper key frame coloring will prevent footguns related to [Issue #60.](https://github.com/grunt-lucas/porytiles/issues/60) Defaults to on.
-
-### `-Wused-true-color-mode`
-Porytiles provides an option (`-tiles-output-pal=true-color`) to output `tiles.png` using a special 8bpp format. This format preserves the actual colors of your tiles (as opposed to the greyscale format used by the vanilla tilesets) while remaining compatible with the `pokeemerald` engine. For Porymap versions *older than* 5.2.0, this `tiles.png` format was not supported. As of Porymap 5.2.0, this format is now supported. If you specified `true-color` mode, this warning alerts you that you must have Porymap 5.2.0 or greater. In a future Porytiles release, `true-color` mode will become the default. Defaults to on.
 
 ### `-Wattribute-format-mismatch`
 This warning alerts you when the attributes specified in the header of `attributes.csv` do not match the target base game. Base games `pokeemerald`/`pokeruby` and `pokefirered` have different attribute formats. Specifically, `pokefirered` metatiles contain the same `id` and `behavior` attributes as `pokeemerald`/`pokeruby`, but they additionally contain `terrain_type` and `encounter_type` attributes. This warning will display if `attributes.csv` is missing these extra attributes while the target base game is set to `pokefirered`. It will also display if you specify fields beyond `id` and `behavior` for target base games `pokeemerald`/`pokeruby`. Defaults to off.

@@ -35,7 +35,7 @@ pokeemerald/porytiles/my-tileset/
 
 This is the tileset that you feed into Porytiles when you run a command like this:
 ```
-porytiles compile-primary -o <ignored_for_now> pokeemerald/porytiles/my-tileset/ pokeemerald/include/constants/metatile_behaviors.h
+porytiles compile-primary ... pokeemerald/porytiles/my-tileset/ ...
 ```
 
 ## Porymap-Format / Compiled Tileset
@@ -57,5 +57,5 @@ pokeemerald/data/tilesets/primary/my-tileset-compiled/
 
 This is the tileset that Porytiles writes to your selected output location (usually specified with the -o flag), e.g.
 ```
-porytiles compile-primary -o pokeemerald/data/tilesets/primary/my-tileset-compiled pokeemerald/porytiles/my-tileset/ pokeemerald/include/constants/metatile_behaviors.h
+porytiles compile-primary ... -o pokeemerald/data/tilesets/primary/my-tileset-compiled ...
 ```

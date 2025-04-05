@@ -20,7 +20,7 @@
 I agree it's a bit confusing. There are multiple terms floating around that mean the same thing. Let's define our terms to clear things up.
 
 ## Porytiles-Format / Decompiled Tileset
-A Porytiles-format tileset and a decompiled tileset are interchangable terms for the same thing. A decompiled tileset is what you feed into Porytiles as input. It has the following structure:
+A Porytiles-format tileset and a decompiled tileset are interchangable terms for the same thing. A decompiled tileset is what you feed into Porytiles as input. It has the following basic structure:
 ```
 pokeemerald/porytiles/my-tileset/
 |--- bottom.png
@@ -31,7 +31,9 @@ pokeemerald/porytiles/my-tileset/
 |------|--- 00.png
 |------|--- 01.png
 |------|--- ...
+|--- ...
 ```
+(Advanced users will note that you might also provide an `attributes.csv`, `palette-overrides` directory, etc.)
 
 This is the tileset that you feed into Porytiles when you run a command like this:
 ```
@@ -39,7 +41,7 @@ porytiles compile-primary ... pokeemerald/porytiles/my-tileset ...
 ```
 
 ## Porymap-Format / Compiled Tileset
-A Porymap-format and a compiled tileset are interchangable terms for the same thing. A compiled tileset is what you get as output when you run Porytiles. It has the following structure:
+A Porymap-format and a compiled tileset are interchangable terms for the same thing. A compiled tileset is what you get as output when you run Porytiles. It has the following basic structure:
 ```
 pokeemerald/data/tilesets/primary/my-tileset-compiled/
 |--- tiles.png
@@ -55,7 +57,7 @@ pokeemerald/data/tilesets/primary/my-tileset-compiled/
 |------|--- ...
 ```
 
-This is the tileset that Porytiles writes to your selected output location (usually specified with the -o flag), e.g.
+This is the tileset that Porytiles writes to your selected output location (usually specified with the `-o` flag), e.g.
 ```
 porytiles compile-primary ... -o pokeemerald/data/tilesets/primary/my-tileset-compiled ...
 ```

@@ -1,8 +1,8 @@
 # Table Of Contents
 - [Table Of Contents](#table-of-contents)
 - [Homebrew](#homebrew)
-- [APT](#apt)
   - [Install](#install)
+- [APT](#apt)
 - [Manual Installation](#manual-installation)
   - [Downloading The Release](#downloading-the-release)
     - [Linux And WSL2](#linux-and-wsl2)
@@ -23,10 +23,6 @@ There are bottles for:
 If you're a WSL user, you can still use Homebrew!
 Check [the documentation here](https://docs.brew.sh/Homebrew-on-Linux) for more information.
 
-# APT
-Porytiles is not yet available as an `apt` PPA,
-but I am planning to look into this in the future.
-
 ## Install
 Set up the Porytiles Homebrew tap via:
 ```
@@ -43,6 +39,10 @@ you can use the standard Homebrew flow:
 ```
 brew update && brew upgrade porytiles
 ```
+
+# APT
+Porytiles is not yet available as an `apt` PPA,
+but I am planning to look into this in the future.
 
 # Manual Installation
 If you don't have `brew` or don't want to install it,

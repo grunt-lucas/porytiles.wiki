@@ -20,7 +20,7 @@ There are bottles for:
 + macOS amd64
 + macOS arm64
 
-If you're a WSL user, you can still use Homebrew!
+If you're a WSL or Linux user, you can use Homebrew. It's easy!
 Check [the documentation here](https://docs.brew.sh/Homebrew-on-Linux) for more information.
 
 ## Install

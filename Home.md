@@ -2,7 +2,7 @@ Welcome to Porytiles! This wiki can answer any questions you may have about Pory
 
 An official video tutorial series is coming soon: in the meantime, [check out these tutorial videos from one of our community members.](https://www.youtube.com/playlist?list=PLuyjFojPxF7-O5o_mS6uTBtyYcuyFf_Ce)
 
-Official project documentation [is here.](https://grunt-lucas.github.io/porytiles)
+Official documentation for the Porytiles2 codebase [is here.](https://grunt-lucas.github.io/porytiles) Porytiles2 is a WIP - I'll share more info in the coming months as I make progress.
 
 Before using Porytiles, I always recommend that hackers familiarize themselves with the tile insertion process. If you understand the process Porytiles is automating, you'll have a much easier time troubleshooting when things don't work. [This PokéCommunity tutorial](https://www.pokecommunity.com/threads/tile-inserting-animating-tutorial.422362/) is a classic -- I recommend that you read it, understand it, and try manually inserting a very basic tileset using the techniques described therein.
 

@@ -25,6 +25,7 @@ This page covers the command line semantics of the various warning options, as w
   - [Decompilation Warnings](#decompilation-warnings)
     - [`-Wtile-index-out-of-range`](#-wtile-index-out-of-range)
     - [`-Wpalette-index-out-of-range`](#-wpalette-index-out-of-range)
+    - [`-Wattribute-out-of-range`](#-wattribute-out-of-range)
 
 # Warning Options
 ### `-Wsome-warning`
@@ -105,3 +106,6 @@ This warning alerts you when one of the input metatile entries contains a tile i
 
 ### `-Wpalette-index-out-of-range`
 Similar to the `-Wtile-index-out-of-range` warning above, but triggers when the palette index is out of range. By default, Porytiles will substitute palette index 0 and continue decompilation. Defaults to off.
+
+### `-Wattribute-out-of-range`
+Similar to the `-Wtile-index-out-of-range` warning above, but triggers when one of the attribute integer values out of range. By default, Porytiles will substitute value 0 and continue decompilation. Value 0 for `LayerType` corresponds to `Normal`. Value 0 for `TerrainType` corresponds to `Normal`. Value 0 for `EncounterType` corresponds to `None`. Defaults to off.

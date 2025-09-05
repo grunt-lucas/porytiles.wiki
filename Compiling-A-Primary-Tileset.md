@@ -40,7 +40,7 @@ With that caveat out of the way, here's what I came up with for `bottom.png`, `m
 ![top.png](./Resources/compiling_a_primary_tileset/primary_tutorial_png_04.png)
 
 # Creating The Tileset In Porymap
-Before we compile our tileset, we've got a couple more things to handle. First, let's create a tileset and map in Porymap to use for testing. Go ahead and open your `pokeemerald` project in Porymap. In Porymap's menu bar, select `Tools -> New Tileset`. Create a primary set called `PorytilesPrimaryTutorial`. In Porymap's leftside panel, right click one of the map groups and create a new map called `PorytilesTutorialMap`. For this map's primary tileset, select `gTileset_PorytilesPrimaryTutorial`. Then save the map. Your Porymap window should look something like this, since the tileset is still empty:
+Before we compile our tileset, we've got a couple more things to handle. First, let's create a tileset and map in Porymap to use for testing. Go ahead and open your `pokeemerald` project in Porymap. In Porymap's menu bar, select `File -> New Tileset`. Create a primary set called `PorytilesPrimaryTutorial`. In Porymap's leftside panel, right click one of the map groups and create a new map called `PorytilesTutorialMap`. For this map's primary tileset, select `gTileset_PorytilesPrimaryTutorial`. Then save the map. Your Porymap window should look something like this, since the tileset is still empty:
 
 ![Porymap with the blank tileset](./Resources/compiling_a_primary_tileset/primary_tutorial_png_05.png)
 

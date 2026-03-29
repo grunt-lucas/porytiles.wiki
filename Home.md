@@ -1,6 +1,6 @@
 Welcome to Porytiles! This wiki can answer any questions you may have about Porytiles. If you have further inquiries, you can find me as `grunt-lucas` on the `pret` and `RH Hideout` Discord servers.
 
-An official video tutorial series is coming soon: in the meantime, [check out these tutorial videos from one of our community members.](https://www.youtube.com/playlist?list=PLuyjFojPxF7-O5o_mS6uTBtyYcuyFf_Ce)
+[To get started quickly, check out these tutorial videos from a community member.](https://www.youtube.com/playlist?list=PLuyjFojPxF7-O5o_mS6uTBtyYcuyFf_Ce)
 
 Official documentation for the Porytiles2 codebase [is here.](https://grunt-lucas.github.io/porytiles) Porytiles2 is a WIP - I'll share more info in the coming months as I make progress.
 

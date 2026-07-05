@@ -1,4 +1,4 @@
-_Note: this tutorial assumes that the `porytiles` executable exists on your system path. It also assumes your `pokeemerald` project is stored at the `$HOME` location. If your executable or project lives elsewhere, you'll need to change those paths in the commands below._
+_Note: this tutorial assumes that the `porytiles-legacy` executable exists on your system path. It also assumes your `pokeemerald` project is stored at the `$HOME` location. If your executable or project lives elsewhere, you'll need to change those paths in the commands below._
 
 # Table Of Contents
 - [Table Of Contents](#table-of-contents)
@@ -68,7 +68,7 @@ For more information on metatile attributes, [check out this wiki page.](https:/
 Ok! We're finally ready to compile our tileset. Run the following command:
 
 ```
-porytiles compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/porytiles-primary-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
+porytiles-legacy compile-primary -dual-layer -Wall -o $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/porytiles-primary-tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
 ```
 **Note that if your project is using triple layer tiles, simply omit the `-dual-layer` flag.**
 

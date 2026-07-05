@@ -68,7 +68,7 @@ Let's walk through compilation and see what happens. The tileset bottom, middle,
 First, we'll compile without the overrides. Note that we have explicitly overriden the primary palette count to 3. This is crucial for understanding the example.
 
 ```
-porytiles compile-primary -Wall -tiles-output-pal=true-color -pals-primary-override=3 -o without-compiled ./Resources/Examples/palette-overrides-tutorial/primary-without ./Resources/Examples/metatile_behaviors.h
+porytiles-legacy compile-primary -Wall -tiles-output-pal=true-color -pals-primary-override=3 -o without-compiled ./Resources/Examples/palette-overrides-tutorial/primary-without ./Resources/Examples/metatile_behaviors.h
 ```
 
 The result of this compilation:
@@ -180,7 +180,7 @@ JASC-PAL
 Take these three palettes and place them in your `palette-overrides` directory. Now compile again:
 
 ```
-porytiles compile-primary -Wall -tiles-output-pal=true-color -pals-primary-override=3 -o with-compiled ./Resources/Examples/palette-overrides-tutorial/primary-with ./Resources/Examples/metatile_behaviors.h
+porytiles-legacy compile-primary -Wall -tiles-output-pal=true-color -pals-primary-override=3 -o with-compiled ./Resources/Examples/palette-overrides-tutorial/primary-with ./Resources/Examples/metatile_behaviors.h
 ```
 
 The result of this compilation:
@@ -194,7 +194,7 @@ Notice how many fewer tiles we're using now! You can also see the palettes are "
 You can also use palette overrides to force tile sharing across a primary-secondary tileset boundary. It works the same way as before. The `Resources/Examples/palette-overrides-tutorial` has a couple example secondaries to try. If you take a look, you'll notice that the secondary contains the same tree as the primary, just with differently shaded greens. Let's first try compiling without overrides and see what happens:
 
 ```
-porytiles compile-secondary -Wall -tiles-output-pal=true-color -pals-primary-override=3 -pals-total-override=6 -o without-compiled-2 ./Resources/Examples/palette-overrides-tutorial/secondary-without ./Resources/Examples/palette-overrides-tutorial/primary-with ./Resources/Examples/metatile_behaviors.h
+porytiles-legacy compile-secondary -Wall -tiles-output-pal=true-color -pals-primary-override=3 -pals-total-override=6 -o without-compiled-2 ./Resources/Examples/palette-overrides-tutorial/secondary-without ./Resources/Examples/palette-overrides-tutorial/primary-with ./Resources/Examples/metatile_behaviors.h
 ```
 
 The result of this compilation is below. Circled in red are the secondary tree tiles and colors. You'll notice, circled in blue, the tree colors from the primary set (that we overrode into the last primary palette). Since the primary tree colors aren't properly aligned with the secondary ones, Porytiles is forced to create tiles in the secondary set for the secondary-colored tree:
@@ -204,7 +204,7 @@ The result of this compilation is below. Circled in red are the secondary tree t
 Let's fix this. Check out the `Resources/Examples/palette-overrides-tutorial/secondary-with/palette-overrides` folder to see how we laid out the overrides. As a bonus, you'll notice we also set up the flower colors so that Porytiles can combine those red and purple secondary flowers. Now compile again with the updated tileset:
 
 ```
-porytiles compile-secondary -Wall -tiles-output-pal=true-color -pals-primary-override=3 -pals-total-override=6 -o with-compiled-2 ./Resources/Examples/palette-overrides-tutorial/secondary-with ./Resources/Examples/palette-overrides-tutorial/primary-with ./Resources/Examples/metatile_behaviors.h
+porytiles-legacy compile-secondary -Wall -tiles-output-pal=true-color -pals-primary-override=3 -pals-total-override=6 -o with-compiled-2 ./Resources/Examples/palette-overrides-tutorial/secondary-with ./Resources/Examples/palette-overrides-tutorial/primary-with ./Resources/Examples/metatile_behaviors.h
 ```
 
 The result:

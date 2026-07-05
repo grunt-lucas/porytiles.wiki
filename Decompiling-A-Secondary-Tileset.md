@@ -1,4 +1,4 @@
-_Note: this tutorial assumes that the `porytiles` executable exists on your system path. It also assumes your `pokeemerald` project is stored at the `$HOME` location. If your executable or project lives elsewhere, you'll need to change those paths in the commands below._
+_Note: this tutorial assumes that the `porytiles-legacy` executable exists on your system path. It also assumes your `pokeemerald` project is stored at the `$HOME` location. If your executable or project lives elsewhere, you'll need to change those paths in the commands below._
 
 # Table Of Contents
 - [Table Of Contents](#table-of-contents)
@@ -12,7 +12,7 @@ For the purposes of this tutorial, we will be decompiling the tileset we compile
 # Decompilation Command
 Like with primary decompilation, secondary decompilation is pretty simple. We'll use the following command to decompile our tileset. Each argument and option will be explained below:
 ```
-porytiles decompile-secondary -o decompiled-secondary-tileset $HOME/pokeemerald/data/tilesets/primary/porytiles_secondary_tutorial $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
+porytiles-legacy decompile-secondary -o decompiled-secondary-tileset $HOME/pokeemerald/data/tilesets/primary/porytiles_secondary_tutorial $HOME/pokeemerald/data/tilesets/primary/porytiles_primary_tutorial $HOME/pokeemerald/include/constants/metatile_behaviors.h
 ```
 `-o decompiled-secondary-tileset`: like compilation, the `-o` option controls the output location. In this case, we'll write our output to a new directory called `decompiled-secondary-tileset` in the current working directory. If it doesn't exist, Porytiles will create it. If there is already content there, Porytiles will **overwrite it without prompting.**
 

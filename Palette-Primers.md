@@ -33,7 +33,7 @@ As you can see, one of the metatiles uses the door's red and the grass's green i
 
 So we'll start by compiling the `without` example, which does not make use of palette primers:
 ```
-porytiles compile-primary -Wall -pals-primary-override=2 -tiles-output-pal=true-color -o without-compiled ./Resources/Examples/palette-primers-tutorial/without ./Resources/Examples/metatile_behaviors.h
+porytiles-legacy compile-primary -Wall -pals-primary-override=2 -tiles-output-pal=true-color -o without-compiled ./Resources/Examples/palette-primers-tutorial/without ./Resources/Examples/metatile_behaviors.h
 ```
 Note the `-pals-primary-override=2` and `-tiles-output-pal=true-color`, they are essential for understanding this tutorial. If you inspect the resulting `tiles.png`, you'll see this:
 
@@ -61,7 +61,7 @@ JASC-PAL
 
 Now, let's compile the `with` version of the tileset:
 ```
-porytiles compile-primary -Wall -pals-primary-override=2 -tiles-output-pal=true-color -o with-compiled ./Resources/Examples/palette-primers-tutorial/with ./Resources/Examples/metatile_behaviors.h
+porytiles-legacy compile-primary -Wall -pals-primary-override=2 -tiles-output-pal=true-color -o with-compiled ./Resources/Examples/palette-primers-tutorial/with ./Resources/Examples/metatile_behaviors.h
 ```
 Inspecting the `tiles.png`, you'll see:
 

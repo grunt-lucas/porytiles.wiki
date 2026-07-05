@@ -19,7 +19,7 @@ cmake --build .
 cd ..
 ./build/Porytiles/tests/Porytiles0xTestSuite
 # if those tests pass, you're all set, then just do
-sudo cp build/Porytiles/cli/porytiles /usr/local/bin
+sudo cp build/Porytiles/cli/porytiles-legacy /usr/local/bin
 ```
 
 # MacOS Arm64
@@ -36,7 +36,7 @@ cmake --build .
 cd ..
 ./build/Porytiles/tests/Porytiles0xTestSuite
 # if those tests pass, you're all set, then just do
-sudo cp build/Porytiles/cli/porytiles /usr/local/bin
+sudo cp build/Porytiles/cli/porytiles-legacy /usr/local/bin
 ```
 
 # MacOS Amd64
@@ -53,7 +53,7 @@ cmake --build .
 cd ..
 ./build/Porytiles/tests/Porytiles0xTestSuite
 # if those tests pass, you're all set, then just do
-sudo cp build/Porytiles/cli/porytiles /usr/local/bin
+sudo cp build/Porytiles/cli/porytiles-legacy /usr/local/bin
 ```
 
 A note on building with GNU GCC on MacOS:
